@@ -1,0 +1,62 @@
+PSI
+===
+
+.. image:: https://github.com/loriab/psi4/raw/master/psi4banner.png
+
+Welcome to the psi4 developers' page
+------------------------------------
+
+The PSI4 Project aims to provide very efficient code for quantum chemistry, using the latest techniques such as density fitting, Cholesky decomposition, and Laplace energy denominators. The code will be open-source and given away for free, to maximize its impact in science and engineering. We are adding shared-memory and distributed-memory parallel algorithms, and some parts of the code are being adapted to utilize graphical processing units (GPUs).
+
+This is the website for PSI4 developers. If you want to become a PSI4 developer, please contact Professors Daniel Crawford or David Sherrill.
+
+**Users should go to the following site:** ​http://www.psicode.org
+
+We are aiming for a public beta release of the code in late 2012. So much code has been rewritten from scratch that it will take us a while to perform adequate testing and debugging. The Beta3 pre-release is now available to collaborators and a limited number of beta-testers.
+
+* Stable branch (4.0b3) `PSI4 Users Manual <http://sirius.chem.vt.edu/psi4manual/latest/index.html>`_
+* Development branch (master) `PSI4 Users Manual <http://sirius.chem.vt.edu/psi4manual/master/index.html>`_
+
+PSI4 News
+---------
+
+* Progress towards "Release Candidate 1" milestone: 51%.
+* Beta3 Release now in preparation
+* Progress towards "Beta 2" milestone: 100%. The Beta2 release is completed and will be provided to a limited number of beta testers.
+* PSI Workshop at Georgia Tech, March 9-10, 2012
+* Progress towards "Beta 1" milestone: 100%. The Beta1 release for PSI developers and collaborators is now available.
+* A ​preview of the PSI4 code and its capabilities has been published online in Wiley Interdisciplinary Reviews: Computational Molecular Science (`DOI: 10.1002/wcms.93 <http://onlinelibrary.wiley.com/doi/10.1002/wcms.93/abstract>`_)
+* Our very fast SAPT0 code for analysis of intermolecular interactions has been published in a ​paper in the Journal of Chemical Physics (`DOI: 10.1063/1.3656681 <http://jcp.aip.org/resource/1/jcpsa6/v135/i17/p174107_s1>`_)
+
+Latest Accomplishments
+----------------------
+
+* Electrostatic potentials and general-order multipoles added
+* PSI4/WebMO interface completed
+* Double-Hybrid Density Functionals enabled
+* More efficient Density Cumulant Functional Theory (DCFT) code with analytic gradients working
+* Production-level DFT code implemented for GGA, LRC, and Meta functionals. TDDFT coming soon!
+* Production-level DF-MP2 code working with RHF, UHF, ROHF references
+* ADC(2) propagator code working
+* CC gradients, CC response, CI energies, MP(n) energies, ZAPT(n) energies, EOM-CC excitation energies, CC3 energies working
+* Extremely efficient, threaded SAPT code completed
+* User-friendly interface to Kállay's ​`MRCC code <http://tc03.fkt.bme.hu>`_
+* Interface to ​`PubChem <http://pubchem.ncbi.nlm.nih.gov>`_ to allow chemical names in lieu of coordinates in molecule inputs
+
+Latest Plans
+------------
+
+* GPU coupled-cluster code
+* Large-scale CIS code
+* Finish bringing over the rest of the PSI3 capabilities
+
+Useful Documents
+----------------
+
+* OrbitalDimensions -- The conventions used within the code, when referring to the basis set size in different representations
+* BestPractices -- Things you should keep in mind when writing PSI4 code
+* [[BLAS and LAPACK|BLASandLAPACK]] -- How to properly call BLAS1-3 and LAPACK
+* QtCreatorAndPsi -- How (and why) to use the Qt Creator IDE for PSI4 development
+* `The C++0x FAQ <http://www.stroustrup.com>`_
+* `The Biggest Changes in C++11 <http://blog.smartbear.com/software-quality/bid/167271/>`_
+* `autoconf <http://www.freesoftwaremagazine.com/articles/configuring_a_project_with_autoconf>`_
