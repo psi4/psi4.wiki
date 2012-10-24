@@ -1,7 +1,7 @@
 PSI
 ===
 
-.. image:: https://github.com/loriab/psi4/raw/master/psi4banner.png
+.. image:: https://github.com/psi4/psi4/raw/master/media/logos/psi4banner.png
 
 Welcome to the psi4 developers' page
 ------------------------------------
