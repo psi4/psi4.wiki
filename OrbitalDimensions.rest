@@ -6,7 +6,9 @@ Common Bases
 
 Many different working bases (the internal linear algebraic basis, not the name of the Gaussian basis) are used within PSI4, each with a unique and important purpose. It is critical to keep them all distinct to prevent weird results from occurring.
 
-* AO (Atomic Orbitals): Cartesian Gaussians (6D, 10F, etc.), :math:`(L + 1)(L + 2)/2` functions per shell of angular momentum :math:`L`. The ordering of Cartesian exponents for a given :math:`L` is given by the standard ordering below (MATLAB code)::
+* AO (Atomic Orbitals): Cartesian Gaussians (6D, 10F, etc.), :math:`(L + 1)(L + 2)/2` functions per 
+  shell of angular momentum :math:`L`. The ordering of Cartesian exponents for a given :math:`L` is given 
+  by the standard ordering below (MATLAB code)::
 
     ncart = (L + 1) * (L + 2) / 2;
     exps = zeros(ncart,3);
@@ -21,7 +23,7 @@ Many different working bases (the internal linear algebraic basis, not the name 
         end
     end
 
-* SO (Spherical Atomic Orbitals): Pure Gaussians (5D, 7F, etc.) or Cartesian Gaussians, as determined by the user. This is typically the first layer encountered, Libmints handles the transform from AO to SO automatically. If Cartesian functions are used, the number of functions per shell remains :math:`(L + 1)(L + 2)/2`, and the ordering remains the same as above. Note that the individual functions are *not* normalized for angular momentum as in most codes: the self-overlap of a PSI4 Cartesian D or higher function with more than one nonzero Cartesian exponent (e.g., lx = 1, ly = 1, lz = 0) will be less than one. If Spherical Harmonics are used, 2L + 1 real combinations of the spherical harmonics are built from the (L+1)(L+2)/2 Cartesian Gaussians, according to H. Schlegel and M. Frish, IJQC, 54, 83-87, 1995. Unlike Cartesian functions these functions are all strictly normalized. Note that in PSI4, the real combinations of spherical harmonic functions (see the paragraph below Eq. 15 in the Schlegel paper) are ordered as: 
+* SO (Spherical Atomic Orbitals): Pure Gaussians (5D, 7F, etc.) or Cartesian Gaussians, as determined by the user. This is typically the first layer encountered, Libmints handles the transform from AO to SO automatically. If Cartesian functions are used, the number of functions per shell remains :math:`(L + 1)(L + 2)/2`, and the ordering remains the same as above. Note that the individual functions are *not* normalized for angular momentum as in most codes: the self-overlap of a PSI4 Cartesian D or higher function with more than one nonzero Cartesian exponent (e.g., ``lx = 1``, ``ly = 1``, ``lz = 0``) will be less than one. If Spherical Harmonics are used, ``2L + 1`` real combinations of the spherical harmonics are built from the :math:`(L+1)(L+2)/2` Cartesian Gaussians, according to H. Schlegel and M. Frish, IJQC, 54, 83-87, 1995. Unlike Cartesian functions these functions are all strictly normalized. Note that in PSI4, the real combinations of spherical harmonic functions (see the paragraph below Eq. 15 in the Schlegel paper) are ordered as: 0, 1+, 1-, 2+, 2-, ....
 
 * USO (Unique Symmetry-Adapted Orbitals): Spatial symmetry-adapted combinations of SOs, blocked according to irrep. The total number of USOs is the same as the number of SOs, but the number of USOs within each irrep is usually much smaller, which can lead to significant performance improvements. Note that this basis is sometimes unfortunately referred to as the SO basis, so it's a bit context specific.
 
