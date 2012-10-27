@@ -1,8 +1,0 @@
-dummy
-=====
-
-The cat in the hat
-==================
-
-* cat
-* hat
