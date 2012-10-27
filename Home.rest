@@ -47,8 +47,14 @@ Latest Plans
 * Large-scale CIS code
 * Finish bringing over the rest of the PSI3 capabilities
 
+PSI4 Source Code
+----------------
+
+* [[GitObtaining]] -- Checking out the code from the Git repository
+
 Making New PSI4 Modules
 -----------------------
+
 * [[Test Cases|TestSuite]] -- The Psi4 test suite
 
 Useful Documents
