@@ -1,0 +1,56 @@
+Dummy
+=====
+
+The Psi Test Suite
+------------------
+
+It's extremely important for the test suite to be maintained, especially when new code is added. It's easy to add new cases, just follow these steps
+
+* Make a folder in psi4/tests.
+* Put a Makefile.in (see below) in there.
+* Put an input.dat (see below) in there.
+* Add the new folder's Makefile to the list in Psi4/configure.ac.
+*Add the folder to the list of folders in Psi4/tests/Makefile.in.
+
+input.dat
+---------
+
+#! RI-SCF cc-pVTZ energy of water, with Z-matrix input and cc-pVTZ-RI auxilliary basis.
+
+nucenergy = 8.801466202085710  #TEST
+refenergy = -76.05098402733282 #TEST
+
+molecule h2o {
+    symmetry c1
+    O
+    H 1 1.0
+    H 1 1.0 2 104.5
+}
+
+globals {
+  basis cc-pVTZ
+  scf_type df
+  ri_basis_scf cc-pVTZ-RI
+  e_converge 10
+}
+
+thisenergy = energy('rhf')
+
+compare_values(nucenergy, h2o.nuclear_repulsion_energy(), 9, "Nuclear repulsion energy") #TEST
+compare_values(refenergy, thisenergy, 9, "Reference energy") #TEST
+
+clean()
+The input file should be just a simple Psi input file to run the test, with small modifications. First, note the special comment at the top. This should be very descriptive, as it will be inlined into the manual at some point, to serve as a listing of the example inputs available. The special #! comment marker should be present at the start of each line of the description.
+
+The reference values are assigned to variables for later use. The compare_values function (found in Psi4/lib/python/util.py) checks that the computed values match these reference values to suitable precision. This function prints an error message and signals that the test failed to the make system, if the values don't match. Any lines of the input associated with the validation process should be flagged with #TEST at the end of each line, so that they can be removed when copying from the tests to the samples directory.
+
+The clean() function takes care of removing the scratch files, and should be called at the end of each test.
+
+Makefile.in
+-----------
+
+SRCDIR = @srcdir@
+
+include ../MakeVars
+include ../MakeRules
+        
