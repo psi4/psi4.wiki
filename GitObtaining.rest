@@ -26,3 +26,33 @@ Obtaining Psi4 from Github
 --------------------------
 
 Psi4 is hosted as a private repository on GitHub. Therefore the first step to accessing the code is to create a GitHub account and to ask one of the primary developers to add you as a collaborator. (If you've committed substantially to Psi4 already, make sure the e-mail address with which you committed to sirius is associated (needn't be primary) with your GitHub account.) 
+
+To check out a fresh working copy of the repository::
+
+  git clone https://github.com/psi4/psi4.git
+
+To enable an existing psi4 repository to work with both sirius and github:
+
+* check that the existing remote, ``origin``, points to sirius ::
+
+    >>> git remote -v
+    origin	git@sirius.chem.vt.edu:psi4 (fetch)
+    origin	git@sirius.chem.vt.edu:psi4 (push)
+
+* add a new remote for github, tagged ``gh`` ::
+
+    >>> git remote add gh https://github.com/psi4/psi4.git
+    >>> git remote -v
+    gh	https://github.com/psi4/psi4.git (fetch)
+    gh	https://github.com/psi4/psi4.git (push)
+    origin	git@sirius.chem.vt.edu:psi4 (fetch)
+    origin	git@sirius.chem.vt.edu:psi4 (push)
+
+* now the repository can interact with sirius and github through (substitute branch if not on ``master``) ::
+
+    >>> git pull origin master
+    >>> git push origin master
+    >>> git pull gh master
+    >>> git push gh master
+
+.. warning:: sirius and github are not rigorously synched at present
