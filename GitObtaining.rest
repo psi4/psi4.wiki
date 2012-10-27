@@ -1,22 +1,28 @@
 Dummy
 =====
 
+Obtaining PSI4 from Sirius
+--------------------------
 
-Obtaining PSI4 using Git
-
-The first thing you need to access the source code is to have your ssh public RSA key known to the source code server. Look for the file $HOME/.ssh/id_rsa.pub (or id_dsa.pub) and send it to Daniel Crawford. He can then add this info to the server. If you don't have this file, run ssh-keygen and accept the defaults to create the needed file.
+The first thing you need to access the source code is to have your ssh public RSA key known to the source code server. Look for the file ``$HOME/.ssh/id_rsa.pub`` (or ``id_dsa.pub``) and send it to Daniel Crawford. He can then add this info to the server. If you don't have this file, run ``ssh-keygen`` and accept the defaults to create the needed file.
 
 The PSI4 source is now managed by the git distributed version control system.
 
-To checkout a working copy of the master branch:
+To checkout a working copy of the master branch into a new directory named psi4::
 
-git clone git@sirius.chem.vt.edu:psi4
-This will make a copy of the PSI4 repository into a new directory named psi4.
+  git clone git@sirius.chem.vt.edu:psi4
 
-To checkout a working copy into a different directory:
+To checkout a working copy into a different directory:: 
 
-git clone git@sirius.chem.vt.edu:psi4 name_of_new_directory
-To update your current copy to include the latest revisions:
+  git clone git@sirius.chem.vt.edu:psi4 name_of_new_directory
 
-git pull origin master
-In this command origin is a remote identifier that refers to where the repository came from, in this case sirius, master refers to the branch from sirius you want to pull from. Issuing a git pull command will fetch and merge the requested branch into your current branch.
+To update your current copy to include the latest revisions::
+
+  git pull origin master
+
+In this command ``origin`` is a remote identifier that refers to where the repository came from, in this case sirius. ``master`` refers to the branch from sirius you want to pull from. Issuing a git pull command will fetch and merge the requested branch into your current branch.
+
+Obtaining Psi4 from Github
+--------------------------
+
+Psi4 is hosted as a private repository on GitHub. Therefore the first step to accessing the code is to create a GitHub account and to ask one of the primary developers to add you as a collaborator. (If you've committed substantially to Psi4 already, make sure the e-mail address with which you committed to sirius is associated (needn't be primary) with your GitHub account.) 
