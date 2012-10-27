@@ -11,6 +11,7 @@ It's extremely important for the test suite to be maintained, especially when ne
 * Put an input.dat (see below) in there.
 * Add the new folder's Makefile to the list in `psi4/configure.ac <https://github.com/psi4/psi4/blob/master/configure.ac>`_
 * Add the folder to the list of folders in `psi4/tests/Makefile.in <https://github.com/psi4/psi4/blob/master/tests/Makefile.in>`_.
+* If the new test is a nice balance of quick, vital, and representative, add it to the ``quicktests`` target, too.
 
 input.dat
 ---------
@@ -43,16 +44,14 @@ The input file should be just a simple Psi input file to run the test, with smal
     compare_values(refenergy, thisenergy, 9, "Reference energy") #TEST
     compare_values(refenergy, get_variable('scf total energy'), 9, "Reference energy") #TEST
 
-The input file should be just a simple Psi input file to run the test, with small modifications. First, note the special comment at the top (starting with the ``#!`` comment marker). This should be very descriptive since it is inlined into the manual (unless ``!nosample`` is present in this comment) to serve as a listing of the example inputs available.
+Of those small modifications, first, note the special comment at the top (starting with the ``#!`` comment marker). This should be very descriptive since it is inlined into the manual (unless ``!nosample`` is present in this comment) to serve as a listing of the example inputs available.
 
-The reference values are assigned to variables for later use. The :py:func:`~compare_values` function (found in Psi4/lib/python/util.py) checks that the computed values match these reference values to suitable precision. This function prints an error message and signals that the test failed to the make system, if the values don't match. Any lines of the input associated with the validation process should be flagged with ``#TEST`` at the end of each line, so that they can be removed when copying from the tests to the samples directory.
-
-The clean() function takes care of removing scratch files and should be called between jobs in multijob inputs.
+The reference values are assigned to variables for later use. The :py:func:`~compare_values` function (found in `psi4/lib/python/util.py <https://github.com/psi4/psi4/blob/master/lib/python/util.py>`_ along with several relatives for comparing strings, matrices, etc.) checks that the computed values match these reference values to suitable precision. This function prints an error message and signals that the test failed to the make system, if the values don't match. Any lines of the input associated with the validation process should be flagged with ``#TEST`` at the end of each line, so that they can be removed when copying from the tests to the samples directory.
 
 Makefile.in
 -----------
 
-All tests Makefiles look the same::
+All tests Makefiles look the same. ::
 
   SRCDIR = @srcdir@
 
