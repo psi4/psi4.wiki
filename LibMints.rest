@@ -63,6 +63,8 @@ An integral factory simplifies the creation of integral objects. This factory is
 Determining Block Dimensions and Creating a Matrix Factory
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+Filler ::
+
    // Create an SOBasis object using the basis set and integral factory.
    shared_ptr<SOBasis> sobasis(new SOBasis(basis, integral));
 
@@ -76,89 +78,93 @@ Determining Block Dimensions and Creating a Matrix Factory
 Compute One-Electron SO Integrals
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The following needs to be simplified...but this is how you do it right now:
+The following needs to be simplified...but this is how you do it right now::
 
-// Overlap SO integrals
-// 1. Obtain an object that knows how to compute AO overlap integrals
-shared_ptr<OneBodyInt>   overlap(integral->overlap());
+   // Overlap SO integrals
+   // 1. Obtain an object that knows how to compute AO overlap integrals
+   shared_ptr<OneBodyInt>   overlap(integral->overlap());
 
-// 2. Create an object that knows how to convert any AO one-body integral to SO.
-shared_ptr<OneBodySOInt> so_overlap(new OneBodySOInt(overlap, integral));
+   // 2. Create an object that knows how to convert any AO one-body integral to SO.
+   shared_ptr<OneBodySOInt> so_overlap(new OneBodySOInt(overlap, integral));
 
-// 3. Create a matrix to hold the result.
-shared_ptr<Matrix>       overlap_mat(factory->create_matrix("Overlap Integrals"));
+   // 3. Create a matrix to hold the result.
+   shared_ptr<Matrix>       overlap_mat(factory->create_matrix("Overlap Integrals"));
 
-// 4. Compute the integrals.
-so_overlap->compute(overlap_mat);
+   // 4. Compute the integrals.
+   so_overlap->compute(overlap_mat);
 
-// 5. (optional) Print the matrix.
-overlap_mat->print();
+   // 5. (optional) Print the matrix.
+   overlap_mat->print();
+
 Compute Two-Electron SO Integrals
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The following needs to be simplified...
 
-Just like for the one-electron SO integrals there are you objects you need to create:
+Just like for the one-electron SO integrals there are you objects you need to create::
 
-// 1. Obtain an object that knows how to compute two-electron AO integrals.
-shared_ptr<TwoBodyInt> tb(integral->eri());
+   // 1. Obtain an object that knows how to compute two-electron AO integrals.
+   shared_ptr<TwoBodyInt> tb(integral->eri());
 
-// 2. Create an object that knows how to convert any two-body AO integral to SO.
-shared_ptr<TwoBodySOInt> eri(new TwoBodySOInt(tb, integral));
+   // 2. Create an object that knows how to convert any two-body AO integral to SO.
+   shared_ptr<TwoBodySOInt> eri(new TwoBodySOInt(tb, integral));
 
-// 3. Find out how many SO shells we have.
-int nsoshell = sobasis->nshell();
-The TwoBodySOInt uses a programming technique called a functor to simplify its implementation and your use of. It will take some getting used to. Supposed you wanted to create a functor that only printed out the values. You would implement it as this:
+   // 3. Find out how many SO shells we have.
+   int nsoshell = sobasis->nshell();
 
-class ERIPrinter
-{
-public:
-    // Our functor...the nice thing about using a C++ functor is that the code here is inlined by the compiler.
-    void operator() (int pabs, int qabs, int rabs, int sabs,
-                     int pirrep, int pso,
-                     int qirrep, int qso,
-                     int rirrep, int rso,
-                     int sirrep, int sso,
-                     double value)
-    {
-        fprintf(outfile, "\t(%2d %2d | %2d %2d) = %20.10lf\n", pabs, qabs, rabs, sabs, value);
-    }
-};
-As you can see a lot of information is given to you and in this example we didn't use all of it. pabs, qabs, rabs, and sabs are the absolute index values for the integral value, this is exactly equivalent to what you would receive from cints. The pso, qso, rso, and sso are the relative index in each pirrep, qirrep, rirrep, and sirrep symmetry block, respectively. Many times when we read in the absolute index values from cints we immediately convert them to the relative indices; so to ease your use of LibMints this information is provided for you.
+The TwoBodySOInt uses a programming technique called a functor to simplify its implementation and your use of. It will take some getting used to. Supposed you wanted to create a functor that only printed out the values. You would implement it as this::
+
+   class ERIPrinter
+   {
+   public:
+       // Our functor...the nice thing about using a C++ functor is that the code here is inlined by the compiler.
+       void operator() (int pabs, int qabs, int rabs, int sabs,
+                        int pirrep, int pso,
+                        int qirrep, int qso,
+                        int rirrep, int rso,
+                        int sirrep, int sso,
+                        double value)
+       {
+           fprintf(outfile, "\t(%2d %2d | %2d %2d) = %20.10lf\n", pabs, qabs, rabs, sabs, value);
+       }
+   };
+
+As you can see a lot of information is given to you and in this example we didn't use all of it. ``pabs``, ``qabs``, ``rabs``, and ``sabs`` are the absolute index values for the integral value, this is exactly equivalent to what you would receive from cints. The ``pso``, ``qso``, ``rso``, and ``sso`` are the relative index in each ``pirrep``, ``qirrep``, ``rirrep``, and ``sirrep`` symmetry block, respectively. Many times when we read in the absolute index values from ``cints`` we immediately convert them to the relative indices; so to ease your use of LibMints this information is provided for you.
 
 Now that we have our ERIPrinter functor we can use it.
 
-The following code will be reduced to just a few lines once the ShellCombinationsIterator is updated to handle the SOBasis.
+The following code will be reduced to just a few lines once the ShellCombinationsIterator is updated to handle the SOBasis. ::
 
-/// We to create an instance of our ERIPrinter
-ERIPrinter printer;
+   /// We to create an instance of our ERIPrinter
+   ERIPrinter printer;
 
-/// Begin iterator code...only works for each basis set on the centers being equal.
-int usi_arr[3], usj_arr[3], usk_arr[3], usl_arr[3];
+   /// Begin iterator code...only works for each basis set on the centers being equal.
+   int usi_arr[3], usj_arr[3], usk_arr[3], usl_arr[3];
 
-for (int usii=0; usii<nsoshell; ++usii) {
-    for (int usjj=0; usjj<=usii; ++usjj) {
-        for (int uskk=0; uskk<=usjj; ++uskk) {
-            for (int usll=0; usll<=uskk; ++usll) {
-                int num_unique_pk = determine_unique_shell_quartets(usii, usjj, uskk, usll,
-                                                                    usi_arr, usj_arr, usk_arr, usl_arr);
+   for (int usii=0; usii<nsoshell; ++usii) {
+       for (int usjj=0; usjj<=usii; ++usjj) {
+           for (int uskk=0; uskk<=usjj; ++uskk) {
+               for (int usll=0; usll<=uskk; ++usll) {
+                   int num_unique_pk = determine_unique_shell_quartets(usii, usjj, uskk, usll,
+                                                                       usi_arr, usj_arr, usk_arr, usl_arr);
 
-                // For each num_unique_pk we need to call TwoBodySOInt::compute
-                for (int upk=0; upk<num_unique_pk; ++upk) {
+                   // For each num_unique_pk we need to call TwoBodySOInt::compute
+                   for (int upk=0; upk<num_unique_pk; ++upk) {
 
-                    // Call the compute_shell method of the TwoBodySOInt passing it our printer object.
-                    eri->compute_shell(usi_arr[upk],
-                                             usj_arr[upk],
-                                             usk_arr[upk],
-                                             usl_arr[upk],
-                                             printer);
-                }
+                       // Call the compute_shell method of the TwoBodySOInt passing it our printer object.
+                       eri->compute_shell(usi_arr[upk],
+                                                usj_arr[upk],
+                                                usk_arr[upk],
+                                                usl_arr[upk],
+                                                printer);
+                   }
 
-                // If we are making a PK-matrix the end of this loop marks
-                // the end of a PK block.
-            }
-        }
-    }
-}
+                   // If we are making a PK-matrix the end of this loop marks
+                   // the end of a PK block.
+               }
+           }
+       }
+   }
 
 An Example of Two-Electron SO Functor
 -------------------------------------
