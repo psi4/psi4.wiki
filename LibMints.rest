@@ -1,8 +1,8 @@
 Dummy
 =====
 
-LibMints: The Molecular Integrals Library
------------------------------------------
+The Molecular Integrals Library
+-------------------------------
 
 In Psi3, LibMints was introduced but not heavily used. That version has the ability to compute standard one-electron integrals (overlap, kinetic, and potential) in the symmetry orbital (SO) basis and two-electron integrals in the atomic orbital (AO) or pure angular momentum basis.
 
