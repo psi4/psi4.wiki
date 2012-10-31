@@ -52,6 +52,12 @@ PSI4 Source Code
 
 * [[GitObtaining]] -- Checking out the code from the Git repository
 
+Information about Existing Libraries and Modules
+------------------------------------------------
+
+* [[LibDIIS]] -- DIIS extrapolation class
+* [[LibMints]] -- Integral generation class
+
 Making New PSI4 Modules
 -----------------------
 
@@ -66,4 +72,4 @@ Useful Documents
 * QtCreatorAndPsi -- How (and why) to use the Qt Creator IDE for PSI4 development
 * `The C++0x FAQ <http://www.stroustrup.com>`_
 * `The Biggest Changes in C++11 <http://blog.smartbear.com/software-quality/bid/167271/>`_
-* `autoconf <http://www.freesoftwaremagazine.com/articles/configuring_a_project_with_autoconf>`_
+* `autoconf <http://www.freesoftwaremagazine.com/articles/configuring_a_project_with_autoconf>`_ -- A readable chapter on autoconf, config.status, Makefile.in etc. that is largely consistent with psi4's make system
