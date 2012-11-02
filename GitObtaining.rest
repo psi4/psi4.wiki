@@ -56,3 +56,52 @@ To enable an existing psi4 repository to work with both sirius and github:
     >>> git push gh master
 
 .. warning:: sirius and github are not rigorously synched at present
+
+Switching origin to GitHub
+--------------------------
+
+The previous section details how your working psi4 repository can interact with both sirius and github, where the former is the default for git pull/push. This section shows how to switch that arrangement so the same repository uses the latter as default for git pull/push. ::
+
+
+   loriab@ariadne:lawn-128-61-43-134:/Users/loriab/linux/psi4: git pull origin master
+   From sirius.chem.vt.edu:psi4
+    * branch            master     -> FETCH_HEAD
+   Already up-to-date.
+   loriab@ariadne:lawn-128-61-43-134:/Users/loriab/linux/psi4: git pull gh master
+   Username: 
+   Password: 
+   From https://github.com/psi4/psi4
+    * branch            master     -> FETCH_HEAD
+   Already up-to-date.
+   loriab@ariadne:lawn-128-61-43-134:/Users/loriab/linux/psi4: git remote rm origin
+   loriab@ariadne:lawn-128-61-43-134:/Users/loriab/linux/psi4: git remote -v
+   gh	https://github.com/psi4/psi4.git (fetch)
+   gh	https://github.com/psi4/psi4.git (push)
+   origin	git@sirius.chem.vt.edu:psi4 (fetch)
+   origin	git@sirius.chem.vt.edu:psi4 (push)
+   loriab@ariadne:lawn-128-61-43-134:/Users/loriab/linux/psi4: git remote rm origin
+   loriab@ariadne:lawn-128-61-43-134:/Users/loriab/linux/psi4: git remote -v
+   gh	https://github.com/psi4/psi4.git (fetch)
+   gh	https://github.com/psi4/psi4.git (push)
+   loriab@ariadne:lawn-128-61-43-134:/Users/loriab/linux/psi4: git remote add origin git@github.com:aplikacjainfo/proj1.git
+   loriab@ariadne:lawn-128-61-43-134:/Users/loriab/linux/psi4: git remote add origin    https://github.com/psi4/psi4.git
+   loriab@ariadne:lawn-128-61-43-134:/Users/loriab/linux/psi4: git remote -v  
+   gh	https://github.com/psi4/psi4.git (fetch)
+   gh	https://github.com/psi4/psi4.git (push)
+   origin	https://github.com/psi4/psi4.git (fetch)
+   origin	https://github.com/psi4/psi4.git (push)
+   loriab@ariadne:lawn-128-61-43-134:/Users/loriab/linux/psi4: git remote rm gh
+   loriab@ariadne:lawn-128-61-43-134:/Users/loriab/linux/psi4: git remote -v
+   origin	https://github.com/psi4/psi4.git (fetch)
+   origin	https://github.com/psi4/psi4.git (push)
+   loriab@ariadne:lawn-128-61-43-134:/Users/loriab/linux/psi4: git config master.remote origin
+   loriab@ariadne:lawn-128-61-43-134:/Users/loriab/linux/psi4: git config master.merge refs/heads/master
+   loriab@ariadne:lawn-128-61-43-134:/Users/loriab/linux/psi4: git remote -v
+   origin	https://github.com/psi4/psi4.git (fetch)
+   origin	https://github.com/psi4/psi4.git (push)
+  loriab@ariadne:lawn-128-61-43-134:/Users/loriab/linux/psi4: git remote add sirius git@sirius.chem.vt.edu:psi4
+   loriab@ariadne:lawn-128-61-43-134:/Users/loriab/linux/psi4: git remote -v
+   origin	https://github.com/psi4/psi4.git (fetch)
+   origin	https://github.com/psi4/psi4.git (push)
+   sirius	git@sirius.chem.vt.edu:psi4 (fetch)
+   sirius	git@sirius.chem.vt.edu:psi4 (push)
