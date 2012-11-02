@@ -62,6 +62,7 @@ Making New PSI4 Modules
 -----------------------
 
 * [[Test Cases|TestSuite]] -- The Psi4 test suite
+* `sphinxman <http://sirius.chem.vt.edu/psi4manual/master/documentation.html>`_ -- Documenting Psi4 with Sphinx
 
 Useful Documents
 ----------------
