@@ -41,10 +41,10 @@ To enable an existing psi4 repository to work with both sirius and github:
 
 * add a new remote for github, tagged ``gh`` ::
 
-    >>> git remote add gh git@github.com/psi4/psi4.git
+    >>> git remote add gh git@github.com/psi4/psi4
     >>> git remote -v
-    gh	git@github.com/psi4/psi4.git (fetch)
-    gh	git@github.com/psi4/psi4.git (push)
+    gh	git@github.com/psi4/psi4 (fetch)
+    gh	git@github.com/psi4/psi4 (push)
     origin	git@sirius.chem.vt.edu:psi4 (fetch)
     origin	git@sirius.chem.vt.edu:psi4 (push)
 
@@ -65,8 +65,8 @@ The previous section details how your working psi4 repository can interact with 
 * First remove the current remotes ::
 
    >>> git remote -v
-   gh	git@github.com/psi4/psi4.git (fetch)
-   gh	git@github.com/psi4/psi4.git (push)
+   gh	git@github.com/psi4/psi4 (fetch)
+   gh	git@github.com/psi4/psi4 (push)
    origin	git@sirius.chem.vt.edu:psi4 (fetch)
    origin	git@sirius.chem.vt.edu:psi4 (push)
    >>> git remote rm gh
@@ -74,7 +74,7 @@ The previous section details how your working psi4 repository can interact with 
 
 * Add GitHub remote as ``origin`` ::
 
-   >>> git remote add origin    git@github.com/psi4/psi4.git
+   >>> git remote add origin    git@github.com/psi4/psi4
    >>> git config master.remote origin
    >>> git config master.merge refs/heads/master
 
@@ -82,7 +82,7 @@ The previous section details how your working psi4 repository can interact with 
 
    >>> git remote add sirius git@sirius.chem.vt.edu:psi4
    >>> git remote -v
-   origin	git@github.com/psi4/psi4.git (fetch)
-   origin	git@github.com/psi4/psi4.git (push)
+   origin	git@github.com/psi4/psi4 (fetch)
+   origin	git@github.com/psi4/psi4 (push)
    sirius	git@sirius.chem.vt.edu:psi4 (fetch)
    sirius	git@sirius.chem.vt.edu:psi4 (push)
