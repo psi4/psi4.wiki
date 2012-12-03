@@ -29,7 +29,7 @@ Psi4 is hosted as a private repository on GitHub. Therefore the first step to ac
 
 To check out a fresh working copy of the repository (if you get a 401 error, check your ``git --version``. It needs to be at least 1.7.10)(to avoid retyping your password, follow the instructions on password caching at https://help.github.com/articles/set-up-git)::
 
-  git clone https://github.com/psi4/psi4.git
+  git clone git@github.com/psi4/psi4.git
 
 To enable an existing psi4 repository to work with both sirius and github:
 
@@ -41,10 +41,10 @@ To enable an existing psi4 repository to work with both sirius and github:
 
 * add a new remote for github, tagged ``gh`` ::
 
-    >>> git remote add gh https://github.com/psi4/psi4.git
+    >>> git remote add gh git@github.com/psi4/psi4.git
     >>> git remote -v
-    gh	https://github.com/psi4/psi4.git (fetch)
-    gh	https://github.com/psi4/psi4.git (push)
+    gh	git@github.com/psi4/psi4.git (fetch)
+    gh	git@github.com/psi4/psi4.git (push)
     origin	git@sirius.chem.vt.edu:psi4 (fetch)
     origin	git@sirius.chem.vt.edu:psi4 (push)
 
@@ -65,8 +65,8 @@ The previous section details how your working psi4 repository can interact with 
 * First remove the current remotes ::
 
    >>> git remote -v
-   gh	https://github.com/psi4/psi4.git (fetch)
-   gh	https://github.com/psi4/psi4.git (push)
+   gh	git@github.com/psi4/psi4.git (fetch)
+   gh	git@github.com/psi4/psi4.git (push)
    origin	git@sirius.chem.vt.edu:psi4 (fetch)
    origin	git@sirius.chem.vt.edu:psi4 (push)
    >>> git remote rm gh
@@ -74,7 +74,7 @@ The previous section details how your working psi4 repository can interact with 
 
 * Add GitHub remote as ``origin`` ::
 
-   >>> git remote add origin    https://github.com/psi4/psi4.git
+   >>> git remote add origin    git@github.com/psi4/psi4.git
    >>> git config master.remote origin
    >>> git config master.merge refs/heads/master
 
@@ -82,7 +82,7 @@ The previous section details how your working psi4 repository can interact with 
 
    >>> git remote add sirius git@sirius.chem.vt.edu:psi4
    >>> git remote -v
-   origin	https://github.com/psi4/psi4.git (fetch)
-   origin	https://github.com/psi4/psi4.git (push)
+   origin	git@github.com/psi4/psi4.git (fetch)
+   origin	git@github.com/psi4/psi4.git (push)
    sirius	git@sirius.chem.vt.edu:psi4 (fetch)
    sirius	git@sirius.chem.vt.edu:psi4 (push)
