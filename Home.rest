@@ -70,7 +70,7 @@ Useful Documents
 * [[Orbital Dimensions|OrbitalDimensions]] -- The conventions used within the code when referring to the basis set size in different representations
 * [[Best Practices|BestPractices]] -- Things you should keep in mind when writing PSI4 code
 * [[BLAS and LAPACK|BLASandLAPACK]] -- How to properly call BLAS1-3 and LAPACK
-* QtCreatorAndPsi -- How (and why) to use the Qt Creator IDE for PSI4 development
+* [[QT Creator and Psi|QtCreatorAndPsi]] -- How (and why) to use the Qt Creator IDE for PSI4 development
 * `The C++0x FAQ <http://www.stroustrup.com>`_
 * `The Biggest Changes in C++11 <http://blog.smartbear.com/software-quality/bid/167271/>`_
 * `autoconf <http://www.freesoftwaremagazine.com/articles/configuring_a_project_with_autoconf>`_ -- A readable chapter on autoconf, config.status, Makefile.in etc. that is largely consistent with psi4's make system
