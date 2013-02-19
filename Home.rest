@@ -68,7 +68,7 @@ Useful Documents
 ----------------
 
 * [[Orbital Dimensions|OrbitalDimensions]] -- The conventions used within the code when referring to the basis set size in different representations
-* BestPractices -- Things you should keep in mind when writing PSI4 code
+* [[Best Practices|BestPractices]] -- Things you should keep in mind when writing PSI4 code
 * [[BLAS and LAPACK|BLASandLAPACK]] -- How to properly call BLAS1-3 and LAPACK
 * QtCreatorAndPsi -- How (and why) to use the Qt Creator IDE for PSI4 development
 * `The C++0x FAQ <http://www.stroustrup.com>`_
