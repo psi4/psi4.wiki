@@ -1,0 +1,21 @@
+Packaging
+=========
+
+Creating a Tarball File From a Branch
+-------------------------------------
+
+If you need to share a tarball file for a specific branch, this can be accomplished easily with git. If you are already in the branch you wish to share, and if you wish to share the entire source tree, then, from the top-level psi4 directory, use a command like this::
+
+    git archive --prefix=psi4.0b1/ --format=tar 4.0b1 | gzip >../psi4.0b1.tar.gz
+
+* ``--prefix=psi4.0b1/`` -- prefix every file in the new tarball with this path. You need the trailing slash.
+
+* ``--format=tar`` -- process the files through the tar command
+
+* ``4.0b1`` -- the branch to make a tarball from
+
+* ``| gzip >../psi4.0b1.tar.gz`` -- pipe the result of the git command through gzip creating ``psi4.0b1.tar.gz`` in the parent directory.
+
+If you are not already in the branch you wish to share, then make sure to precede the branchname with ``origin/``, e.g., ``--format=tar origin/4.0b1`` in the example above.
+
+To share only some particular subdirectory (e.g., the basis set data), run this command from within that directory (e.g., psi4/lib/basis).
