@@ -1,0 +1,186 @@
+
+  
+logged in as loriabLogoutPreferencesHelp/GuideAbout Trac
+WikiTimelineRoadmapBrowse SourceView TicketsNew TicketSearchDoxygenAdmin
+wiki:BestPractices
+Start PageIndexHistory
+Last modified 12 months ago
+Good Programming Practices
+Boost
+
+Explicitly add the boost namespace to any method or class used from Boost. The MADNESS library has at least one name conflict with Boost (shared_ptr). Adding using namespace boost; does not solve the problem. Instead of
+
+using namespace boost;  
+shared_ptr<Matrix> a;    // BAD
+do
+
+boost::shared_ptr<Matrix> a;    // GOOD
+Or you can typedef the boost:: away:
+
+typedef boost::shared_ptr<Matrix> SharedMatrix;   // Also GOOD
+SharedMatrix a;
+Namespaces
+
+Libraries are namespace protected:
+
+namespace psi {
+
+     // my library code goes here
+}
+Modules should have an addition namespace protecting them:
+
+namespace psi { namespace my_great_code {
+
+     // my great code goes here
+
+} }
+In header files, do not use any of the following statements, or derivations of them:
+
+using namespace std;
+using namespace boost;
+using namespace psi;
+Using any of the statements above in a header file could cause conflicts between different parts of the code or libraries we are compiling against. Feel free to use them in your source files.
+
+Constness
+
+The const keywords is one of the most misunderstood and underused keywords in C++. Because it's easy to make sure it's in code at the time of writing, and almost impossible to add back in later, you should be aware of what const means and how to use it. Many good explanations can be found on the web, such as ​this and ​this.
+
+Pass by Reference or Pointer
+
+Smart Pointers
+
+Doxygen
+
+Make sure you comment all code! Doxygen provides a very neat way of producing HTML documentation for a project. Full details are provided ​here, but in a nutshell you should do the following. A function with the signature
+
+int Factorial(int n, bool print)
+should be commented as follows:
+
+/**
+ * This function computes the factorial of a number, optionally printing 
+ * @param n - the number whose factorial is to be computed.
+ * @param print - whether to print the result
+ * @return the factorial
+ */
+int Factorial(int n, bool print)
+Class variables can be commented using the inline version:
+
+/// Stores the amount of memory available, in bytes.
+size_t memory_;
+/// The number of irreducible representations.
+int nIrreps_;
+Forward Declarations
+
+Compilation of Psi is quite slow, as a result of the large number of files present. This is made worse by including header files unnecessarily. For example, if you're writing a class which has a member function that has a header such as
+
+#include <libchkpt/chkpt.hpp>
+....
+class SomeClass{
+private:
+    boost::shared_ptr<Chkpt> chkpt;
+};
+this should be re-written as
+
+class Chkpt;
+....
+class SomeClass{
+private:
+    boost::shared_ptr<Chkpt> chkpt;
+};
+The reason is that the header file of SomeClass only declares a pointer to the checkpoint object, and doesn't make any reference to its member functions. Therefore the compiler only needs to know that Chkpt is a class (which is done by a forward declaration in the second snippet), and does not need the Chkpt header to find out any more information. The corresponding source files which use the Chkpt object must include the header files to access its functions. The advantage of this approach is that the headers contain the minimal number of other headers, which greatly speeds up compilations. Since source files are not included from other files, there's no problem with having headers included in them. However, a class header file might be included in multiple locations, and if it includes other headers, which include other headers, we get a snowball effect that slows down compilation. Forward declaration can also get around cyclic dependencies, where class A includes class B's header, which includes class A's header; (this should raise a red flag that the design of the class structure is probably not optimal). For more information, see ​this page, for example.
+
+Forward declaration for Boost shared_ptr:
+
+namespace boost {
+template <class T>
+class shared_ptr;
+}
+There are some structures in PSI4 that do not lend themselves currently to be forward declared. Many of the DPD structures cannot be forward declared without a very minor modification. If when you try to forward declare a structure and the compiler generates an error fix it. Do not be lazy and just include the header file. Try to solve the problem blocking you from forward declaring. If you have problems, get help.
+
+For example, in matrix.h of libmints we need to make reference to a dpdfile2 structure. Here is the structure from dpd.h:
+
+typedef struct {
+  int dpdnum;                         /* dpd structure reference */
+  char label[PSIO_KEYLEN];
+  int filenum;
+  int my_irrep;
+  psio_address *lfiles;
+  dpdparams2 *params;
+  int incore;
+  double ***matrix;
+} dpdfile2;
+As this structure stands it cannot be forward declared. To forward declare something you need to know its name. Technically this structure does not have name. To make this structure able to be forward declare we give it the name _dpdfile2:
+
+typedef struct _dpdfile2 {
+  int dpdnum;                         /* dpd structure reference */
+  char label[PSIO_KEYLEN];
+  int filenum;
+  int my_irrep;
+  psio_address *lfiles;
+  dpdparams2 *params;
+  int incore;
+  double ***matrix;
+} dpdfile2;
+To make this consist with how people use this structure we forward declare it as (in matrix.h):
+
+struct _dpdfile2;            // This is the forward declaration
+typedef _dpdfile2 dpdfile2;  // Typedef the forward declaration to match dpd.h
+Including Extra Header Files
+
+Do not include superfluous header files in your source code. This results in slower compilation times.
+
+Options Names
+
+A few guidelines for standardizing option names among modules.
+
+TRIPLES (not trip), TRIPLETS (not trip), SINGLES (not sing), SINGLETS (not sing)
+CONVERGENCE (not conv, not converge) and TOLERANCE (not tol)
+Convergence of a method should be governed by an E_CONVERGENCE for energy and either a D_CONVERGENCE for density or a R_CONVERGENCE for residual/amplitudes. All of these should be doubles- let the input parser handle the flexible input format.
+Diis should have a boolean DIIS (not do_diis, not use_diis) to turn on/off diis extrapolation, a DIIS_MIN_VECS and DIIS_MAX_VECS for minimum and maximum number of diis vectors to use, and a DIIS_START which is the iteration at which to start saving vectors for diis. Not all modules conform to all these at present, but they're as standardized as they can be without changing code.
+AMPS (not amplitude, not amp) for amplitudes
+NUM_ (not n) for number (e.g., NUM_AMPS_PRINT, MAX_NUM_VECS, NUM_THREADS)
+Some names that could be split into multiple words are staying as one. Use MAXITER, CACHELEVEL, PUREAM, DERTYPE.
+INTS (not integrals), also OEI (not oe_integrals) for one-electron integrals and TEI (not te_integrals) for two-electron integrals
+PERTURB (not pert) for perturbation
+Use PRINT options to indicate printing to output file. Use WRITE options to indicate printing to another file. This probably isn't entirely valid now but should be observed in future. The complement to WRITE is READ. PRINT, READ, and WRITE will usually be the last words in an option name.
+Use FOLLOW_ROOT for the state to be followed in geometry optimizations
+WFN (not wavefunction)
+You're welcome to use WFN and DERTYPE as internal options, but plan to have these set by the python driver and mark them as !expert options. Really avoid using JOBTYPE.
+You're not welcome to add CHARGE or MULTP options. Plan to get these quantities from the molecule object. Since we frequently use subsets of systems (with their own charge and multiplicity), this is safer.
+Conform. Just grep 'add' psi4/src/bin/psi4/read_options.cc to get a list of all the option names in PSI4 and try to match any conventions you find.
+If you have a quantity you'd like to call a cutoff, a threshold, a tolerance, or a convergence, consider the following guidelines in naming it.
+If its value is typically greater than ~0.001, give it a name with CUTOFF.
+If its value is typically less than ~0.001 and quantities being tested against the option are more valuable with larger values (e.g., integrals, occupations, eigenvectors), give it a name with TOLERANCE.
+If its value is typically less than ~0.001 and quantities being tested against the option are more valuable with smaller values (e.g., energy changes, residual errors, gradients), give it a name with CONVERGENCE.
+In deciding how to arrange words in an option name, place the context first (e.g., MP2_AMPS_PRINT, TRIPLES_DIIS). This means PRINT will generally be at the end of an option name.
+Use INTS_TOLERANCE (not schwarz_cutoff)
+H in an option name is reserved for Hamiltonian (or hydrogen). Hessian should be HESS.
+All option names should be all caps and separated by underscores.
+If you have an option that instructs your module to do something not too computationally intensive and then quit, append _EXIT to the option name.
+Scaling terms (like for scs) should follow the pattern MP2_SS_SCALE and SAPT_OS_SCALE.
+FRAG for fragment.
+AVG for average.
+For level-shifting, let's try to have it governed by (double) LEVEL_SHIFT only and not a boolean/double combo since the procedure can be turned on (role of boolean) if the value (role of double) has changed.
+For Tikhonow regularization, use TIKONOW_OMEGA, not regularizer.
+SYM for symmetry.
+OCC for occupied/occupation (e.g., DOCC, LOCK_OCC, OCC_TOLERANCE).
+COND for condition and CONDITIONER for conditioner.
+LOCAL (not localize).
+Use AO and MO for atomic and molecular orbitals. When 'O' for orbitals is too obsure or would make for too short a keyword, as in "bool NO" for "Do use natural orbitals", use ORBS for orbitals. So natural orbitals are NAT_ORBS and Brueckner orbitals are BRUECKNER_ORBS.
+LEVEL (not LVL, not LEV).
+EX for excitation.
+VAL for valence.
+GEOM (not geo, not geometry).
+SYM (not symm, not symmetry).
+FILE (unless truly multiple FILES).
+WRITE/READ for info transfer across jobs. SAVE/RESTART for same in context of restart.
+Damping should interface through option (double) DAMPING_PERCENTAGE, where a value of 0.0 indicates no damping.
+Try to avoid COMPUTE or CALC in an option name. If it's a boolean like "opdm_compute" for "Do compute the one-particle density matrix", just use OPDM.
+Properties should be governed by a PROPERTIES array for the root of interest or by a PROPERTIES_ALL array for all roots in a multi-root calc. Since no module conforms to this right now, use PROPERTY alone and PROP in multi-part option as PROP_ROOT, PROP_ALL, PROP_SYM to conform.
+Use DF (not ri) for density-fitting and resolution-of-the-identity option names. Only the basis sets are staying as -RI since that's what EMSL uses.
+more to come, perhaps
+         
+Download in other formats:
+Plain Text
+Powered by Trac 0.12.3
+By Edgewall Software.www.psicode.org - The home of Psi4 on the internet.
