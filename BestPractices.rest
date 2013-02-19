@@ -1,135 +1,152 @@
-
-  
-logged in as loriabLogoutPreferencesHelp/GuideAbout Trac
-WikiTimelineRoadmapBrowse SourceView TicketsNew TicketSearchDoxygenAdmin
-wiki:BestPractices
-Start PageIndexHistory
-Last modified 12 months ago
 Good Programming Practices
+==========================
+
 Boost
+-----
 
-Explicitly add the boost namespace to any method or class used from Boost. The MADNESS library has at least one name conflict with Boost (shared_ptr). Adding using namespace boost; does not solve the problem. Instead of
+Explicitly add the boost namespace to any method or class used from Boost. The MADNESS library has at least one name conflict with Boost (shared_ptr). Adding ``using namespace boost;`` does not solve the problem. Instead of ::
 
-using namespace boost;  
-shared_ptr<Matrix> a;    // BAD
-do
+    using namespace boost;  
+    shared_ptr<Matrix> a;    // BAD
 
-boost::shared_ptr<Matrix> a;    // GOOD
-Or you can typedef the boost:: away:
+do ::
 
-typedef boost::shared_ptr<Matrix> SharedMatrix;   // Also GOOD
-SharedMatrix a;
+    boost::shared_ptr<Matrix> a;    // GOOD
+
+Or you can typedef the boost:: away::
+
+    typedef boost::shared_ptr<Matrix> SharedMatrix;   // Also GOOD
+    SharedMatrix a;
+
 Namespaces
+----------
 
-Libraries are namespace protected:
+Libraries are namespace protected::
 
-namespace psi {
+    namespace psi {
 
-     // my library code goes here
-}
-Modules should have an addition namespace protecting them:
+        // my library code goes here
+    }
 
-namespace psi { namespace my_great_code {
+Modules should have an addition namespace protecting them::
 
-     // my great code goes here
+    namespace psi { namespace my_great_code {
 
-} }
-In header files, do not use any of the following statements, or derivations of them:
+         // my great code goes here
 
-using namespace std;
-using namespace boost;
-using namespace psi;
+    } }
+
+In header files, do not use any of the following statements, or derivations of them::
+
+    using namespace std;
+    using namespace boost;
+    using namespace psi;
+
 Using any of the statements above in a header file could cause conflicts between different parts of the code or libraries we are compiling against. Feel free to use them in your source files.
 
 Constness
+---------
 
-The const keywords is one of the most misunderstood and underused keywords in C++. Because it's easy to make sure it's in code at the time of writing, and almost impossible to add back in later, you should be aware of what const means and how to use it. Many good explanations can be found on the web, such as ​this and ​this.
+The const keywords is one of the most misunderstood and underused keywords in C++. Because it's easy to make sure it's in code at the time of writing, and almost impossible to add back in later, you should be aware of what const means and how to use it. Many good explanations can be found on the web, such as ​http://duramecho.com/ComputerInformation/WhyHowCppConst.html and http://www.cprogramming.com/tutorial/const_correctness.html.
 
 Pass by Reference or Pointer
+----------------------------
 
 Smart Pointers
+--------------
 
 Doxygen
+-------
 
-Make sure you comment all code! Doxygen provides a very neat way of producing HTML documentation for a project. Full details are provided ​here, but in a nutshell you should do the following. A function with the signature
+Make sure you comment all code! Doxygen provides a very neat way of producing HTML documentation for a project. Full details are provided ​here, but in a nutshell you should do the following. A function with the signature ::
 
-int Factorial(int n, bool print)
-should be commented as follows:
+    int Factorial(int n, bool print)
 
-/**
- * This function computes the factorial of a number, optionally printing 
- * @param n - the number whose factorial is to be computed.
- * @param print - whether to print the result
- * @return the factorial
- */
-int Factorial(int n, bool print)
-Class variables can be commented using the inline version:
+should be commented as follows::
 
-/// Stores the amount of memory available, in bytes.
-size_t memory_;
-/// The number of irreducible representations.
-int nIrreps_;
+    /**
+     * This function computes the factorial of a number, optionally printing 
+     * @param n - the number whose factorial is to be computed.
+     * @param print - whether to print the result
+     * @return the factorial
+     */
+    int Factorial(int n, bool print)
+
+Class variables can be commented using the inline version::
+
+    /// Stores the amount of memory available, in bytes.
+    size_t memory_;
+    /// The number of irreducible representations.
+    int nIrreps_;
+
 Forward Declarations
+--------------------
 
-Compilation of Psi is quite slow, as a result of the large number of files present. This is made worse by including header files unnecessarily. For example, if you're writing a class which has a member function that has a header such as
+Compilation of Psi is quite slow, as a result of the large number of files present. This is made worse by including header files unnecessarily. For example, if you're writing a class which has a member function that has a header such as ::
 
-#include <libchkpt/chkpt.hpp>
-....
-class SomeClass{
-private:
-    boost::shared_ptr<Chkpt> chkpt;
-};
-this should be re-written as
+    #include <libchkpt/chkpt.hpp>
+    ....
+    class SomeClass{
+    private:
+        boost::shared_ptr<Chkpt> chkpt;
+    };
 
-class Chkpt;
-....
-class SomeClass{
-private:
-    boost::shared_ptr<Chkpt> chkpt;
-};
-The reason is that the header file of SomeClass only declares a pointer to the checkpoint object, and doesn't make any reference to its member functions. Therefore the compiler only needs to know that Chkpt is a class (which is done by a forward declaration in the second snippet), and does not need the Chkpt header to find out any more information. The corresponding source files which use the Chkpt object must include the header files to access its functions. The advantage of this approach is that the headers contain the minimal number of other headers, which greatly speeds up compilations. Since source files are not included from other files, there's no problem with having headers included in them. However, a class header file might be included in multiple locations, and if it includes other headers, which include other headers, we get a snowball effect that slows down compilation. Forward declaration can also get around cyclic dependencies, where class A includes class B's header, which includes class A's header; (this should raise a red flag that the design of the class structure is probably not optimal). For more information, see ​this page, for example.
+This should be re-written as ::
 
-Forward declaration for Boost shared_ptr:
+    class Chkpt;
+    ....
+    class SomeClass{
+    private:
+        boost::shared_ptr<Chkpt> chkpt;
+    };
 
-namespace boost {
-template <class T>
-class shared_ptr;
-}
+The reason is that the header file of SomeClass only declares a pointer to the checkpoint object and doesn't make any reference to its member functions. Therefore the compiler only needs to know that ``Chkpt`` is a class (which is done by a forward declaration in the second snippet), and does not need the ``Chkpt`` header to find out any more information. The corresponding source files which use the ``Chkpt`` object must include the header files to access its functions. The advantage of this approach is that the headers contain the minimal number of other headers, which greatly speeds up compilations. Since source files are not included from other files, there's no problem with having headers included in them. However, a class header file might be included in multiple locations, and if it includes other headers, which include other headers, we get a snowball effect that slows down compilation. Forward declaration can also get around cyclic dependencies, where class A includes class B's header, which includes class A's header; (this should raise a red flag that the design of the class structure is probably not optimal). For more information, see ​this page, for example.
+
+Forward declaration for Boost shared_ptr::
+
+    namespace boost {
+    template <class T>
+    class shared_ptr;
+    }
+
 There are some structures in PSI4 that do not lend themselves currently to be forward declared. Many of the DPD structures cannot be forward declared without a very minor modification. If when you try to forward declare a structure and the compiler generates an error fix it. Do not be lazy and just include the header file. Try to solve the problem blocking you from forward declaring. If you have problems, get help.
 
-For example, in matrix.h of libmints we need to make reference to a dpdfile2 structure. Here is the structure from dpd.h:
+For example, in ``matrix.h`` of libmints we need to make reference to a dpdfile2 structure. Here is the structure from dpd.h::
 
-typedef struct {
-  int dpdnum;                         /* dpd structure reference */
-  char label[PSIO_KEYLEN];
-  int filenum;
-  int my_irrep;
-  psio_address *lfiles;
-  dpdparams2 *params;
-  int incore;
-  double ***matrix;
-} dpdfile2;
-As this structure stands it cannot be forward declared. To forward declare something you need to know its name. Technically this structure does not have name. To make this structure able to be forward declare we give it the name _dpdfile2:
+    typedef struct {
+      int dpdnum;                         /* dpd structure reference */
+      char label[PSIO_KEYLEN];
+      int filenum;
+      int my_irrep;
+      psio_address *lfiles;
+      dpdparams2 *params;
+      int incore;
+      double ***matrix;
+    } dpdfile2;
 
-typedef struct _dpdfile2 {
-  int dpdnum;                         /* dpd structure reference */
-  char label[PSIO_KEYLEN];
-  int filenum;
-  int my_irrep;
-  psio_address *lfiles;
-  dpdparams2 *params;
-  int incore;
-  double ***matrix;
-} dpdfile2;
-To make this consist with how people use this structure we forward declare it as (in matrix.h):
+As this structure stands it cannot be forward declared. To forward declare something you need to know its name. Technically this structure does not have name. To make this structure able to be forward declare we give it the name ``_dpdfile2``::
 
-struct _dpdfile2;            // This is the forward declaration
-typedef _dpdfile2 dpdfile2;  // Typedef the forward declaration to match dpd.h
-Including Extra Header Files
+    typedef struct _dpdfile2 {
+      int dpdnum;                         /* dpd structure reference */
+      char label[PSIO_KEYLEN];
+      int filenum;
+      int my_irrep;
+      psio_address *lfiles;
+      dpdparams2 *params;
+      int incore;
+      double ***matrix;
+    } dpdfile2;
+
+To make this consistent with how people use this structure, we forward declare it as (in matrix.h)::
+
+    struct _dpdfile2;            // This is the forward declaration
+    typedef _dpdfile2 dpdfile2;  // Typedef the forward declaration to match dpd.h
+    Including Extra Header Files
 
 Do not include superfluous header files in your source code. This results in slower compilation times.
 
 Options Names
+-------------
 
 A few guidelines for standardizing option names among modules.
 
