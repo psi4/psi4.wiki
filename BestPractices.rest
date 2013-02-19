@@ -166,9 +166,9 @@ A few guidelines for standardizing option names among modules.
 * You're not welcome to add CHARGE or MULTP options. Plan to get these quantities from the molecule object. Since we frequently use subsets of systems (with their own charge and multiplicity), this is safer.
 * Conform. Just grep 'add' psi4/src/bin/psi4/read_options.cc to get a list of all the option names in PSI4 and try to match any conventions you find.
 * If you have a quantity you'd like to call a cutoff, a threshold, a tolerance, or a convergence, consider the following guidelines in naming it.
-* If its value is typically greater than ~0.001, give it a name with CUTOFF.
-* If its value is typically less than ~0.001 and quantities being tested against the option are more valuable with larger values (e.g., integrals, occupations, eigenvectors), give it a name with TOLERANCE.
-* If its value is typically less than ~0.001 and quantities being tested against the option are more valuable with smaller values (e.g., energy changes, residual errors, gradients), give it a name with CONVERGENCE.
+    * If its value is typically greater than ~0.001, give it a name with CUTOFF.
+    * If its value is typically less than ~0.001 and quantities being tested against the option are more valuable with larger values (e.g., integrals, occupations, eigenvectors), give it a name with TOLERANCE.
+    * If its value is typically less than ~0.001 and quantities being tested against the option are more valuable with smaller values (e.g., energy changes, residual errors, gradients), give it a name with CONVERGENCE.
 * In deciding how to arrange words in an option name, place the context first (e.g., MP2_AMPS_PRINT, TRIPLES_DIIS). This means PRINT will generally be at the end of an option name.
 * Use INTS_TOLERANCE (not schwarz_cutoff)
 * H in an option name is reserved for Hamiltonian (or hydrogen). Hessian should be HESS.
