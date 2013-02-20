@@ -41,7 +41,7 @@ To enable an existing psi4 repository to work with both sirius and github:
 
 * add a new remote for github, tagged ``gh`` ::
 
-    >>> git remote add gh git@github.com/psi4/psi4
+    >>> git remote add gh git@github.com:psi4/psi4
     >>> git remote -v
     gh	git@github.com/psi4/psi4 (fetch)
     gh	git@github.com/psi4/psi4 (push)
