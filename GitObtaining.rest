@@ -57,6 +57,13 @@ To enable an existing psi4 repository to work with both sirius and github:
 
 .. warning:: sirius and github are not rigorously synched at present
 
+If during the first clone or pull operation, you get ::
+    
+    Permission denied (publickey).
+    fatal: The remote end hung up unexpectedly
+
+you will need to generate and/or add a public key to github. See the following for details: https://help.github.com/articles/generating-ssh-keys
+
 Switching origin to GitHub
 --------------------------
 
