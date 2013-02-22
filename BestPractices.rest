@@ -196,3 +196,10 @@ A few guidelines for standardizing option names among modules.
 * Properties should be governed by a PROPERTIES array for the root of interest or by a PROPERTIES_ALL array for all roots in a multi-root calc. Since no module conforms to this right now, use PROPERTY alone and PROP in multi-part option as PROP_ROOT, PROP_ALL, PROP_SYM to conform.
 * Use DF (not ri) for density-fitting and resolution-of-the-identity option names. Only the basis sets are staying as -RI since that's what EMSL uses.
 * more to come, perhaps
+
+
+Programmer gotchas
+------------------
+
+* When pushing a wave function onto Process:environment via Process::environment.set_wavefunction(boost::shared_ptr<Wavefunction> yourwfn), be sure to reset the checkpt_ object by chkpt_.reset() before yourwfn goes out of scope.  Neglecting to do so results in a segfault.
+
