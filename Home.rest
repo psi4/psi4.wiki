@@ -3,7 +3,7 @@ PSI
 
 .. image:: https://github.com/psi4/psi4/raw/master/media/logos/psi4banner.png
 
-Welcome to the psi4 developers' page
+Welcome to the PSI4 developers' page
 ------------------------------------
 
 The PSI4 Project aims to provide very efficient code for quantum chemistry, using the latest techniques such as density fitting, Cholesky decomposition, and Laplace energy denominators. The code will be open-source and given away for free, to maximize its impact in science and engineering. We are adding shared-memory and distributed-memory parallel algorithms, and some parts of the code are being adapted to utilize graphical processing units (GPUs).
