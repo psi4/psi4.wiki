@@ -29,7 +29,7 @@ Psi4 is hosted as a private repository on GitHub. Therefore the first step to ac
 
 To check out a fresh working copy of the repository (if you get a 401 error, check your ``git --version``. It needs to be at least 1.7.10)(to avoid retyping your password, follow the instructions on password caching at https://help.github.com/articles/set-up-git)::
 
-  git clone git@github.com/psi4/psi4.git
+  git clone git@github.com:psi4/psi4.git
 
 To enable an existing psi4 repository to work with both sirius and github:
 
