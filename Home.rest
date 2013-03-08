@@ -43,12 +43,6 @@ Latest Accomplishments
 * User-friendly interface to Kállay's ​`MRCC code <http://tc03.fkt.bme.hu>`_
 * Interface to ​`PubChem <http://pubchem.ncbi.nlm.nih.gov>`_ to allow chemical names in lieu of coordinates in molecule inputs
 
-Latest Plans
-------------
-
-* GPU coupled-cluster code
-* Large-scale CIS code
-* Finish bringing over the rest of the PSI3 capabilities
 
 PSI4 Source Code
 ----------------
