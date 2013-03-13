@@ -100,3 +100,45 @@ Switch to the master branch and merge `greatcode` into it. ::
     % git merge greatcode
 
 The master branch now contains greatcode.
+
+Tangled Rebasing
+----------------
+
+When `greatcode` is significantly behind and ahead of `master` (long left and right lines in https://github.com/psi4/psi4/branches) or people have made mistakes in checking in code, rebasing may not be straightforward. Here's a few commands that can help.
+
+If you do a rebase (within a branch or from `master`), and you want to discard the whole thing, examine reflog::
+
+    % git reflog --all
+    0012758 refs/heads/efp@{0}: commit: Add back changes that got lost in the rebase and slight tweaks for proper running.
+    6001c28 refs/heads/efp@{1}: rebase finished: refs/heads/efp onto 6d40a1c06fc5af6f4e983ac8d95b28121a2b78b1
+    0d45649 refs/heads/efp@{2}: commit: Repeat commit of libefp interface that had been lost in merge commit
+    b4b25c4 refs/heads/efp@{3}: reset: moving to b4b25c4
+    89ae8fc refs/heads/efp@{4}: rebase -i (finish): refs/heads/efp onto 6a145ef
+    b4b25c4 refs/heads/efp@{5}: rebase -i (finish): refs/heads/efp onto 6a145ef
+    d096b42 refs/heads/efp@{6}: branch: Created from refs/remotes/origin/efp
+
+The above shows an interactive rebase of the efp branch that's good (`b4b25c4`), followed by one that's bad (`89ac8fc`), so we reset the code base to the end of the good changeset::
+
+    git reset --hard b4b25c4
+
+There's a commit atop the good changeset (`0d45649`), then a final (non-interactive) `git rebase master` that finishes at `6001c28`, and a last commit (`0012758`). For a within-branch rebase that you want to make sure didn't alter the final state of the code, reflog's useful again. For example, to make sure after rebase `b4b25c4` above that code wasn't lost, one could run the following and hope for a clean output::
+
+    git diff HEAD d096b42
+
+One reason why the above might not have given a clean 
+
+One way to find how many `greatcode` commits are going to replay on top of `master` is by::
+
+    git merge-base greatcode master
+
+    % git merge-base efp master
+    6d40a1c06fc5af6f4e983ac8d95b28121a2b78b1
+    % git show     6d40a1c06fc5af6f4e983ac8d95b28121a2b78b1
+    commit 6d40a1c06fc5af6f4e983ac8d95b28121a2b78b1
+    Merge: 6db5dae d9eb4dd
+    Author: Eugene DePrince <deprince@Eugenes-MacBook-Pro.local>
+    Date:   Mon Mar 11 19:46:55 2013 -0400
+
+        Merge branch 'master' of github.com:psi4/psi4
+
+sdfdsl
