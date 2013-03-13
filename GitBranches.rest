@@ -30,55 +30,73 @@ Local Branches
 The preferred practice is to leave your master branch to only reflect the current state of the repository on GitHub. That being said, all your local development should reside on a different branch. This branch can reside locally only or can be backed-up to GitHub with `git push origin greatcode` and `git pull origin greatcode`. Periodically (if your branch is long-lived) or when you are ready to check in changes, your code will need to be merged into the master branch.
 
 Creating a branch
++++++++++++++++++
 
-There are two ways of creating and checking out a new local branch:
+There are two ways of creating and checking out a new local branch. If a remote branch you want isn't available, you may need to `git pull` just this once instead of `git pull origin master`. ::
 
-git branch greatcode
-git checkout greatcode
-or
+    git branch greatcode
+    git checkout greatcode
 
-git checkout -b greatcode
+or ::
+
+    git checkout -b greatcode
+
 Listing local branches
+++++++++++++++++++++++
 
-% git branch
-  2ndderiv
-  cdsalcs
-  configure
-  dmatrix
-  f12
-* master
-  strategy
-This lists all the local branches in the current source tree. The branch with the * indicates the current branch.
+This lists all the local branches in the current source tree. The branch with the * indicates the current branch.::
+
+    % git branch
+      2ndderiv
+      cdsalcs
+      configure
+      dmatrix
+      f12
+    * master
+      strategy
 
 Switching branches
+++++++++++++++++++
 
-git checkout cdsalcs
-In this example I'm switching to the cdsalcs branch in the list above.
+In this example I'm switching to the cdsalcs branch in the list above. ::
+
+    git checkout cdsalcs
 
 Deleting branches
++++++++++++++++++
 
-Be careful that you do not delete a branch you need!
+Be careful that you do not delete a branch you need! ::
 
-git branch -d cdsalcs
-If the branch you want to delete is not fully merged into either its parent branch, git will complain. To force git to delete the branch:
+    git branch -d cdsalcs
 
-git branch -D cdsalcs
-Merging branches
+If the branch you want to delete is not fully merged into either its parent branch, git will complain. To force git to delete the branch::
 
-So you're ready to merge in your greatcode branch into the master branch. First, make sure you're on the greatcode branch:
+    git branch -D cdsalcs
 
-% git status
-# On branch greatcode
-nothing to commit (working directory clean)
-Ensure greatcode has any and all new updates from the master branch:
+Merging (Rebasing) Branches
+---------------------------
 
-% git rebase master
+So you're ready to merge in your `greatcode` branch into the `master` branch. First make sure `master` is up-to-date, then move to the `greatcode` branch::
+
+    git checkout master
+    git pull origin master
+    git checkout greatcode
+
+Next, make quite sure you're on the `greatcode` branch::
+
+    % git status
+    # On branch greatcode
+    nothing to commit (working directory clean)
+
+Ensure greatcode has any and all new updates from the master branch::
+
+    % git rebase master
+
 Resolve any conflicts and compile the code to make sure no bugs have been introduced.
 
-Switch to the master branch
+Switch to the master branch and merge `greatcode` into it. ::
 
-% git checkout master
-and merge greatcode into it.
+    % git checkout master
+    % git merge greatcode
 
-% git merge greatcode
 The master branch now contains greatcode.
