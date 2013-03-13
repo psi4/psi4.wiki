@@ -149,3 +149,7 @@ Change nothing in the resulting script. This skips all the merge commits, and pr
 
 The general course of a `git rebase master` is to issue the command, wait for it to stop when it can't apply changesets, run `git status` to see what files are under contention, resolve the conflicts in each file and `git add` or `git rm` file as appropriate. Adding is sufficient, there's no need to commit unless it prompts you with a vi window. Issue `git rebase --continue` and repeat the process until all changesets have been applied. If upon continuing it asks if you forgot to git add and mentions skipping the commit, if `git status` shows nothing to change, it's fine to take the advice and issue `git rebase --skip`.
 
+Since the above shouldn't have been nearly so complicated if you were working on a solo branch, `greatcode` was probably a shared branch, and you had better have warned all your collaborators to check in their code before the whole rebasing process started (in fact, everywhere on the internet you will be advised not to issue the following command because you're rewriting a shared history). Issue the following and advise your collaborators that the branch is open for check-in again, and they should probably re-clone. ::
+
+    git push --force origin greatcode
+
