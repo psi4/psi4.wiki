@@ -27,6 +27,8 @@ Obtaining Psi4 from Github
 
 Psi4 is hosted as a private repository on GitHub. Therefore the first step to accessing the code is to create a GitHub account and to ask one of the primary developers to add you as a collaborator. (If you've committed substantially to Psi4 already, make sure the e-mail address with which you committed to sirius is associated (needn't be primary) with your GitHub account.) 
 
+Before you can check out a copy of PSI from Github, you must ensure that your SSH key from the machine you wish to check out PSI to has been registered with your account on Github.  Go to account settings, select SSH keys, and paste the SSH key (from .ssh/id_rsa.pub) from the machine you're using.
+ 
 To check out a fresh working copy of the repository (if you get a 401 error, check your ``git --version``. It needs to be at least 1.7.10)(to avoid retyping your password, follow the instructions on password caching at https://help.github.com/articles/set-up-git)::
 
   git clone git@github.com:psi4/psi4.git
