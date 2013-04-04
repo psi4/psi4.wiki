@@ -20,7 +20,7 @@ We had an initial beta release of the code in spring 2012. A more mature version
 PSI4 News
 ---------
 
-* Progress towards "Release Candidate 1" milestone: 92%.
+* Progress towards "Release Candidate 1" milestone: 95%.
 * Beta3 release is completed and available to a limited number of beta testers
 * A ​preview of the PSI4 code and its capabilities has been published online in Wiley Interdisciplinary Reviews: Computational Molecular Science (`DOI: 10.1002/wcms.93 <http://onlinelibrary.wiley.com/doi/10.1002/wcms.93/abstract>`_)
 * Our very fast SAPT0 code for analysis of intermolecular interactions has been published in a ​paper in the Journal of Chemical Physics (`DOI: 10.1063/1.3656681 <http://jcp.aip.org/resource/1/jcpsa6/v135/i17/p174107_s1>`_)
@@ -29,6 +29,7 @@ PSI4 News
 Latest Accomplishments
 ----------------------
 
+* Orbital-Optimized MP2, MP3, and CEPA
 * Frozen Natural Orbital (FNO) coupled-cluster
 * RHF MP4, QCISD(T), and G2 features added
 * Electrostatic potentials and general-order multipoles added
