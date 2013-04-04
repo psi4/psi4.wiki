@@ -19,3 +19,55 @@ If you need to share a tarball file for a specific branch, this can be accomplis
 If you are not already in the branch you wish to share, then make sure to precede the branchname with ``origin/``, e.g., ``--format=tar origin/4.0b1`` in the example above.
 
 To share only some particular subdirectory (e.g., the basis set data), run this command from within that directory (e.g., psi4/lib/basis).
+
+Creating a Flat Public GitHub Mirror From a Branch
+--------------------------------------------------
+
+For releases, we want the source code to be publicly accessible but not its history (which would include removed files). The steps taken for beta4 are as follows.
+
+* On the GitHub website, log in as user ``psi4`` and create a new public repo, e.g., ``psi4/psi4.0b4``
+
+* On a remote computer, clone the near-empty repo::
+
+   git clone https://github.com/psi4/psi4.0b4.git
+
+* On that same remote computer, have a directory with a clean ``psi4/psi4`` repo on the target branch, ``git checkout 4.0b4``
+
+* Edit the source location, then run the following script in the top directory of the ``psi4/psi4.0b4`` clone to copy over the tracked files (and most importantly to *not* copy over the ``.git`` directory). ::
+
+   #!/usr/bin/python
+
+   import os
+
+   # Make sure this actually have the proper branch checked out, not master
+   #   probably best to start with a fresh checkout so no psi.clean files lying around (won't see with git status)
+      path_to_branch = '/Users/loriab/linux/psihub/master/psi4'
+
+      dirs = ['bin', 'boost', 'doc', 'include', 'lib', 'm4', 'media', 'plugins', 'samples', 'src', 'tests']
+      files = ['.gitignore', 'INSTALL.rst', 'Makefile.in', 'aclocal.m4', 'configure.ac']
+
+   for gitfile in files:
+       print 'Copying %s ...' % (gitfile)
+       os.system('cp %s/%s .' % (path_to_branch, gitfile))
+       print 'Git Add %s ...' % (gitfile)
+       os.system('git add %s' % (gitfile))
+       #print 'Removing %s ...' % (gitfile)
+       #os.system('rm %s .' % (gitfile))
+
+
+   for gitdir in dirs:
+       print 'Copying %s ...' % (gitdir)
+       os.system('cp -R %s/%s .' % (path_to_branch, gitdir))
+       print 'Git Add %s ...' % (gitdir)
+       os.system('git add %s/*' % (gitdir))
+       #print 'Removing %s ...' % (gitdir)
+       #os.system('rm -rf %s .' % (gitdir))
+
+   os.system('git add -f .gitignore')
+
+* Commit the newly git added files and push to GitHub ::
+
+   git commit
+   git push origin master
+
+* Remember ``git reflog --all`` and ``git reset --hard sha`` to discard all changes
