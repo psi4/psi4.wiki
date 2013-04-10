@@ -20,6 +20,29 @@ If you are not already in the branch you wish to share, then make sure to preced
 
 To share only some particular subdirectory (e.g., the basis set data), run this command from within that directory (e.g., psi4/lib/basis).
 
+Increment the Code
+------------------
+
+* In ``configure.ac`` in the *new* branch, bump up the version number ``define([psi_version],[4.0.0-beta4])``
+
+* In ``configure.ac`` in the *master* branch, bump up the version number ``define([psi_version],[4.0.0-beta4+])``
+
+* In the new branch, check in a ``configure`` file so users don't need autoconf.
+
+* In the new branch in ``doc/sphinxman/source/conf.py.in``, edit the following. The ``SUBSTITUTE_HERE`` should be the flat repo created in the next section. ::
+
+   # Uncomment these lines for named releases
+   #version = 'beta4'
+   #release = 'beta4'
+
+   # Uncomment these lines for named releases
+   #extlinks = {'source':    ('https://github.com/psi4/SUBSTITUTE_HERE/blob/master/%s', 'psi4/'),
+   #            'srcsample': ('https://github.com/psi4/SUBSTITUTE_HERE/blob/master/samples/%s/input.dat', ''),
+   #            'srcbasis':  ('https://github.com/psi4/SUBSTITUTE_HERE/blob/master/lib/basis/%s.gbs', ''),
+   #            'srcplugin': ('https://github.com/psi4/SUBSTITUTE_HERE/blob/master/plugins/%s', ''),
+   #            'srcdb':     ('https://github.com/psi4/SUBSTITUTE_HERE/blob/master/lib/databases/%s.py', '') }
+
+
 Creating a Flat Public GitHub Mirror From a Branch
 --------------------------------------------------
 
