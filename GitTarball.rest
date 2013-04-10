@@ -50,47 +50,36 @@ For releases, we want the source code to be publicly accessible but not its hist
 
 * On the GitHub website, log in as user ``psi4`` and create a new public repo, e.g., ``psi4/psi4.0b4``
 
+* In GitHub, edit the ``README.md`` to be suitable for users.
+
 * On a remote computer, clone the near-empty repo::
 
    git clone https://github.com/psi4/psi4.0b4.git
 
-* On that same remote computer, have a directory with a clean ``psi4/psi4`` repo on the target branch, ``git checkout 4.0b4``
 
-* Edit the source location, then run the following script in the top directory of the ``psi4/psi4.0b4`` clone to copy over the tracked files (and most importantly to *not* copy over the ``.git`` directory). ::
+* On that same computer, package up the target branch into a tarball, directions above. This captures only files under git control. Unpack the tarball and move and rename directories so that the code is properly situated in the psi4.0b4 repo.
 
-   #!/usr/bin/python
+* Assume the identity of ``psi4`` to git so github repo will look like it's checked in by ``psi4`` and not you. ::
 
-   import os
+   >>> git config --list
+     user.name=Lori Burns
+     user.email=lori.burns@gatech.edu
+     credential.helper=osxkeychain
 
-   # Make sure this actually have the proper branch checked out, not master
-   #   probably best to start with a fresh checkout so no psi.clean files lying around (won't see with git status)
-      path_to_branch = '/Users/loriab/linux/psihub/master/psi4'
+   >>> git config --global user.name "psi4"
+   >>> git config --global user.email psi4aiqc+github@gmail.com
 
-      dirs = ['bin', 'boost', 'doc', 'include', 'lib', 'm4', 'media', 'plugins', 'samples', 'src', 'tests']
-      files = ['.gitignore', 'INSTALL.rst', 'Makefile.in', 'aclocal.m4', 'configure.ac']
-
-   for gitfile in files:
-       print 'Copying %s ...' % (gitfile)
-       os.system('cp %s/%s .' % (path_to_branch, gitfile))
-       print 'Git Add %s ...' % (gitfile)
-       os.system('git add %s' % (gitfile))
-       #print 'Removing %s ...' % (gitfile)
-       #os.system('rm %s .' % (gitfile))
-
-
-   for gitdir in dirs:
-       print 'Copying %s ...' % (gitdir)
-       os.system('cp -R %s/%s .' % (path_to_branch, gitdir))
-       print 'Git Add %s ...' % (gitdir)
-       os.system('git add %s/*' % (gitdir))
-       #print 'Removing %s ...' % (gitdir)
-       #os.system('rm -rf %s .' % (gitdir))
-
-   os.system('git add -f .gitignore')
+* Git add all the files and directories and files (except ``README.rst`` associated with the developers github site).
 
 * Commit the newly git added files and push to GitHub ::
 
    git commit
    git push origin master
 
-* Remember ``git reflog --all`` and ``git reset --hard sha`` to discard all changes
+* To wipe the git history and replace a codeset with an entirely new flat code set::
+
+   rm -rf .git
+   # rm and add until files look like new code set
+   # commit
+   git remote add origin https://github.com/psi4/psi4.0b4.git
+   git push -u --force origin master
