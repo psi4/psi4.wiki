@@ -4,7 +4,9 @@ Dummy
 Obtaining Psi4 from Github
 --------------------------
 
-Psi4 is hosted as a private repository on GitHub. Therefore the first step to accessing the code is to create a GitHub account and to ask one of the primary developers to add you as a collaborator. (If you've committed substantially to Psi4 already, make sure the e-mail address with which you committed to sirius is associated (needn't be primary) with your GitHub account.) After you've received e-mail from GitHub notifying you've been added to the repo and are *logged in to GitHub*, try one of the SSH or HTTP routes below, followed by the General section.
+Psi4 is hosted as a private repository on GitHub. Therefore the first step to accessing the code is to create a GitHub account and to ask one of the primary developers to add you as a collaborator. (If you've committed substantially to Psi4 already, make sure the e-mail address with which you committed to sirius is associated (needn't be primary) with your GitHub account.) After you've received e-mail from GitHub notifying you've been added to the repo and are *logged in to GitHub*, try one of the SSH_ or HTTP_ routes below, followed by the General_ section.
+
+.. _SSH:
 
 SSH
 ### 
@@ -22,6 +24,8 @@ If during the first clone or pull operation, you get ::
 
 you will need to generate and/or add a public key to github. See the following for details: https://help.github.com/articles/generating-ssh-keys
 
+.. _HTTP:
+
 HTTP
 ####
 
@@ -30,6 +34,8 @@ Alternately, you can use the http interface to github, which avoids dealing with
 To check out a fresh working copy of the repository (if you get a 401 error, check your ``git --version``. It needs to be at least 1.7.10)::
 
    >>> git clone https://github.com/psi4/psi4.git
+
+.. _General:
 
 General
 #######
