@@ -15,7 +15,6 @@ To check out a fresh working copy of the repository (if you get a 401 error, che
 
   git clone git@github.com:psi4/psi4.git
 
-
 If during the first clone or pull operation, you get ::
     
     Permission denied (publickey).
@@ -35,7 +34,7 @@ To check out a fresh working copy of the repository (if you get a 401 error, che
 General
 #######
 
-If you haven't used git on this computer before, it's worthwhile to set a couple configure lines so you'll appear in the statistics. ::
+If you haven't used git on this computer before, it's worthwhile to set a couple configure lines so you'll appear in the statistics. (``git config --list`` to see what's already set)::
 
    git config --global user.name "Your Name Here"
    git config --global user.email "your_email@example.com"
@@ -48,65 +47,10 @@ To update your current copy to include the latest commits::
 
 In this command ``origin`` is a remote identifier that refers to where the repository came from, in this case sirius. ``master`` refers to the branch from sirius you want to pull from. Issuing a git pull command will fetch and merge the requested branch into your current branch.
 
-Switching origin to GitHub
---------------------------
-
-The previous section details how your working psi4 repository can interact with both sirius and github, where the former is the default for git pull/push. This section shows how to switch that arrangement so the same repository uses the latter as default for git pull/push.
-
-* First remove the current remotes ::
-
-   >>> git remote -v
-   gh	git@github.com/psi4/psi4 (fetch)
-   gh	git@github.com/psi4/psi4 (push)
-   origin	git@sirius.chem.vt.edu:psi4 (fetch)
-   origin	git@sirius.chem.vt.edu:psi4 (push)
-   >>> git remote rm gh
-   >>> git remote rm origin
-
-* Add GitHub remote as ``origin`` ::
-
-   >>> git remote add origin    git@github.com:psi4/psi4
-   >>> git config master.remote origin
-   >>> git config master.merge refs/heads/master
-
-* Reattach to ``sirius`` remote ::
-
-   >>> git remote add sirius git@sirius.chem.vt.edu:psi4
-   >>> git remote -v
-   origin	git@github.com/psi4/psi4 (fetch)
-   origin	git@github.com/psi4/psi4 (push)
-   sirius	git@sirius.chem.vt.edu:psi4 (fetch)
-   sirius	git@sirius.chem.vt.edu:psi4 (push)
-
-To enable an existing psi4 repository to work with both sirius and github:
-
-* check that the existing remote, ``origin``, points to sirius ::
-
-    >>> git remote -v
-    origin	git@sirius.chem.vt.edu:psi4 (fetch)
-    origin	git@sirius.chem.vt.edu:psi4 (push)
-
-* add a new remote for github, tagged ``gh`` ::
-
-    >>> git remote add gh git@github.com:psi4/psi4
-    >>> git remote -v
-    gh	git@github.com/psi4/psi4 (fetch)
-    gh	git@github.com/psi4/psi4 (push)
-    origin	git@sirius.chem.vt.edu:psi4 (fetch)
-    origin	git@sirius.chem.vt.edu:psi4 (push)
-
-* now the repository can interact with sirius and github through (substitute branch if not on ``master``) ::
+To check in code to the ``master`` branch (substitute branch name if not on ``master``), make the commit locally (git's ``add`` and ``commit`` commands), then execute the following commands. If there are conflicts after the ``pull`` command, you'll need to resolve them, ``add`` and ``commit`` the resolved files, then try the ``pull`` and ``push`` commands below again. ::
 
     >>> git pull origin master
     >>> git push origin master
-    >>> git pull gh master
-    >>> git push gh master
-
-.. warning:: sirius and github are not rigorously synched at present
-
-
-Dummy
-=====
 
 Remote Branches
 ---------------
