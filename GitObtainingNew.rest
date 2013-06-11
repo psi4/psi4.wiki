@@ -1,63 +1,20 @@
 Dummy
 =====
 
-Obtaining PSI4 from Sirius
---------------------------
-
-The first thing you need to access the source code is to have your ssh public RSA key known to the source code server. Look for the file ``$HOME/.ssh/id_rsa.pub`` (or ``id_dsa.pub``) and send it to Daniel Crawford. He can then add this info to the server. If you don't have this file, run ``ssh-keygen`` and accept the defaults to create the needed file.
-
-The PSI4 source is now managed by the git distributed version control system.
-
-To checkout a working copy of the master branch into a new directory named psi4::
-
-  git clone git@sirius.chem.vt.edu:psi4
-
-To checkout a working copy into a different directory:: 
-
-  git clone git@sirius.chem.vt.edu:psi4 name_of_new_directory
-
-To update your current copy to include the latest revisions::
-
-  git pull origin master
-
-In this command ``origin`` is a remote identifier that refers to where the repository came from, in this case sirius. ``master`` refers to the branch from sirius you want to pull from. Issuing a git pull command will fetch and merge the requested branch into your current branch.
-
 Obtaining Psi4 from Github
 --------------------------
 
-Psi4 is hosted as a private repository on GitHub. Therefore the first step to accessing the code is to create a GitHub account and to ask one of the primary developers to add you as a collaborator. (If you've committed substantially to Psi4 already, make sure the e-mail address with which you committed to sirius is associated (needn't be primary) with your GitHub account.) 
+Psi4 is hosted as a private repository on GitHub. Therefore the first step to accessing the code is to create a GitHub account and to ask one of the primary developers to add you as a collaborator. (If you've committed substantially to Psi4 already, make sure the e-mail address with which you committed to sirius is associated (needn't be primary) with your GitHub account.) After you've received e-mail from GitHub notifying you've been added to the repo and are *logged in to GitHub*, try one of the SSH or HTTP routes below, followed by the General section.
 
-Before you can check out a copy of PSI from Github, you must ensure that your SSH key from the machine you wish to check out PSI to has been registered with your account on Github.  Go to account settings, select SSH keys, and paste the SSH key (from .ssh/id_rsa.pub) from the machine you're using.
+SSH
+### 
+
+Before you can check out a copy of PSI from Github, you must ensure that your SSH key from the machine you wish to check out PSI to has been registered with your account on Github.  Go to account settings, select SSH keys, and paste the SSH key (from $HOME/.ssh/id_rsa.pub) from the machine you're using. (If you don't have this file, run ``ssh-keygen`` and accept the defaults to create the needed file.)
  
-To check out a fresh working copy of the repository (if you get a 401 error, check your ``git --version``. It needs to be at least 1.7.10)(to avoid retyping your password, follow the instructions on password caching at https://help.github.com/articles/set-up-git)::
+To check out a fresh working copy of the repository (if you get a 401 error, check your ``git --version``. It needs to be at least 1.7.10)::
 
   git clone git@github.com:psi4/psi4.git
 
-To enable an existing psi4 repository to work with both sirius and github:
-
-* check that the existing remote, ``origin``, points to sirius ::
-
-    >>> git remote -v
-    origin	git@sirius.chem.vt.edu:psi4 (fetch)
-    origin	git@sirius.chem.vt.edu:psi4 (push)
-
-* add a new remote for github, tagged ``gh`` ::
-
-    >>> git remote add gh git@github.com:psi4/psi4
-    >>> git remote -v
-    gh	git@github.com/psi4/psi4 (fetch)
-    gh	git@github.com/psi4/psi4 (push)
-    origin	git@sirius.chem.vt.edu:psi4 (fetch)
-    origin	git@sirius.chem.vt.edu:psi4 (push)
-
-* now the repository can interact with sirius and github through (substitute branch if not on ``master``) ::
-
-    >>> git pull origin master
-    >>> git push origin master
-    >>> git pull gh master
-    >>> git push gh master
-
-.. warning:: sirius and github are not rigorously synched at present
 
 If during the first clone or pull operation, you get ::
     
@@ -67,12 +24,29 @@ If during the first clone or pull operation, you get ::
 you will need to generate and/or add a public key to github. See the following for details: https://help.github.com/articles/generating-ssh-keys
 
 HTTP
-^^^^
+####
 
 Alternately, you can use the http interface to github, which avoids dealing with SSH keys and instead uses your username and password for each interaction. To avoid retyping your password, follow the instructions on password caching at https://help.github.com/articles/set-up-git#password-caching . 
 
-https://github.com/psi4/psi4.git
+To check out a fresh working copy of the repository (if you get a 401 error, check your ``git --version``. It needs to be at least 1.7.10)::
 
+  git clone https://github.com/psi4/psi4.git
+
+General
+#######
+
+If you haven't used git on this computer before, it's worthwhile to set a couple configure lines so you'll appear in the statistics. ::
+
+   git config --global user.name "Your Name Here"
+   git config --global user.email "your_email@example.com"
+
+Now you can compile psi as usual. Instructions at http://sirius.chem.vt.edu/psi4manual/master/installfile.html .
+
+To update your current copy to include the latest commits::
+
+  git pull origin master
+
+In this command ``origin`` is a remote identifier that refers to where the repository came from, in this case sirius. ``master`` refers to the branch from sirius you want to pull from. Issuing a git pull command will fetch and merge the requested branch into your current branch.
 
 Switching origin to GitHub
 --------------------------
@@ -104,6 +78,31 @@ The previous section details how your working psi4 repository can interact with 
    sirius	git@sirius.chem.vt.edu:psi4 (fetch)
    sirius	git@sirius.chem.vt.edu:psi4 (push)
 
+To enable an existing psi4 repository to work with both sirius and github:
+
+* check that the existing remote, ``origin``, points to sirius ::
+
+    >>> git remote -v
+    origin	git@sirius.chem.vt.edu:psi4 (fetch)
+    origin	git@sirius.chem.vt.edu:psi4 (push)
+
+* add a new remote for github, tagged ``gh`` ::
+
+    >>> git remote add gh git@github.com:psi4/psi4
+    >>> git remote -v
+    gh	git@github.com/psi4/psi4 (fetch)
+    gh	git@github.com/psi4/psi4 (push)
+    origin	git@sirius.chem.vt.edu:psi4 (fetch)
+    origin	git@sirius.chem.vt.edu:psi4 (push)
+
+* now the repository can interact with sirius and github through (substitute branch if not on ``master``) ::
+
+    >>> git pull origin master
+    >>> git push origin master
+    >>> git pull gh master
+    >>> git push gh master
+
+.. warning:: sirius and github are not rigorously synched at present
 
 
 Dummy
