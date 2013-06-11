@@ -58,6 +58,10 @@ To check in code to the ``master`` branch (substitute branch name if not on ``ma
     >>> git pull origin master
     >>> git push origin master
 
+It is good practice before pushing commits to make sure the code compiles and passes ::
+
+    >>> make quicktests
+
 Branches
 --------
 
