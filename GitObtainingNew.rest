@@ -66,6 +66,14 @@ If during the first clone or pull operation, you get ::
 
 you will need to generate and/or add a public key to github. See the following for details: https://help.github.com/articles/generating-ssh-keys
 
+HTTP
+^^^^
+
+Alternately, you can use the http interface to github, which avoids dealing with SSH keys and instead uses your username and password for each interaction. To avoid retyping your password, follow the instructions on password caching at https://help.github.com/articles/set-up-git#password-caching . 
+
+https://github.com/psi4/psi4.git
+
+
 Switching origin to GitHub
 --------------------------
 
