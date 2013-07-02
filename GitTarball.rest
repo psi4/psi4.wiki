@@ -48,15 +48,6 @@ Creating a Flat Public GitHub Mirror From a Branch
 
 For releases, we want the source code to be publicly accessible but not its history (which would include removed files). We also want tickets to track across versions, so every new version should be checked into the ``psi4/psi4release`` repository. The steps taken for beta5 are as follows.
 
-* On the GitHub website, log in as user ``psi4`` and create a new public repo, e.g., ``psi4/psi4.0b4``
-
-* In GitHub, edit the ``README.md`` to be suitable for users.
-
-* On a remote computer, clone the near-empty repo::
-
-   git clone https://github.com/psi4/psi4.0b4.git
-
-
 * Package up the target branch into a tarball, directions above. This captures only files under git control. Unpack the tarball and rename the psi4 root directory to ``psi4release``. ::
 
    >>> tar -xvfz psi4.0b5.tar.gz
@@ -107,18 +98,3 @@ For releases, we want the source code to be publicly accessible but not its hist
 * Force push the repository to GitHub. This will wipe the git history and replace the codeset with an entirely new flat code set. ::
 
    >>> git push -u --force origin master
-
-* Git add all the files and directories and files (except ``README.rst`` associated with the developers github site).
-
-* Commit the newly git added files and push to GitHub ::
-
-   git commit
-   git push origin master
-
-* To wipe the git history and replace a codeset with an entirely new flat code set::
-
-   rm -rf .git
-   # rm and add until files look like new code set
-   # commit
-   git remote add origin https://github.com/psi4/psi4.0b4.git
-   git push -u --force origin master
