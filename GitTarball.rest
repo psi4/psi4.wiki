@@ -46,7 +46,7 @@ Increment the Code
 Creating a Flat Public GitHub Mirror From a Branch
 --------------------------------------------------
 
-For releases, we want the source code to be publicly accessible but not its history (which would include removed files). The steps taken for beta4 are as follows.
+For releases, we want the source code to be publicly accessible but not its history (which would include removed files). We also want tickets to track across versions, so every new version should be checked into the ``psi4/psi4release`` repository. The steps taken for beta5 are as follows.
 
 * On the GitHub website, log in as user ``psi4`` and create a new public repo, e.g., ``psi4/psi4.0b4``
 
@@ -57,7 +57,15 @@ For releases, we want the source code to be publicly accessible but not its hist
    git clone https://github.com/psi4/psi4.0b4.git
 
 
-* On that same computer, package up the target branch into a tarball, directions above. This captures only files under git control. Unpack the tarball and move and rename directories so that the code is properly situated in the psi4.0b4 repo.
+* Package up the target branch into a tarball, directions above. This captures only files under git control. Unpack the tarball and rename the psi4 root directory to ``psi4release``. ::
+
+   >>> tar -xvfz psi4.0b5.tar.gz
+   >>> mv psi4.0b5 psi4release
+
+* Remove the ``README.rst`` associated with the developers' GitHub site and replace it with the users' README.md, incrementing the links as necessary. ::
+
+   >>> rm README.rst
+   >>> vi README.md
 
 * Assume the identity of ``psi4`` to git so github repo will look like it's checked in by ``psi4`` and not you. ::
 
@@ -68,6 +76,37 @@ For releases, we want the source code to be publicly accessible but not its hist
 
    >>> git config --global user.name "psi4"
    >>> git config --global user.email psi4aiqc+github@gmail.com
+
+   >>> git config --list
+     user.name=psi4
+     user.email=psi4aiqc+github@gmail.com
+     credential.helper=osxkeychain
+
+* Initialize a git repository in the directory and add all the files and directories. ::
+
+   >>> git init
+   >>> git add .
+   >>> git commit
+
+* Look at the repo history and confirm that only one commit is present. ::
+
+   >>> git log
+     commit 47b23b147779c39cc29e25744edb16877dee4e30
+     Author: psi4 <psi4aiqc+github@gmail.com>
+     Date:   Tue Jul 2 19:31:20 2013 -0400
+
+          sourceforge psi4.0b5.tar.gz contents
+
+* Add the GitHub ``psi4/psi4release`` repo as a remote. ::
+
+   >>> git remote add origin https://github.com/psi4/psi4release.git
+   >>> git remote -v
+     origin	https://github.com/psi4/psi4release.git (fetch)
+     origin	https://github.com/psi4/psi4release.git (push)
+
+* Force push the repository to GitHub. This will wipe the git history and replace the codeset with an entirely new flat code set. ::
+
+   >>> git push -u --force origin master
 
 * Git add all the files and directories and files (except ``README.rst`` associated with the developers github site).
 
