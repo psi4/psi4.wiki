@@ -12,37 +12,37 @@ This is the website for PSI4 developers. If you want to become a PSI4 developer,
 
 **Users should go to the following site:** ​http://www.psicode.org
 
-We had an initial beta release of the code in spring 2012. A more mature version, Beta3, became available to collaborators and a limited number of beta-testers in October 2012.
+We had an initial beta release of the code in spring 2012 and an initial public release in April 2013.
 
-* Stable branch (4.0b3) `PSI4 Users Manual <http://sirius.chem.vt.edu/psi4manual/latest/index.html>`_
+* Stable branch (4.0bN) `PSI4 Users Manual <http://sirius.chem.vt.edu/psi4manual/latest/index.html>`_
 * Development branch (master) `PSI4 Users Manual <http://sirius.chem.vt.edu/psi4manual/master/index.html>`_
 
-PSI4 News
----------
+.. comment PSI4 News
+.. comment ---------
 
-* Progress towards "Release Candidate 1" milestone: 95%.
-* Beta3 release is completed and available to a limited number of beta testers
-* A ​preview of the PSI4 code and its capabilities has been published online in Wiley Interdisciplinary Reviews: Computational Molecular Science (`DOI: 10.1002/wcms.93 <http://onlinelibrary.wiley.com/doi/10.1002/wcms.93/abstract>`_)
-* Our very fast SAPT0 code for analysis of intermolecular interactions has been published in a ​paper in the Journal of Chemical Physics (`DOI: 10.1063/1.3656681 <http://jcp.aip.org/resource/1/jcpsa6/v135/i17/p174107_s1>`_)
-* Our frozen natural orbital (FNO) coupled cluster code has been completed and was used to demonstrate the effectiveness of natural orbitals in CCSD(T) computations of intermolecular interaction energies in the Journal of Chemical Theory and Computation (`DOI: 10.1021/ct300780u <http://dx.doi.org/10.1021/ct300780u>`_)
+.. comment * Progress towards "Release Candidate 1" milestone: 95%.
+.. comment * Beta3 release is completed and available to a limited number of beta testers
+.. comment * A ​preview of the PSI4 code and its capabilities has been published online in Wiley Interdisciplinary Reviews: Computational Molecular Science (`DOI: 10.1002/wcms.93 <http://onlinelibrary.wiley.com/doi/10.1002/wcms.93/abstract>`_)
+.. comment * Our very fast SAPT0 code for analysis of intermolecular interactions has been published in a ​paper in the Journal of Chemical Physics (`DOI: 10.1063/1.3656681 <http://jcp.aip.org/resource/1/jcpsa6/v135/i17/p174107_s1>`_)
+.. comment * Our frozen natural orbital (FNO) coupled cluster code has been completed and was used to demonstrate the effectiveness of natural orbitals in CCSD(T) computations of intermolecular interaction energies in the Journal of Chemical Theory and Computation (`DOI: 10.1021/ct300780u <http://dx.doi.org/10.1021/ct300780u>`_)
 
-Latest Accomplishments
-----------------------
+.. comment Latest Accomplishments
+.. comment ----------------------
 
-* Orbital-Optimized MP2, MP3, and CEPA energies and analytic gradients
-* Frozen Natural Orbital (FNO) coupled-cluster
-* RHF MP4, QCISD(T), and G2 features added
-* Electrostatic potentials and general-order multipoles added
-* PSI4/WebMO interface completed
-* Double-Hybrid Density Functionals enabled
-* More efficient Density Cumulant Functional Theory (DCFT) code with analytic gradients working
-* Production-level DFT code implemented for GGA, LRC, and Meta functionals. TDDFT coming soon!
-* Production-level DF-MP2 code working with RHF, UHF, ROHF references
-* ADC(2) propagator code working
-* CC gradients, CC response, CI energies, MP(n) energies, ZAPT(n) energies, EOM-CC excitation energies, CC3 energies working
-* Extremely efficient, threaded SAPT code completed
-* User-friendly interface to Kállay's ​`MRCC code <http://tc03.fkt.bme.hu>`_
-* Interface to ​`PubChem <http://pubchem.ncbi.nlm.nih.gov>`_ to allow chemical names in lieu of coordinates in molecule inputs
+.. comment * Orbital-Optimized MP2, MP3, and CEPA energies and analytic gradients
+.. comment * Frozen Natural Orbital (FNO) coupled-cluster
+.. comment * RHF MP4, QCISD(T), and G2 features added
+.. comment * Electrostatic potentials and general-order multipoles added
+.. comment * PSI4/WebMO interface completed
+.. comment * Double-Hybrid Density Functionals enabled
+.. comment * More efficient Density Cumulant Functional Theory (DCFT) code with analytic gradients working
+.. comment * Production-level DFT code implemented for GGA, LRC, and Meta functionals. TDDFT coming soon!
+.. comment * Production-level DF-MP2 code working with RHF, UHF, ROHF references
+.. comment * ADC(2) propagator code working
+.. comment * CC gradients, CC response, CI energies, MP(n) energies, ZAPT(n) energies, EOM-CC excitation energies, CC3 energies working
+.. comment * Extremely efficient, threaded SAPT code completed
+.. comment * User-friendly interface to Kállay's ​`MRCC code <http://tc03.fkt.bme.hu>`_
+.. comment * Interface to ​`PubChem <http://pubchem.ncbi.nlm.nih.gov>`_ to allow chemical names in lieu of coordinates in molecule inputs
 
 
 PSI4 Source Code
