@@ -48,6 +48,7 @@ We had an initial beta release of the code in spring 2012 and an initial public 
 PSI4 Source Code
 ----------------
 
+* `The Git Parable <http://tom.preston-werner.com/2009/05/19/the-git-parable.html>`_ -- Practicalities behind Git
 * [[GitObtainingNew]] -- Checking out the code from the Git repository (for new developers -- github only)
 * [[GitObtaining]] -- Checking out the code from the Git repository (for longtime developers -- sirius & github era)
 * [[GitBranches]] -- Managing local branches and their interaction with the repository
