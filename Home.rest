@@ -17,6 +17,9 @@ We had an initial beta release of the code in spring 2012 and an initial public 
 * Stable branch (4.0bN) `PSI4 Users Manual <http://sirius.chem.vt.edu/psi4manual/latest/index.html>`_
 * Development branch (master) `PSI4 Users Manual <http://sirius.chem.vt.edu/psi4manual/master/index.html>`_
 
+* [[ProgWkspJan2014]] -- Programming Workshop, January 2014
+
+
 .. comment PSI4 News
 .. comment ---------
 
