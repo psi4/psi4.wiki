@@ -97,3 +97,31 @@ After you've pulled changes, it's a good idea to ensure that your object directo
    % make
 
 Occasionally, even this "safe" procedure can still lead to problems like getting stuck in an infinite loop while making (if this happens, you'll see make called with increasingly large numbers after the make command, like make[ 75 ]). In that case, delete your object directory entirely and make a new one and recompile according to the installation instructions (making sure you ran autoconf in the top-level psi4 directory before configuring in the object directory).
+
+Git Push
+--------
+
+Pushing changes to the repository
+
+Make sure you are on your master branch!
+
+So your master branch is in a state that you feel is ready to commit to the main repository. All you have to do is::
+
+   % git push origin master
+
+This tells git to upload your changes to origin (where your clone originated from) to its master branch.
+
+todo: place example screen output from successful git push.
+
+If you see this when you push ::
+
+   % git push origin master
+   To git@sirius.chem.vt.edu:psi4.git
+    ! [rejected]        master -> master (non-fast-forward)
+   error: failed to push some refs to 'git@sirius.chem.vt.edu:psi4.git'
+   To prevent you from losing history, non-fast-forward updates were rejected
+   Merge the remote changes (e.g. 'git pull') before pushing again.  See the
+   'Note about fast-forwards' section of 'git push --help' for details.
+
+it means that sirius has commits that you do not. Run git pull origin master to obtain them. Resolve any conflicts and compile the code to ensure no new bugs were introduced. Once completed, try your git push again.
+
