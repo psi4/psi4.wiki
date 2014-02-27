@@ -53,6 +53,7 @@ PSI4 Source Code
 * [[GitObtaining]] -- Checking out the code from the Git repository (for longtime developers -- sirius & github era)
 * [[GitBranches]] -- Managing local branches and their interaction with the repository
 * [[GitTarball]] -- Creating a tarball file from a branch
+* [[GitTutorial]] -- Quick tutorial for Git
 
 Information about Existing Libraries and Modules
 ------------------------------------------------
