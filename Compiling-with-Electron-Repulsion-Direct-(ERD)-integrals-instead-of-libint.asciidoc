@@ -1,0 +1,24 @@
+Currently a work in progress....
+
+Important note:  To my knowledge you have to use the CMake compilation method, not the GNU make method.
+
+There is a file called INSTALL_CMAKE that will walk you through the process of building Psi4 with CMake.  This tutorial/wiki will focus on, in particular, how to do this with ERD support.  
+
+As with the normal GNU make you will need to compile in a different directory than the source.  Assuming that this directory is called Objs, and is a sub-directory of the top-level Psi4 source, change to it:
+
++cd /Path/To/Objs+
+
+Now type:
+
++../configure.cmake <options>+
+
+where, as you may guess, options is your list of compile options and it is assumed that you have not deleted or moved the configure.cmake script from the top-level directory of the Psi4 source.  For our purposes there are several options we are interested in:
+
+* --with-erd=true   This gives us the ERD package instead of libint
+* --with-f77=<Fortran_Compiler>  This is the Fortran 77 compiler we are using to compile ERD
+
+There are a variety of other settable options, which you can get a list of using:
+
++../configure.cmake -h+
+
+Other than the "--with-erd" option, for most environments the default options will likely suffice.
