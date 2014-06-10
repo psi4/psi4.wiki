@@ -75,7 +75,7 @@ Next, let's worry about BLAS and LAPACK.  If you are using Intel compilers these
 ```bash
 BLASLIB="-L/path/to/blas/lib -lblas -libs -lto -llink -lagainst"
 #If your blas lib is mkl uncomment this line:
-#BLASLIB="-L/path/to/mkl -lmkl"
+#BLASLIB="-L/path/to/mkl -mkl"
 BLASINC=/path/to/blas/include
 LAPACKLIB="-L/path/to/lapack/lib -llapack -libs -lto -link -lagainst"
 #If your lapack lib is mkl uncomment this line:
