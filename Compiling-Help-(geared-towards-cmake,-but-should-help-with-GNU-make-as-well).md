@@ -27,9 +27,7 @@ or the cmake equivalent:
 ```bash
 mkdir build
 cd build
-cmake ..
-#Presumably these steps follow, but I can't get cmake to work 
-#without the extra steps
+../configure.cmake 
 make
 make install
 ```
