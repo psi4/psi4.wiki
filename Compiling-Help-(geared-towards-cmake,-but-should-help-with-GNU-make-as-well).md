@@ -140,7 +140,38 @@ make -j 6 install
 
 <a name="CMAKE"/>
 ###Cmake
-In progress, but I wanted to save all my hard work at this point.
+There is a nice wrapper that takes a configure like syntax and sets the cmake run up for us.  Note that there are a few minor syntax changes. The biggest change is that if your BLAS/LAPACK distribution is not one library, you are stuck passing the BLAS library as a linker flag.  Our script looks
+like:
+
+```bash
+#Switch to the build directory
+cd ${BUILD}
+#This is all of our includes
+ALLINCS="-I${BLASINC} -I${LAPACKINC} -I${PYTHONINC}"
+ALLLIBS="${BLASLIB} -L${PYTHONLIB}"
+#Set our python environment variable
+export PYTHON="${PYTHONEXE}"
+#Run the generated configure file with our choosen options
+#Note "\" characters allow bash commands to be split across lines 
+#for easier reading
+#Last line is the recommended Psi4 optimization flags
+../configure.cmake --prefix="${PSIPREFIX}" \
+             --with-cc="${CCOMP}" \
+             --with-cxx="${CPPCOMP}" \
+             --with-f77="${FORTCOMP}" \
+             --with-boost-incdir="${BOOSTINC}" \
+             --with-boost-libdir="${BOOSTLIB}" \
+             --with-lapack="${LAPACKLIB}" \
+             --with-cxxflags="${ALLINCS}" \
+             --with-ldflags="${ALLLIBS}" \
+             --with-python="${PYTHONEXE}" \
+             --with-opt
+#Of course configuration will go off without a hitch so we now
+#go ahead and make, make install (-j N means using N processors FYI)
+make -j 6
+make -j 6 install
+```
+If for some reason someone actually reads this before I am done debugging, the boost flags do not exist in the configure.cmake script yet.  I have added them in my copy and when I am confident they work, they will be passed to the trunk so that other people can use them as well.
 
 
 <a name="Troubleshooting"/>
