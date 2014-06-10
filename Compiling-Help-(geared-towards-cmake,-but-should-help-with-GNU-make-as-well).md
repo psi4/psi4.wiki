@@ -28,7 +28,8 @@ or the cmake equivalent:
 mkdir build
 cd build
 cmake ..
-#Presumably these steps follow, but I can't get cmake to work without the extra steps
+#Presumably these steps follow, but I can't get cmake to work 
+#without the extra steps
 make
 make install
 ```
