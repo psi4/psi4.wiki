@@ -116,7 +116,8 @@ ALLINCS="-I${BLASINC} -I${LAPACKINC} -I${PYTHONINC}"
 #Set our python environment variable
 export PYTHON="${PYTHONEXE}"
 #Run the generated configure file with our choosen options
-#Note "\" characters allow bash commands to be split across lines for easier reading
+#Note "\" characters allow bash commands to be split across lines 
+#for easier reading
 #Last line is the recommended Psi4 optimization flags
 ../configure PYTHON=${PYTHONEXE} \
              --prefix="${PSIPREFIX}" \
