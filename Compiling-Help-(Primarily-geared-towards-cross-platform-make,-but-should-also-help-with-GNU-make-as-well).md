@@ -1,4 +1,3 @@
-# Compiling Help (Primarily geared towards cross platform make, but should also help with GNU make)
 <a name="Top">
 ####Table of Contents
 1. [Introduction](#Introduction)
