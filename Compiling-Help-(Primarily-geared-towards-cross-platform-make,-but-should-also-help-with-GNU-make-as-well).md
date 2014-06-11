@@ -1,17 +1,23 @@
 # Compiling Help (Primarily geared towards cross platform make, but should also help with GNU make)
+<a name="Top">
 ####Table of Contents
 1. [Introduction](#Introduction)
 2. [Define Variables](#Define Variables)
 3. [Compilation Commands](#Compilation Commands)
   1. [GNU make](#GNU Make)
   2. [Cmake](#CMAKE)
+      1. [Known Issues](#CMAKEIssues)
 4. [Troubleshooting](#Troubleshooting)
+   1. [Undefined References](#UndRef)
+   2. [General Advice](#GenAdv)
 
 <a name="Introduction"/>
 ## Introduction
-As of writing (6-10-2014) Psi4 supports two build methods: GNU make and Cross Platform make (i.e. cmake).  The former of these is already well documented in the Psi4 manual, the latter is not.  The purpose of this wiki is largely to help install Psi4 with cmake, but since the process will be very similar, aside from what you have to call things, I have included the instructions for GNU make as well.
+[Return to top](#Top)
 
-If everything is in the standard places, and you want Psi4 to be installed in standard places, these builds should go off without a hitch.  Of course life isn't that simple and likely you have an "intelligently" designed system that has include files in `/usr/lib` and libraries in `/tmp` and all sorts of other wonderful things that hardcore programmers would shake their head at, or maybe you don't have root access, or...  Regardless of why you can't just do a normal GNU make build:
+As of writing (6-10-2014) Psi4 supports two build methods: GNU make and Cross Platform make (i.e. cmake).  The former of these is already well documented in the Psi4 manual, the latter is not.  The purpose of this wiki is largely to help install Psi4 with cmake, but since the process will be very similar, aside from what you have to call things, I have included the instructions for GNU make here as well.
+
+If everything is in the standard places, and you want Psi4 to be installed in standard places, these builds should go off without a hitch.  Of course in 99.9% of cases, life isn't that simple and likely you suffer from  problems associated with "intelligently" designed systems such as: having include files in `/usr/lib`, libraries in `/tmp`, you don't have root access, or...  Regardless of why you can't just do a normal GNU make build (which is, in case you forgot):
 
 ```bash
 autoconf
@@ -34,13 +40,15 @@ make install
 
 this wiki is here to help you.  
 
-Before we start, let me give you my personal recommendation, which is to create a bash script (or whatever scripting language/shell you want) for the commands that follow, so that as you discover more and more problems with the build, you do not have to remember how you solved previous ones.  I will assume you are using bash on a Linux like system, but I am not using any super tricky bash commands, meaning you should be able to translate, via inspection, to whatever language you prefer, with minimal effort.  Perhaps someone more versed in compiling in other operating systems can add comments pertaining to how the instructions change for those things later.
+Before we start, let me give you my personal recommendation, which is to create a bash script (or whatever scripting language/shell you want) for the commands that follow, so that as you get further in the build, you do not have to remember how you solved previous problems.  Additionally, it makes it very easy to replicate your build if something goes wrong.  I will assume you have taken this advice, are using bash, and are in a Linux like environment.  However, I am not using any super tricky bash commands, so you should be able to translate, via inspection, to whatever language you prefer.  Perhaps someone more versed in compiling in other operating systems can add comments pertaining to how the instructions change for those things.
 
-All of the Psi4 files live in some directory, which we term the top-level directory.  Your compilation script should live just inside this directory and should be called from this directory.  It first will set some variables, make a build directory, and then call the appropriate build commands.
+All of the Psi4 files live in some directory, which we term the top-level directory.  Your compilation script should live just inside this directory and should be called from this directory.  The basic outline of this script will be set some variables, make a build directory, and then call the appropriate build commands.
 
 <a name="Define Variables"/>
-#Define Variables
-The very first thing you should worry about is your compiler.  Psi4 is written entirely in C and C++; however, due to interfacing issues with BLAS/LAPACK or if you are compiling ERD, you will may need a Fortran compiler as well.  If you can find your C and C++ compilers, the Fortran one should be there too, so for simplicity just get the Fortran one as well.  Likely you have such compilers in `/usr/bin` and (c)make will find them by default.  On a Linux box these compilers will likely be gcc,g++, and gfortran; however, if you don't want to use these compilers, or (c)make can't find any in that directory start a script, and add something like this to it:
+##Define Variables
+[Return to top](#Top)
+
+The very first thing you should worry about is your compiler.  Psi4 is written entirely in C and C++; however, due to interfacing issues with BLAS/LAPACK or if you are compiling ERD, you may/will need a Fortran compiler as well.  If you can find your C and C++ compilers, the Fortran one should be there too, so for simplicity just get the Fortran one while you are there.  Likely you have such compilers in `/usr/bin` and (c)make will find them by default.  On a Linux box these compilers will likely be gcc, g++, and gfortran; however, if you don't want to use these compilers because you for example have access to the Intel compilers (which produce way faster binaries) or maybe you want to use the MPI wrappers (you really do want to start doing this or you will be missing out on lots of awesomeness).  Regardless start a script, and add something like this to it:
 
 ```bash
 #!/bin/sh
@@ -91,8 +99,8 @@ PYTHONINC=/path/to/python/includes
 
 <a name="Compilation Commands"/>
 ##Compilation Commands
-<a name="GNU Make"/>
-### GNU Make
+[Return to top](#Top)
+
 Now we just need the actual compile commands in our script.  Regardless of whether we are doing make or cmake, we should make a directory that will contain our objects that is *not* the top-level directory.  Typically this is instead a subdirectory named build or something more descriptive like GNUbuild.  Let's call it build:
 
 ```bash
@@ -102,6 +110,10 @@ if [ ! -d ${BUILDDIR} ]; then
    mkdir ${BUILDDIR}
 fi
 ```
+
+<a name="GNU Make"/>
+### GNU Make
+[Return to top](#Top)
 
 Here is where the compilations between make and cmake differ.  Focusing on make first:
 
@@ -138,6 +150,8 @@ make -j 6 install
 
 <a name="CMAKE"/>
 ###Cmake
+[Return to top](#Top)
+
 There is a nice wrapper that takes a configure like syntax and sets the cmake run up for us.  Note that there are a few minor syntax changes. The biggest change is that if your BLAS/LAPACK distribution is not one library, you are stuck passing the BLAS library as a linker flag.  Our script looks
 like:
 
@@ -172,7 +186,10 @@ make -j 6 install
 
 If for some reason someone actually reads this before I am done debugging, the boost flags do not exist in the configure.cmake script yet.  I have added them in my copy and when I am confident they work, they will be passed to the trunk so that other people can use them as well.  For the time being, cmake will look through your system and see if it can find your boost (if it's in a non-standard location it will likely fail).  If it fails to find boost, it will build it.
 
+<a name="CMAKEIssues"/>
 #### Known bugs and work arounds
+[Return to top](#Top)
+
 At least for me, the build will crash somewhere around 50% and claim that it can't find "vector3.i" for the headerfile libmints/vector3.h.  This is caused by the fact that somewhere in the cmake build (I am still trying to track down where this occurs) the header files for libmints (and all of the other libraries) are currently being copied to `TOP_LEVEL/include/libmints`, but this one is being missed likely, because of it's non-standard extension.  Simply sym linking it there should fix the problem for now (from `TOP_LEVEL/include/libmints`):
 
 ```bash
@@ -180,7 +197,54 @@ ln -s ../../src/lib/libmints/vector3.i
 ```
 
 
+
 <a name="Troubleshooting"/>
 ##Troubleshooting
-If your configure fails look at `${BUILDDIR}/config.log` and see if you can discern why.  If it fails during compilation then apply standard compiling debugging techniques.  Sorry, it's hard to write general advice beyond this unless I have specific errors to deal with.  Let me know the sorts of errors people run into and if they are general enough I can add them here.
-             
+[Return to top](#Top)
+
+<a name="UndRef"/>
+### Undefined References
+[Return to top](#Top)
+
+Unfortunately one of the "wonderful" things about supporting two builds is that people usually only worry about using one or the other.  This means if I add some great feature and only make sure Psi4 compiles with this great feature under GNU make, I have very likely broken the cmake build, and vice versa.  Both builds need to know about new directories and source files and failing to tell them about these changes breaks them (Depending on the code in the various CMakeLists.txt and Makefile.in files they may be tolerant off this to an extent).  The point being as code is developed, it is increasingly common that the build systems will break.  In fact at the time of this writing, the cmake build had been broken.
+
+Typically such breaks will manifest as undefined references at linking.  If you get such a problem locate the source code file that contains the reference.  Then add it to the appropriate file.  To do this, lets say `src/lib/libunicorn/libunicorn.cc` now contains an undefined reference to void `shootrainbows()`, which is contained in file `unicorn.cc`.  If the build is not finding the `libunicorn` directory then make sure `src/lib/CMakeLists.txt` contains:
+
+```cmake
+add_subdirectory(libunicorn)
+``` 
+
+and `src/lib/Makefile.in` contains:
+
+```make
+subdirs = libint \
+                  libderiv \
+      <lots of other libraries that already exist>
+          libunicorn
+```
+
+then in `src/lib/libunicorn/CMakeLists.txt` find the line that looks like:
+
+```cmake
+set(SRC sourcefile1.cc sourcefile2.cc ...)
+```
+
+and add `unicorn.cc` to it.  In `src/lib/libunicorn/Makefile.in` check for a line like:
+
+```make
+TRUECXXSRC = $(notdir $(wildcard $(srcdir)/*.cc))
+```
+
+if you find this line you are good because it is a wildcard matching pattern that automatically adds all source files with extension ".cc".  If instead there is a list of source files, like:
+
+```make
+TRUECXXSRC = pony.cc cuddle.cc <other source files>
+```
+
+simply add `unicorn.cc` to the list.
+
+<a name="GenAdv"/>
+###General debugging advice
+[Return to top](#Top)
+
+Detailed errors caused by autoconf's `configure` will appear in `${BUILDDIR}/config.log`.  This file is long as it prints out all sorts of debugging information.  I suggest you start from the bottom and search backwards for "error", `?error` in vi. The cmake configure is usually a lot more explicit about what your error is.  
