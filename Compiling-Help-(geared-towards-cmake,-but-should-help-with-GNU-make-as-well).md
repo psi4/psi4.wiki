@@ -169,7 +169,15 @@ export PYTHON="${PYTHONEXE}"
 make -j 6
 make -j 6 install
 ```
-If for some reason someone actually reads this before I am done debugging, the boost flags do not exist in the configure.cmake script yet.  I have added them in my copy and when I am confident they work, they will be passed to the trunk so that other people can use them as well.
+
+If for some reason someone actually reads this before I am done debugging, the boost flags do not exist in the configure.cmake script yet.  I have added them in my copy and when I am confident they work, they will be passed to the trunk so that other people can use them as well.  For the time being, cmake will look through your system and see if it can find your boost (if it's in a non-standard location it will likely fail).  If it fails to find boost, it will build it.
+
+#### Known bugs and work arounds
+At least for me, the build will crash somewhere around 50% and claim that it can't find "vector3.i" for the headerfile libmints/vector3.h.  This is caused by the fact that somewhere in the cmake build (I am still trying to track down where this occurs) the header files for libmints (and all of the other libraries) are currently being copied to `TOP_LEVEL/include/libmints`, but this one is being missed likely, because of it's non-standard extension.  Simply sym linking it there should fix the problem for now (from `TOP_LEVEL/include/libmints`):
+
+```bash
+ln -s ../../src/lib/libmints/vector3.i
+```
 
 
 <a name="Troubleshooting"/>
