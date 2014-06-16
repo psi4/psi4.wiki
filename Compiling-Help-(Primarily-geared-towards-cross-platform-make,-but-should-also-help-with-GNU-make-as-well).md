@@ -183,8 +183,6 @@ make -j 6
 make -j 6 install
 ```
 
-If for some reason someone actually reads this before I am done debugging, the boost flags do not exist in the configure.cmake script yet.  I have added them in my copy and when I am confident they work, they will be passed to the trunk so that other people can use them as well.  For the time being, cmake will look through your system and see if it can find your boost (if it's in a non-standard location it will likely fail).  If it fails to find boost, it will build it.
-
 <a name="CMAKEIssues"/>
 #### Known bugs and work arounds
 [Return to top](#Top)
@@ -195,6 +193,7 @@ At least for me, the build will crash somewhere around 50% and claim that it can
 ln -s ../../src/lib/libmints/vector3.i
 ```
 
+With the new requirement of boost::mpi (if and only if you have mpi) a sort of data-race can occur while compiling.  Essentially, on enough threads, compiling Psi4 takes less time than compiling boost, causing the linking of Psi4 to crash when it tries to find boost.  The solution is simple, wait for boost to finish compiling (by default all threads finish what they are doing, when one aborts.  So the thread compiling boost will finish when the one linking crashes) then restart the compilation.  Because all of the objects have been made, all that remains is linking, which shouldn't take more than a couple of seconds.  
 
 
 <a name="Troubleshooting"/>
