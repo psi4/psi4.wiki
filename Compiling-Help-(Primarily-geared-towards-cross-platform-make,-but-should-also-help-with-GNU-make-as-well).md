@@ -183,6 +183,8 @@ make -j 6
 make -j 6 install
 ```
 
+Of course since you are a good scientist you will verify that the code works before using it.  CMAKE makes this easy for us.  In the build directory, type `make tests ARGS=-jN` where N is the number of processors you want to run on (sorry syntax is CMAKE's not mine, I would have had it `make -jN tests, just like everything else).
+
 <a name="CMAKEIssues"/>
 #### Known bugs and work arounds
 [Return to top](#Top)
