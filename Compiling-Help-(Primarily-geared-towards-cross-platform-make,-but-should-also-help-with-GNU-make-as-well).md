@@ -189,12 +189,6 @@ Of course since you are a good scientist you will verify that the code works bef
 #### Known bugs and work arounds
 [Return to top](#Top)
 
-At least for me, the build will crash somewhere around 50% and claim that it can't find "vector3.i" for the headerfile libmints/vector3.h.  This is caused by the fact that somewhere in the cmake build (I am still trying to track down where this occurs) the header files for libmints (and all of the other libraries) are currently being copied to `TOP_LEVEL/include/libmints`, but this one is being missed likely, because of it's non-standard extension.  Simply sym linking it there should fix the problem for now (from `TOP_LEVEL/include/libmints`):
-
-```bash
-ln -s ../../src/lib/libmints/vector3.i
-```
-
 With the new requirement of boost::mpi (if and only if you have mpi) a sort of data-race can occur while compiling.  Essentially, on enough threads, compiling Psi4 takes less time than compiling boost, causing the linking of Psi4 to crash when it tries to find boost.  The solution is simple, wait for boost to finish compiling (by default all threads finish what they are doing, when one aborts.  So the thread compiling boost will finish when the one linking crashes) then restart the compilation.  Because all of the objects have been made, all that remains is linking, which shouldn't take more than a couple of seconds.  
 
 
