@@ -9,6 +9,8 @@ Let's suppose we have a copy of the public repository, checked out using ::
 
    git clone https://github.com/psi4/psi4public.git psi4
 
+(If you are using ssh logins instead of https you would replace every instance of https://github.com/ in this document with git@github.com:).
+
 We can set up access to the private repository (assuming the user has been added as a collaborator) using ::
 
    git remote add priv https://github.com/psi4/psi4.git
