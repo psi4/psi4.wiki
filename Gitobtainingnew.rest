@@ -7,7 +7,7 @@ Obtaining Psi4 from Github
 Private and Public Repositories
 ################################
 
-If you just wish to get a copy of the code and not to develop with it, you can get the most recent stable release from the downloads page on Sourceforge at http://sourceforge.net/projects/psicode/, or you can get the current snapshot of the code from the public repository on GitHub at psi4/psi4public (see ToGetCode_).
+If you just wish to get a copy of the code and not to develop with it, you can get the most recent stable release from the downloads page on Sourceforge at http://sourceforge.net/projects/psicode/, or you can get the current snapshot of the code from the public repository on GitHub at psi4/psi4public (see ToGetCode_ ).
 
 Psi4 is available as both public (psi4/psi4public) and private (psi4/psi4) repositories on GitHub.  Most of our development has moved over to the public repository to make it easier for users to follow the latest updates.  However, the private repository is still available to hold branches with more sensitive development work that is not ready to be made public.
 
