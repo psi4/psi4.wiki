@@ -54,6 +54,7 @@ PSI4 Source Code
 * [[GitBranches]] -- Managing local branches and their interaction with the repository
 * [[GitTarball]] -- Creating a tarball file from a branch
 * [[GitTutorial]] -- Quick tutorial for Git
+* [[GitPublicAndPrivate]] -- How to synchronize work between the public and private repositories
 
 Information about Existing Libraries and Modules
 ------------------------------------------------
