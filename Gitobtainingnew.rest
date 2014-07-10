@@ -7,7 +7,7 @@ Obtaining Psi4 from Github
 Private and Public Repositories
 ################################
 
-If you just wish to get a copy of the code and not to develop with it, you can get the most recent stable release from the downloads page on Sourceforge at http://sourceforge.net/projects/psicode/, or you can get the current snapshot of the code from the public repository on GitHub at psi4/psi4public (see below).
+If you just wish to get a copy of the code and not to develop with it, you can get the most recent stable release from the downloads page on Sourceforge at http://sourceforge.net/projects/psicode/, or you can get the current snapshot of the code from the public repository on GitHub at psi4/psi4public (see ToGetCode_).
 
 Psi4 is available as both public (psi4/psi4public) and private (psi4/psi4) repositories on GitHub.  Most of our development has moved over to the public repository to make it easier for users to follow the latest updates.  However, the private repository is still available to hold branches with more sensitive development work that is not ready to be made public.
 
@@ -19,6 +19,8 @@ If you wish to develop with the code, the first step to accessing the code is to
 If you just wish to make a few changes independently, feel free to fork the psi4/psi4public repository, make appropriate changes, and issue a pull request.
 
 To become a collaborator of the Psi4 team, please contact one of the primary developers to add you as a collaborator.  After you've received e-mail from GitHub notifying you've been added to the repo and are *logged in to GitHub*, you can proceed with steps below.
+
+.. _ToGetCode:
 
 To Get the Code
 ###############
@@ -34,7 +36,7 @@ Before you can check out a copy of PSI from Github, you must ensure that your SS
  
 To check out a fresh working copy of the repository (if you get a 401 error, check your ``git --version``. It needs to be at least 1.7.10)::
 
-    >>> git clone git@github.com:psi4/psi4.git
+    >>> git clone git@github.com:psi4/psi4public.git
 
 If during the first clone or pull operation, you get ::
     
@@ -52,7 +54,7 @@ Alternately, you can use the http interface to github, which avoids dealing with
 
 To check out a fresh working copy of the repository (if you get a 401 error, check your ``git --version``. It needs to be at least 1.7.10)::
 
-   >>> git clone https://github.com/psi4/psi4.git
+   >>> git clone https://github.com/psi4/psi4public.git
 
 .. _General:
 
