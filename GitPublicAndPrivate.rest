@@ -41,5 +41,15 @@ Now everything is set up for us to access both repositories.
 
 Synchronizing the Repositories
 ------------------------------
+First, if you've made any changes, make sure to commit those ::
+
+   git commit
+
+Then, you can synchronize the repositories just by pulling over any changes from both of them, and then pushing the changes back to both of them ("double-pull, double-push").  You must make sure to do this *only for the master branch*.  ::
+
+   git pull pub master
+   git pull priv master
+   git push pub master
+   git push priv master
 
 
