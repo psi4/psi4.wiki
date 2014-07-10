@@ -34,7 +34,9 @@ Before you can check out a copy of PSI from Github, you must ensure that your SS
  
 To check out a fresh working copy of the repository (if you get a 401 error, check your ``git --version``. It needs to be at least 1.7.10)::
 
-    >>> git clone git@github.com:psi4/psi4public.git
+    >>> git clone git@github.com:psi4/psi4public.git psi4
+
+(The final psi4 tells git to pull over the code into a directory named psi4 instead of one named psi4public; it doesn't particularly matter what your copy of the source is called, but traditionally the developers put it in a directory called psi4.)
 
 If during the first clone or pull operation, you get ::
     
@@ -52,7 +54,7 @@ Alternately, you can use the http interface to github, which avoids dealing with
 
 To check out a fresh working copy of the repository (if you get a 401 error, check your ``git --version``. It needs to be at least 1.7.10)::
 
-   >>> git clone https://github.com/psi4/psi4public.git
+   >>> git clone https://github.com/psi4/psi4public.git psi4
 
 .. _General:
 
