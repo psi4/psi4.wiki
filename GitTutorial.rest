@@ -3,7 +3,7 @@ Obtaining PSI4 using Git
 
 As of 11 November 2013, the PSI4 master repository is publicly available on Github::
 
-   git clone https://github.com/psi4/psi4public.git
+   git clone https://github.com/psi4/psi4public.git psi4
 
 Note: this repository was formerly named psi4release.git. If you cloned that repository, you can convert to the new name by replacing psi4release with psi4public in your psi4/.git/config file.
 
