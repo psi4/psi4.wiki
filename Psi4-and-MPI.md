@@ -146,10 +146,13 @@ class Parallel{
        template<typename T>
        void bcast(T* data, const int nelem, const int bcaster, const string& CommName="NONE")const;
 
+       /* Returns the identity of the current MPI task*/
        int me(const string& CommName="NONE")const;
 
+       /* Returns the number of MPI tasks in the current communicator*/
        int nproc(const string& CommName="NONE)const;
 
+       /* Returns the current communicator*/
        string communicator() const;
 
        void MakeComm(const string& NewName, const int Color, const string& CommName="NONE");
@@ -162,12 +165,24 @@ There's a lot going on here so let's take it in steps.  The first thing we see i
 
 Developers familiar with the previous WorldComm object may know that the communicator was not a variable and instead was hard-coded to ``MPI_COMM_WORLD``, but that is a very bad idea and all developers should never assume that they are working with ``MPI_COMM_WORLD`` from now on.  So how does one figure out what communicator they actually are working with?  Call ``string communicator()``, which will return the name of the current communicator; however, if the developer just wants to operate using the current communicator, then all you have to do is not provide a communicator (or equivalently pass "NONE", but the idea is that the default argument of "NONE" tells WorldComm to use the current communicator).  Again we follow up with communicators in much more detail later and defer further conversation till then.
 
-As for the routines that are available, we have:
+As for the non-obvious routines that are available, we have:
 
 *  ``sync(const string& CommName)``, which stops program execution at this call until all tasks that are part of ``CommName`` reach this line of code.  It is essential that all tasks belonging to ``CommName`` can actually reach this part of code.  If one or more tasks can never reach this sync call, then the program will sit here indefinitely waiting for those tasks.  Be very careful when using this call.  
 
-* ``void all_gather()`` takes a vector that is distributed (blocks of it are on each MPI task) and combines it into one vector, and each process get's a copy of the resulting vector.
+* ``void all_gather()`` takes a vector that is distributed (blocks of it are on each MPI task) and combines it into one vector, and each process get's a copy of the resulting vector.  Because it calls Boost's all_gather
+implementation each block must be the same size.  This will not be possible if the amount of data is not divisible by the number of tasks.  In such case, the remainder will need to be broadcast separately.  Perhaps in the future we can address this problem within the all_gather call, but for the moment this is something to be aware of.
 
+* ``bcast()`` this is the call that broadcasts the data, from one MPI task, to all other MPI tasks.  Note that all MPI tasks on the communicator need to call it (not just the broadcaster, and not just receivers, everyone)
+
+Currently these are all of the MPI routines that have been needed, but if for example someone wants an all_reduce this would be the place to add it.  This brings us to the next topic, how WorldComm actually works.  As of right now Psi4 users, are not obligated to have MPI, thus the code needs to function both with MPI and without MPI.  For this reason ``Parallel`` is actually an "abstract base class" (quotes to be explained shortly).  From Parallel two other classes are derived ``LocalCommWrapper`` and ``MPICommunicator`` (again naming choices were inherited and are not mine, I hate these enough that I may change them though...).  As you may guess ``LocalCommWrapper`` implements all of the MPI functions for the case that there is only one MPI task.  This means that it really does a whole lot of nothing (there's not actually any data to move...).  
+
+``MPICommunicator`` on the other hand contains quite a bit of actual code.  At this point note that the MPI calls are templates, i.e. I can pass an array of doubles to ``bcast()`` just as easy as I can pass an array of strings.  For people familiar with the underlying MPI calls you know that one of the arguments to each MPI call is the type (double, char, float, etc.) of the data that is being messaged.  The Boost libraries provide an MPI extension that automatically take care of passing the data to the underlying MPI calls for us.  In fact Boost knows how to deal with passing any vectorizable (the data is stored sequentially) object to MPI.  If additional calls are added, it's important they are added in terms of the Boost MPI calls to preserve this nice templating feature.  In particular note that passing all data as "raw" data to MPI is not an acceptable solution because it is not portable (different endian-ness is handled by MPI if it knows the type, but it can't adjust raw data for you).
+
+Warning Expert Content!!  Now we come back to the air quotes around abstract-base class.  I've now told you that Parallel's MPI functions are both virtual (overriden by ``LocalCommWrapper`` and ``MPICommunicator``) and templated.  I lied; they are only templated.  In fact C++ prohibits a templated, virtual function (a compiler can't actually make usable code because virtual means the function needs to be figured out at runtime, templated means it needs to be figured out at compile time...).  The illusion of virtual-ness is maintained by having each derived class implement a function call ``XImpl()`` that has the same signature as ``X()`` in the base class, where X is an MPI function like ``bcast()``, ``sync()``, etc..  You may have noticed that ``Parallel`` is a template class, and we've totally ignored this fact up until this point.  The ``DerivedType`` parameter is actually the type of the base class and can then be used to "upcast" the base to the derived class, in turn calling the correct function.  This "trick" is known as the "curiously recursive template patter" for those wanting to know more. End Expert Content!!!  
+
+If you are just trying to code up other MPI routines looking at ``bcast()``, for example, should show you what you need to do. Just switch ``bcastImpl()`` for whatever routine you are coding up and define an ``XImpl()`` for both ``LocalCommWrapper`` and ``MPICommunicator``.  Lastly note if you were to define ``bcast()`` and ``bcastImpl()`` for ``MPICommunicator`` but not ``LocalCommWrapper`` the compiler will complain that ``LocalCommWrapper`` does not have a member ``bcastImpl()`` and fail to compile.  This is how we enforce a common interface for both our local and MPI implementations.  A corollary to this is that all functions that are meant to be called should be defined in the Parallel object and not the derived classes.  Only the implementation should be defined in the derived classes and it should be private!!!!!!
+
+Finally, the last thing we need to talk about is creating communicators and why we would want to do this.  Imagine that our SCF routine was MPI pallelized (it will be soon...) and imagine we don't have gradients for it.  One can imagine wanting to do a finite difference calculation to obtain the gradient of the energy.
 
 <a name="MPI"/>
 ## What an MPI developer needs to know
