@@ -37,13 +37,96 @@ Finally, it is worth briefly touching on MPI's relationship to OpenMP.  OpenMP o
 
 A series of big, behind-the-scenes changes are needed in order to make Psi4 MPI compatible.  First and foremost we need to implement an entire overhaul of how files are handled.  Currently there are no restrictions on which MPI task reads/or writes files (including the output file).  This means each MPI task reads and writes each file.  If we have two MPI tasks running on a node (I know I told you task==node, but in reality a task may actually be half a node, or really any combination of cores) this raises problems in that the two tasks are now competing to read and write the same data file.  If while task 1 is writing the file, task 2 starts trying to write the file, the file will be garbled.  Conversely if task 1 is trying to read the file and task 2 is writing it as task 1 reads it, task 1 will get incomplete information.  Of course there is also the possibility that the two tasks are sufficiently out of synch that task 1 writes the file, then task 2 writes the file and the only harm done is that the file is written twice; however, such behavior should never be assumed.
 
-Some attempts in Psi4 to do just this existed already.  Numerous libraries (libmints and libpsio in particular did a good job) were careful to make sure only task 0 (in true C style, MPI numbers tasks starting with 0 and as a result task 0 is often thought of as the master task, although there really is nothing intrinsically special about it other than we are always guaranteed to have a task 0) edited files.  In principle, this behavior should be contained within an object so that each developer who reads and writes files should only have to use this object for file manipulations and the object will guarantee everything is done "on the up and up".  Psi4 also provides the (slightly hidden) option to print output directly to the screen.  Although not a file per se, such printing still suffers from the possibility of each message possibly being printed multiple times.  Because within C++ stdout and files are polymorphically related, both of these problems can be handled by the same solution.
+Some attempts in Psi4 to do just this existed already.  Numerous libraries (libmints and libpsio in particular did a good job) were careful to make sure only task 0 (in true C style, MPI numbers tasks starting with 0 and as a result task 0 is often thought of as the master task, although there really is nothing intrinsically special about it other than we are always guaranteed to have a task 0) edited files.  In principle, this behavior should be contained within an object so that each developer who reads and writes files should only have to use this object for file manipulations and the object will guarantee everything is done "on the up and up".  Psi4 also provides the (slightly hidden) option to print output directly to the screen.  Although not a file per se, such printing still suffers from the possibility of each message possibly being printed multiple times.  Because within C++ stdout and files are polymorphically related, both of these problems can be handled by the same solution a new printer object.
 
-The second large change is implementing a class that will handle all of the MPI calls.  In particular such a class is important because it allows for nested MPI parallelism.  One problem with the way MPI was originally being brought into Psi4 was that it did not allow for multiple communicators (a technical aspect described below in [What an MPI developer needs to know](#MPI))
+The second large change is implementing a class that will handle all of the MPI calls.  With OpenMP parallelism each developer was (and still is) free to include their own OpenMP calls for their code.  MPI, however, is much more complicated and it is beneficial to have an object (called WorldComm for historical reasons) that will take care of much of the complexity for the developer.  The details of WorldComm are only relevant to developers who intend to use MPI, so we don't discuss it here.
 
 <a name="printer"/>
 ## Printer Object
 [Return to top](#Top)
+
+The most important change for developers to grasp pertaining to the keeping of Psi4 MPI compatible is the new printer object.  Printer objects are found in most large source codes, and as the name implies, they control all of the printing (be it to a file or the screen).  Currently the printer object is only worried about ASCII files as they are what is preventing Psi4 from running in parallel at the moment, but in theory the printer object can be expanded to binary files quite easily as well simply by changing the flags used to open the internal ``ostream`` or ``istream`` objects.  Back to the printer object. I call it an object, but it's actually a hierarchy of objects, that mirror the C++ ios classes.  The base class of the object is what I have called `PsiStreamBase` and it lives in the file: `libparallel/StreamBase.h`.  Operationally `PsiStreamBase` looks like:
+
+```c++
+class PsiStreamBase{
+   protected:
+     bool ImSpecial();
+     stringstream Buffer_;
+};
+```
+
+`ImSpecial()` defines the criteria under which a `PsiStream` actually gets to read/write to/from its `Buffer_`.  If `ImSpecial()` returns true, that means the current MPI task is allowed to read/write, otherwise, it's more or less along for the ride.  As was more or less inferred from the previous statements `Buffer_` is where each MPI task stores the data.
+
+`PsiStreamBase` has two child classes `PsiOutStream` and `PsiInStream`.  Operationally,`PsiOutStream` looks like:
+
+```c++
+class PsiOutStream : public PsiStreamBase{
+     private:
+          void DumpBuffer();
+     protected:
+          boost::shared_ptr<ostream> Stream_;
+     public:
+          void Printf(const char* format,...);
+
+          template<typename T>
+          ostream& operator<<(const T& message);
+};
+```
+
+The `PsiInStream` class is very similar, except that instead of being geared at writing to a stream, it is geared towards reading from a stream and one can just take the following discussion and substitute "write/print" with "read" and `ostream` with `istream`.  
+
+Walking through the class members.  `Stream_` is a pointer to the stream we are writing our data to.  Because `ofstreams` (files) are derived from `ostreams` (stdout and stderr), this is the class that actually implements the mechanism for printing to stdout and to an outfile.  Two interfaces to write are provided.  The first is the printf-like syntax that C defines, the other is the stream interface that C++ defines.  Both interfaces ultimately dump their data into Buffer_, so it is irrelevant which one is used, and developers are free to used the one that is more convenient for them.  As of right now every time either `Printf()` or `operator<<()` is called it then will call ``DumpBuffer()``.  ``DumpBuffer()`` is the common "leg-work" that needs to be done to convert `Buffer_` to `Stream_`, implicit in which is a call to `ImSpecial()` to determine who actually gets to print.
+
+Derived from `PsiOutStream` and `PsiInStream`, respectively are `OutFile` and `InFile`.  For the most part these are the classes you will likely be interacting with.  Again, the reading and writing mechanisms are implemented at the `PsiOutStream` or `PsiInStream` level, so the only thing this level really adds is the mechanisms to open and close `Stream_`, which is a complexity that did not exist for stdout and stdin.  Again, operationally `OutFile` looks like:
+
+```c++
+class OutFile: public PsiOutStream{
+ public:
+   OutFile(const std::string& name="",const FileMode& mode=APPEND);
+   void Open(const std::string& name ,const FileMode& mode );
+   void Close();
+};
+```
+
+If a filename is given to the ``OutFile`` constructor a file with that name will be opened by calling ``Open()``.  If you don't know the file name at construction or for whatever reason you don't want to open it right away, you may instead call the ``Open()`` function after construction.  If the file cannot be opened for whatever reason a PSIEXCEPTION will be thrown so you are guaranteed that the file is truly open when you go to write to it.  The second argument to both the constructor and ``Open()`` are an enumerated type called ``FileMode``.  These are things like ``APPEND`` or ``TRUNCATE``, which respectively mean "start writing at the end of the file, leaving contents alone" and "overwrite the file".  The last thing to note is that the file name that is passed in is relative to Psi4's current directory. 
+
+
+As for usage of these objects, the main usage will be printing to the output file (or stdout) as determined by the user.  In `include/psi4-dec.h` there is a line like:
+
+```c++
+namespace psi{
+...
+extern boost::shared_ptr<PsiOutStream> outfile;
+...
+}
+```
+
+As long as `psi4-dec.h` is in scope you can print to wherever the output is being directed (either a file or stdout) by the following options:
+
+```c++
+#include "psi4-dec.h" //Gives us psi::outfile
+#include <iomanip> //Needed for setwidth(), setprecision(), etc.
+
+/* Outside the psi namespace, (not that you'd ever do that) */
+psi::outfile->Printf("Hello %d Worlds!!!\n",2);
+(*psi::outfile)<<"Hello "<<2<<" Worlds!!!"<<endl;
+
+/*Both print "Hello 2 Worlds!!!" */
+
+/* Inside psi namespace, no need for scoping */
+outfile->Printf("Pi is %16.12f\n",3.14159265358979323846264338327950288419716939);
+(*outfile)<<"Pi is "<<setwidth(16)<<setiosflags(ios::fixed)<<setprecision(12)<<3.14159265358979323846264338327950288419716939<<endl;
+
+/* Both print "    3.141592653590"*/
+```
+
+Incidentally, let me take this time to rant about a Psi4 coding practice I see everywhere.  Note that I put `#include "psi4-dec.h"` and not `#include <psi4-dec.h>`.  There is a big difference.  Angle brackets are used for include files that are likely to come from standard libraries (defined as anything that a user would have in `/usr/lib`, so Boost, BLAS, C standard library, etc.), whereas quotes are for includes that are part of the project being built.  When a compiler comes across angle brackets it looks in standard library locations first, quotes tells it to only use standard libraries as a last resort.  Using quotes and angle brackets properly, can reduce compile time because the compiler finds includes faster.  (I will also say that there are ways to override this behavior, however, in the time I have spent looking at the Psi's build files I haven't seen such modifications so I suspect Psi is using standard build behavior.  If it is not, I will eat this rant.  I'm not a compiling guru, but I suspect the default build behavior is likely the best set-up assuming headers are included properly.)  End rant.
+
+Anyways, back to the code example.  Note that all of the code above is completely MPI safe even though nowhere did we do something like `if(WorldComm->me()==0)outfile->printf(...);` (WorldComm will be explained in [WorldComm Object](#worldcomm). Here it is just checking which MPI task we currently are.).  Also note that we are not flushing the stream anywhere.  Both stream flushing and MPI safeness are being taken care of for us, by the `OutFile` object (if printing slows Psi4 down terribly, the flush rate may need tweaked as it is currently flushing quite often).  As a casual developer, this is all you need to do to print the outfile.
+
+Lastly, it is worth mentioning that a large fraction of file pointers have been removed from the source code and I am going to encourage people not to bring them back.  In general a file should be read to memory and then closed in order to avoid having too many files open at one time.  A problem that is likely to become an issue as more and more tasks are opening and closing files.  Previously, many functions allowed for people to pass a file pointer in, which was in turn where that function printed.  In principal this could lead to a lot of open files.  My observation is that over 95% of such calls were just passing the output file; however, with the output file being a global variable, there is no such need to pass it around.
+
+It's also worth noting, that because of how the new printer object works, you can not pass it a file pointer to specify which file to print to (you tell it the name of the file it should open).  Consequentially, I swapped many of the file pointers out for `std::string` objects instead [for easy identification of which functions I did this to I renamed the argument to `std::string OutFileRMR`, which I suspect will have no conflict with any name used anywhere else in Psi and can be easily searched for (there are a lot of instances though)].  At the base of any routine that was accepting a file pointer originally, I now have a ternary operator that checks if that string is equal to "outfile", if it is the output is printed to the current output file, otherwise a file with that name is opened.  Right now the only file that should be remaining open is the output file.
 
 <a name="worldcomm"/>
 ## WorldComm Object
