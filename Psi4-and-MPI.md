@@ -132,10 +132,51 @@ It's also worth noting, that because of how the new printer object works, you ca
 ## WorldComm Object
 [Return to top](#Top)
 
+Psi4 previously included a WorldComm object; however, that object was not in widespread use and it lacked quite a bit of basic MPI support, notably support for sub-communicators (to be explained below).  As with the printer object, WorldComm is actually a hierarchy of objects, but this time it's a two level hierachy.  The base level is a class called ``Parallel`` and looks something like this:
+
+```c++
+template<typename DerivedType>
+class Parallel{
+   public:
+       void sync(const string& CommName="NONE)const;
+       
+       template<typename T>
+       void all_gather(const T* data, const int nelem, T* target, const string& CommName="NONE")const;
+       
+       template<typename T>
+       void bcast(T* data, const int nelem, const int bcaster, const string& CommName="NONE")const;
+
+       int me(const string& CommName="NONE")const;
+
+       int nproc(const string& CommName="NONE)const;
+
+       string communicator() const;
+
+       void MakeComm(const string& NewName, const int Color, const string& CommName="NONE");
+
+       void FreeComm(const string& CommName="NONE);
+};
+```
+
+There's a lot going on here so let's take it in steps.  The first thing we see is that we have some basic MPI routines (albeit with the names changed, this is what I inherited, otherwise the names would be the same as the MPI ones...) all of which take some argument ``CommName`` that defaults to "NONE".  MPI defines a group of tasks to be a communicator, the most fundamental of which is called ``MPI_COMM_WORLD`` and represents all of the tasks that a program was given at execution.  For various reasons, which we get into below, one may wish to split ``MPI_COMM_WORLD`` into what are called sub-communicators.  A sub-communicator is a subset of the ``MPI_COMM_WORLD`` communicator, meaning it may have anywhere from 1 to the total number of MPI tasks; creating sub-communicators is discussed below when we describe why you may want to.  For the time being all we need to know is that a (sub-)communicator is the collection of tasks we have available to perform our parallel work for us, hence every MPI call needs to know which tasks are performing the parallel work.  
+
+Developers familiar with the previous WorldComm object may know that the communicator was not a variable and instead was hard-coded to ``MPI_COMM_WORLD``, but that is a very bad idea and all developers should never assume that they are working with ``MPI_COMM_WORLD`` from now on.  So how does one figure out what communicator they actually are working with?  Call ``string communicator()``, which will return the name of the current communicator; however, if the developer just wants to operate using the current communicator, then all you have to do is not provide a communicator (or equivalently pass "NONE", but the idea is that the default argument of "NONE" tells WorldComm to use the current communicator).  Again we follow up with communicators in much more detail later and defer further conversation till then.
+
+As for the routines that are available, we have:
+
+*  ``sync(const string& CommName)``, which stops program execution at this call until all tasks that are part of ``CommName`` reach this line of code.  It is essential that all tasks belonging to ``CommName`` can actually reach this part of code.  If one or more tasks can never reach this sync call, then the program will sit here indefinitely waiting for those tasks.  Be very careful when using this call.  
+
+* ``void all_gather()`` takes a vector that is distributed (blocks of it are on each MPI task) and combines it into one vector, and each process get's a copy of the resulting vector.
+
+
 <a name="MPI"/>
 ## What an MPI developer needs to know
 [Return to top](#Top)
 
+This probably the easiest thing to answer.  An MPI developer needs to be familiar with the variety of topics addressed on this page as well as general MPI programming paradigms.  Moving forward, I suspect that the biggest issue that will come up is the the spawning new communicators issue as I suspect many developers are not used to doing this.  Because Psi4 is such a big program it is essential that we use communicators to manage how many tasks are available to a routine, rather then always assuming we have the maximum like most programs can do.
+
 <a name="noMPI"/>
 ## What an non-MPI developer needs to know
 [Return to top](#Top)
+
+For the most part these changes are intended to be completely transparent to a non-MPI developer other than the syntax for printing has changed slightly.  If you use the new OutFile and InFile objects, MPI is other people's problem not yours.  The other thing to note is that if you are not using MPI, there is absolutely zero reason whatsoever to call WorldComm.  If there is no MPI dependence to your code, it makes no difference whether the tasks go through it together and synced or asynchronously.  One of the biggest problems I saw previously was people setting up MPI Barriers when they didn't need them.  Setting up a barrier incorrectly  can cause the code to hang indefinitely because some tasks will not reach the barrier if your code is called from above in parallel.  Although, the WorldComm object is setup in such a way that spurious barrier calls should now be called on the correct communicator and hanging should be mitigated, if a proper communicator was not constructed then the fail safes in WorldComm can't work.
