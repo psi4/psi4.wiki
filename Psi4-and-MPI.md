@@ -1,9 +1,5 @@
 <a name="Top">
 
-****
-PAGE UNDER CONSTRUCTION.  Please check back later.
-****
-
 ####Table of Contents
 1. [What is MPI?] (#intro)
 2. [Proposed Changes](#changes)
