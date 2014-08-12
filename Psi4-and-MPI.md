@@ -182,13 +182,101 @@ Warning Expert Content!!  Now we come back to the air quotes around abstract-bas
 
 If you are just trying to code up other MPI routines looking at ``bcast()``, for example, should show you what you need to do. Just switch ``bcastImpl()`` for whatever routine you are coding up and define an ``XImpl()`` for both ``LocalCommWrapper`` and ``MPICommunicator``.  Lastly note if you were to define ``bcast()`` and ``bcastImpl()`` for ``MPICommunicator`` but not ``LocalCommWrapper`` the compiler will complain that ``LocalCommWrapper`` does not have a member ``bcastImpl()`` and fail to compile.  This is how we enforce a common interface for both our local and MPI implementations.  A corollary to this is that all functions that are meant to be called should be defined in the Parallel object and not the derived classes.  Only the implementation should be defined in the derived classes and it should be private!!!!!!
 
-Finally, the last thing we need to talk about is creating communicators and why we would want to do this.  Imagine that our SCF routine was MPI pallelized (it will be soon...) and imagine we don't have gradients for it.  One can imagine wanting to do a finite difference calculation to obtain the gradient of the energy.
+Finally, the last thing we need to talk about is creating communicators and why we would want to do this.  Imagine that our SCF routine was MPI parallelized (it will be soon...) and imagine we don't have gradients for it.  One can imagine wanting to do a finite difference calculation to obtain the gradient of the energy.  Finite difference calculations fall under the realm of "embarrassingly parallel" calculations, basically any calculation that subsists of a bunch of small, independent calculations.  One can imagine wanting to write an MPI routine that parallelizes these calculations.  Under a typical supercomputer allocation you probably have less MPI tasks then you do finite difference calculations, so a skeletal finite difference routine looks like:
+
+```c++
+/* Number of MPI Tasks*/
+int ntasks=WorldComm->nproc();
+
+/* Central difference has three calculations per atomic degree of freedom */
+int ncalcs=NAtoms*9;
+
+/* The number of calcs each MPI task is responsible for (assuming ncalcs modulo ntasks =0 for simplicity)*/
+int batchsize=ncalcs/ntasks;
+
+/* Get my task number*/
+int me=WorldComm->me();
+
+/* Get my loop limits */
+int batchstart=me*batchsize;
+int batchend=(me+1)*batchsize;
+
+for(int calc=batchstart;calc<batchend;++calc){
+
+   /* Do set-up for this calc*/
+
+   /* Run SCF, get energy*/
+
+   /* Do clean-up/ update component of gradient */
+
+}
+
+/* Gather the gradient up from each task*/
+WorldComm->all_gather();
+
+```
+
+A priori you may think this is all well and good, but there's a problem.  The SCF routine is parallelized with MPI too.  When it goes and sets up it's parallelization it's going to think it also has ``ntasks`` to work with.  Even worse, if the SCF routine involves a synch call then the program will hang indefinitely because only one task can get to each barrier.  Technically, this problem is also present for OpenMP as well, but OpenMP allows a simple work around by allowing one to turn off nested parallelism (OpenMP directives calling for additional parallelism, within other OpenMP parallel directives are ignored).
+
+MPI, thankfully, built support into the standard via what are known as subcommunicators.  Returning to the above example, each MPI process available to our finite difference routine is handling it's own SCF call, so we need to split the current communicator (obtained via ``WorldComm->communicator()``) into ``NTask`` subcommunicators, such that there is one MPI task per subcommunicator.  The above code becomes:
+
+
+```c++
+/* Number of MPI Tasks*/
+int ntasks=WorldComm->nproc();
+
+/* Central difference has three calculations per atomic degree of freedom */
+int ncalcs=NAtoms*9;
+
+/* The number of calcs each MPI task is responsible for (assuming ncalcs modulo ntasks =0 for simplicity)*/
+int batchsize=ncalcs/ntasks;
+
+/* Get my task number*/
+int me=WorldComm->me();
+
+/* Get my loop limits */
+int batchstart=me*batchsize;
+int batchend=(me+1)*batchsize;
+
+/* What you call the comm is arbitrary*/
+string NewCommName="OurNewComm";
+
+/* For reference*/
+string OldComm=WorldComm->communicator();
+
+/* Third argument defaults to current comm*/
+WorldComm->MakeComm(NewCommName,me);
+
+for(int calc=batchstart;calc<batchend;++calc){
+
+   /* Do set-up for this calc*/
+
+   /* Run SCF, get energy*/
+
+   /* Do clean-up/ update component of gradient */
+
+}
+
+/* Note that the all_gather call is over OldComm, not NewComm*/
+WorldComm->all_gather(...,....,...OldComm);
+
+/* After this call OldComm is the current Comm*/
+WorldComm->FreeComm(NewComm);
+
+```
+
+There are a couple things to note.  Most importantly, you need to free the communicator up!!!!! If you don't free the communicator the remainder of the code will execute under reduced parallelization.  If you call ``MakeComm``, you need to call ``FreeComm``.  The second thing to note is our MPI code is a bit more complicated now because we have to worry about which communicator things are over, in particular they are not always over the current communicator anymore (for example the all_gather call).  When you make a subcommunicator, for all intents and purposes, that is the communicator you are passing to all subfunctions; therefore you want to operate on subcommunicator's parent communicator (what we called ``OldComm``).  Note that in the example above if we would have put the ``FreeComm`` call above the ``all_gather`` call we would have actually been ok using the current comm, but in general there will be MPI calls, at the current level between the Make and Free calls; this is what I tried to demonstrate.
+
+The last thing worth mentioning about this example is the syntax for making a subcommunicator.  The second argument is what the MPI standard calls the "color" of the current MPI task.  When splitting a communicator, each task that is part of that communicator must cross that call (i.e. if tasks 0 and 1 are becoming a subcommunicator, tasks 2+ must also cross the Make call) and must provide a color.  Communicators are assigned to subcommunicators based on their color.  The number of different colors dictates the number of subcommunicators that get formed.  In the example above, I passed the task ID as the color.  Since the task ID is unique to each task, each task was assigned to it's own subcommunicator.  When each SCF call, goes to do its parallelization it will be doing so on a communicator consisting of 1 task.
+
+Hopefully from this subcommunicator discussion you can see that you need to split the communicator anytime you call a function that may contain additional MPI parallelization.  Note, that just because the function you are calling doesn't currently have MPI parallelization doesn't mean it won't in the future.  
+
 
 <a name="MPI"/>
 ## What an MPI developer needs to know
 [Return to top](#Top)
 
-This probably the easiest thing to answer.  An MPI developer needs to be familiar with the variety of topics addressed on this page as well as general MPI programming paradigms.  Moving forward, I suspect that the biggest issue that will come up is the the spawning new communicators issue as I suspect many developers are not used to doing this.  Because Psi4 is such a big program it is essential that we use communicators to manage how many tasks are available to a routine, rather then always assuming we have the maximum like most programs can do.
+An MPI developer needs to be familiar with the variety of topics addressed on this page as well as general MPI programming paradigms.  Moving forward, I suspect that the biggest issue that will come up is the the spawning new communicators issue as I suspect many developers are not used to doing this.  Because Psi4 is such a big program it is essential that we use communicators to manage how many tasks are available to a routine, rather then always assuming we have the maximum like most programs can do.
 
 <a name="noMPI"/>
 ## What an non-MPI developer needs to know
