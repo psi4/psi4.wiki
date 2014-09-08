@@ -1,5 +1,7 @@
-Dummy
-=====
+Frequently Encountered Problems for CMake Builds
+================================================
+
+### subprocess error
 
 Problem: Upon executing ``configure.cmake``, you get (``subprocess`` is the key clue):
 
@@ -14,8 +16,26 @@ Problem: Upon executing ``configure.cmake``, you get (``subprocess`` is the key 
         raise child_exception
         OSError: [Errno 2] No such file or directory
 
-Solution: The ``cmake`` executable is not in your path. 
+Solution: The ``cmake`` executable is not in your path. See [here](#nocmake)
 
 ---
 
-Problem:
+### <a name="nocmake"></a>Obtaining cmake
+
+Problem: There is no `cmake` in my path:
+
+    >>> which cmake
+    >>>
+
+Solution: On Linux, download, build, and install cmake. You may be able to use a package repository, but you'll need at least cmake 2.8.
+
+On Mac, obtain a `dmg` from <http://www.cmake.org/download/>. After the usual Mac installation process, it will install to your `/Applications` folder. `echo $PATH` to see what directories are already in your path. Navigate to one that doesn't look too OS vital (I use `~/bin` but this isn't by default in the path) and create a symlink.
+
+    ln -s /Applications/CMake.app/Contents/bin/cmake cmake
+
+Now `cmake` should be available.
+
+    >>>which cmake
+    /Users/loriab/bin/cmake
+
+---
