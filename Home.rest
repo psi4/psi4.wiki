@@ -55,6 +55,7 @@ PSI4 Source Code
 * [[Git Tutorial|GitTutorial]] -- Quick tutorial for Git
 * [[Synchronizing Public and Private Branches|GitPublicAndPrivate]] -- How to synchronize work between the public and private repositories
 * [[Obsolete GitHub/Sirius Instructions|GitObtaining]] -- Checking out the code from the Git repository (for longtime developers -- sirius & github era)
+* [[Building with cmake|CmakeFAQ]] -- Frequently encountered problems with solutions
 
 Information about Existing Libraries and Modules
 ------------------------------------------------
