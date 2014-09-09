@@ -38,6 +38,7 @@ Now `cmake` should be available.
     >>>which cmake
     /Users/johndoe/bin/cmake
 
+Hello.
 ---
 
 ### <a name="link"></a>Issue
