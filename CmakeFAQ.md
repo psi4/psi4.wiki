@@ -39,3 +39,11 @@ Now `cmake` should be available.
     /Users/johndoe/bin/cmake
 
 ---
+
+### <a name="link"></a>Issue
+
+_Problem_:
+
+_Solution_:
+
+---
