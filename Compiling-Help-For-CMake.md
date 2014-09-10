@@ -4,11 +4,8 @@
 2. [Define Variables](#Define Variables)
 3. [Compilation Commands](#Compilation Commands)
 4. [Troubleshooting](#Troubleshooting)
-   1. [Undefined reference to libboost_mpi.a](#boostmpi)
-   2. [CMake Fails When Restarting a Build](#cmakefail)
-   3. [Compilation Fails on First File](#cmakefail2)
-   3. [Undefined References](#UndRef)
-   4. [General Advice](#GenAdv)
+   1. [Undefined References](#UndRef)
+   2. [General Advice](#GenAdv)
 5. [How to do stuff you did with GNU Make with CMAKE](#CMAKEisbetter)
    1. [Using Plugins](#plugins)
    2. [Running Tests](#tests)
@@ -153,21 +150,7 @@ make -j 6 install
 ##Troubleshooting
 [Return to top](#Top)
 
-<a name="boost mpi">
-### Undefined reference to libboost_mpi.a
-[Return to top](#Top)
-
-With the new requirement of boost::mpi (if and only if you are using the mpiwrapper compilers) a sort of data-race can occur while compiling.  Essentially, on enough threads, compiling Psi4 takes less time than compiling boost::mpi, causing the linking of Psi4 to crash when it tries to find boost.  The solution is simple, wait for boost to finish compiling (by default all threads finish what they are doing, when one aborts.  So the thread compiling boost will finish when the one linking crashes) then restart the compilation.  Because all of the objects have been made, all that remains is linking, which shouldn't take more than a couple of seconds. 
-
-<a name="cmakefail">
-###CMake Fails When Restarting a Build
-
-If you passed gcc,g++, and gfortran in via the `--with-cc`, `--with-cxx`, and `-with-f77` flags respectively, and they are the same compilers CMake finds when it queues the default compilers, you will get an error that some fundamental default variables have changed and CMake needs to be rerun.  You can either rerun it, or skip passing the flags. I recommend the latter, so that the problem does not persist.
-
-<a name="cmakefail2">
-### Compilation Fails on First File
-
-I've noticed a common problem that makes this happen.  If you pass `--with-opt` and `-with-cxx-flags="-O2 -static"` the optimization flags are passed to the compiler twice and it crashes.  The prefered method is to use the `--with-opt` flag incase what is deemed the optimal settings changes later.
+See: [CMakeFAQ](https://github.com/psi4/psi4public/wiki/CmakeFAQ)
 
 <a name="UndRef"/>
 ### Undefined References
