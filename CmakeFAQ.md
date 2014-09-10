@@ -36,6 +36,7 @@ Now `cmake` should be available.
     >>>which cmake
     /Users/johndoe/bin/cmake
 
+Note: if you do not have root access, do not want to modify your path, or simply want to specify the exact version of cmake for `configure.cmake` to use, pass the flag: `--with-cmake="/path/to/cmake` to `configure.cmake`.
 
 ---
 
