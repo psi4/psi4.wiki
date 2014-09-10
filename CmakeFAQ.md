@@ -5,7 +5,7 @@ Frequently Encountered Problems for CMake Builds
 1. [Subprocess Error](#subprocess)
 2. [CMake Command Not Found](#nocmake)
 3. [Problems Linking on OS Maverick](#MacProblems)
-4. [Boost::MPI Not Found on Parallel Builds](#BoostMPINotFound)
+4. [Boost Not Found on Parallel Builds](#BoostNotFound)
 5. [Failure Upon Rerunning configure.cmake](#CMakeFailsWhenRestarting)
 6. [Compilation Fails Quickly](#CompFailsOnFirstStep)
 7. [Linking psi4 to non-system python on mac](#pyonmac)
