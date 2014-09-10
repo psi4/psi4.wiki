@@ -40,6 +40,19 @@ Note: if you do not have root access, do not want to modify your path, or simply
 
 ---
 
+### <a name="Linking using Mac: Maverick"></a> Linking with OS Maverick
+
+_Problem_:On Macs, the following problem has been encountered by some users with the Maverick operating system:
+
+    Undefined symbols for architecture x86_64:
+            "boost::python::objects::function_object(boost::python::objects::py_function const&, std::pair const&)", referenced from:
+    boost::python::api::object boost::python::detail::make_function_aux, mpl_::int_ >(void ()(int, double),            boost::python::default_call_policies const&, boost::mpl::vector3 const&,      std::pair<boost::python::detail::keyword const, boost::python::detail::keyword const*> const&, mpl_::int_) in export_benchmarks.cc.o
+    boost::python::api::object boost::python::detail::make_function_aux, mpl_::int_ >(void ()(int, double,   int), boost::python::default_call_policies const&, boost::mpl::vector4 const&, std::pair<boost::python::detail::keyword const, boost::python::detail::keyword const*> const&, mpl_::int_) in  export_benchmarks.cc.o
+ 
+_Solution_:  A definite solution is still pending, but at least one user has noted success after "wiping out the build and starting again".  Another user has expressed success after completely reinstalling `/usr/local` with homebrew.
+
+---
+
 ### <a name="link"></a>Issue
 
 _Problem_:
