@@ -8,6 +8,7 @@ Frequently Encountered Problems for CMake Builds
 4. [Boost::MPI Not Found on Parallel Builds](#BoostMPINotFound)
 5. [Failure Upon Rerunning configure.cmake](#CMakeFailsWhenRestarting)
 6. [Compilation Fails Quickly](#CompFailsOnFirstStep)
+7. [Linking psi4 to non-system python on mac](#pyonmac)
 
 *********************************
 
@@ -92,6 +93,26 @@ _Problem_:  CMake fails to find an OpenMP flag, even though you know you have on
 _Solution_: Make sure you are not passing `--with-opt` and `-with-cxx-flags="-O2 -static"` as this passes the optimization flags to the compiler twice and it crashes.  The preferred method is to use the `--with-opt` flag in case, what is deemed the optimal settings, changes later.  If that still is not the problem set the environment variable `VERBOSE=1` and compile again.  This variable will show the actual compiling commands (i.e `g++ -c MyAwesomeFile.cc`).
 
 ---
+
+### <a name="pyonmac"></a>Linking psi4 to non-system python on mac 
+[Return to top](#Top)
+
+_Problem_: You pass a non-system python to `configure.cmake` via `--with-python=/Users/johndoe/anaconda/bin/python`. Psi4 builds and runs tests without a problem, but it's not actually running the non-system python (to confirm, in a psi4 input file, try loading a module (say, scipy) that the non-system python has but the system python hasn't).
+
+_Solution_: Confirm that the python linked to psi4 is still the system/Frameworks version.
+
+    >>> otool -L ../objdir6/bin/psi4 
+    ../objdir6/bin/psi4:
+	    /usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 169.3.0)
+	    /System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate (compatibility version 1.0.0, current version 4.0.0)
+	    /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 744.19.0)
+	    /System/Library/Frameworks/Python.framework/Versions/2.7/Python (compatibility version 2.7.0, current version 2.7.2)
+	    /usr/lib/libstdc++.6.dylib (compatibility version 7.0.0, current version 56.0.0)
+
+to be continued ...
+
+---
+
 ### <a name="link"></a>Issue 
 [Return to top](#Top)
 
