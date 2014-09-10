@@ -67,12 +67,12 @@ _Solution_:  A definite solution is still pending, but at least one user has not
 
 ---
 
-### <a name="BoostMPINotFound"></a> Boost::MPI is not found
+### <a name="BoostNotFound"></a> Boost is not found
 [Return to top](#Top)
 
-_Problem_:  When compiling with MPI compatibility, Boost::MPI is not found (if someone could post the actual error message here that would be great).
+_Problem_:  When compiling in parallel (with `make -j n` and n>1), it is possible that at the linking stage of Psi4, Boost will not be found (if someone could post the actual error message here that would be great).
 
-_Solution_:  With the new requirement of boost::mpi (if and only if you specify `--with-mpi`) a sort of data-race can occur while compiling in parallel.  Essentially, compiling Psi4 takes less time than compiling Boost::MPI, causing the linking of Psi4 to crash when it tries to find it.  For the time being, the solution is to simply wait for Boost to finish compiling (by default all threads finish what they are doing, when one aborts.  So the thread compiling boost will finish when the one linking crashes) then restart the compilation.  Because all of the objects have been made, all that remains is linking, which shouldn't take more than a couple of seconds.  In the future the build should be finagled so that all processes go to building boost first, and then build Psi4.
+_Solution_:  This stems from a sort of data-race.  Essentially under certain conditions compiling Psi4 takes less time than compiling Boost, causing the linking of Psi4 to crash.  For the time being, the solution is to simply wait for Boost to finish compiling (by default all threads finish what they are doing, when one aborts), then restart the compilation.  Because all of the objects have already been made, all that remains is linking, which shouldn't take more than a couple of seconds.  In the future the build should be finagled so that all processes go to building Boost first, and then, after Boost is built, they should build Psi4.
 
 ---
 
