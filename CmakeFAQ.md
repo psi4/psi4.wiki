@@ -99,15 +99,55 @@ _Solution_: Make sure you are not passing `--with-opt` and `-with-cxx-flags="-O2
 
 _Problem_: You pass a non-system python to `configure.cmake` via `--with-python=/Users/johndoe/anaconda/bin/python`. Psi4 builds and runs tests without a problem, but it's not actually running the non-system python (to confirm, in a psi4 input file, try loading a module (say, scipy) that the non-system python has but the system python hasn't).
 
-_Solution_: Confirm that the python linked to psi4 is still the system/Frameworks version.
+_Solution_: Confirm that the python linked to psi4 is still the system/Frameworks version. From the object directory: 
 
-    >>> otool -L ../objdir6/bin/psi4 
-    ../objdir6/bin/psi4:
+    >>> otool -L bin/psi4 
+    bin/psi4:
 	    /usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 169.3.0)
 	    /System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate (compatibility version 1.0.0, current version 4.0.0)
 	    /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 744.19.0)
 	    /System/Library/Frameworks/Python.framework/Versions/2.7/Python (compatibility version 2.7.0, current version 2.7.2)
 	    /usr/lib/libstdc++.6.dylib (compatibility version 7.0.0, current version 56.0.0)
+
+Make sure that your default python is anaconda and from the object directory make a test case, watch it fail, and confirm that the failure is due to `urandom`.:
+
+    >>> which python
+    /Users/johndoe/anaconda/bin/python
+
+    >>> make mints1
+    Test project /Users/johndoe/linux/psi4/objdir/tests
+        Start 40: mints1
+    1/1 Test #40: mints1 ...........................***Failed    7.49 sec
+
+    0% tests passed, 1 tests failed out of 1
+    ...
+
+    >>> cat tests/Testing/Temporary/LastTest.log 
+    Start testing: Sep 11 01:41 EDT
+    ----------------------------------------------------------
+    40/243 Testing: mints1
+    40/243 Test: mints1
+    Command: "/Users/johndoe/anaconda/bin/python" "/Users/johndoe/linux/psi4/tests/runtest.py"    "/Users/johndoe/linux/psi4/tests/mints1/input.dat" "/Users/johndoe/linux/psi4/objdir/testresults.log" "false" "/Users/johndoe/linux/psi4" "/Users/johndoe/linux/psi4/objdir/tests/mints1/output.dat" "/Users/johndoe/linux/psi4/objdir/bin/psi4"
+    Directory: /Users/johndoe/linux/psi4/objdir/tests/mints1
+    "mints1" start time: Sep 11 01:41 EDT
+    Output:
+    ----------------------------------------------------------
+    Traceback (most recent call last):
+      File "/Users/johndoe/linux/psi4/lib/python/inputparser.py", line 35, in <module>
+        import random
+      File "/Users/johndoe/anaconda/lib/python2.7/random.py", line 47, in <module>
+        from os import urandom as _urandom
+    ImportError: cannot import name urandom
+    Exit Status: infile ( 1 ); autotest ( None ); overall ( 1 )
+    <end of output>
+    Test time =   7.49 sec
+    ----------------------------------------------------------
+    Test Failed.
+    "mints1" end time: Sep 11 01:41 EDT
+    "mints1" time elapsed: 00:00:07
+    ----------------------------------------------------------
+
+
 
 to be continued ...
 
