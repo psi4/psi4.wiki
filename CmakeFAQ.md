@@ -99,7 +99,7 @@ _Solution_: Make sure you are not passing `--with-opt` and `-with-cxx-flags="-O2
 
 _Problem_: You pass a non-system python to `configure.cmake` via `--with-python=/Users/johndoe/anaconda/bin/python`. Psi4 builds and runs tests without a problem, but it's not actually running the non-system python (to confirm, in a psi4 input file, try loading a module (say, scipy) that the non-system python has but the system python hasn't).
 
-_Solution_: Confirm that the python linked to psi4 is still the system/Frameworks version. From the object directory: 
+Confirm that the python linked to psi4 is still the system/Frameworks version. From the object directory: 
 
     >>> otool -L bin/psi4 
     bin/psi4:
@@ -109,6 +109,13 @@ _Solution_: Confirm that the python linked to psi4 is still the system/Framework
 	    /System/Library/Frameworks/Python.framework/Versions/2.7/Python (compatibility version 2.7.0, current version 2.7.2)
 	    /usr/lib/libstdc++.6.dylib (compatibility version 7.0.0, current version 56.0.0)
 
+_Quick Solution_: Make sure that your default python is anaconda and from the object directory containing a built psi4 executable execute the following with appropriate `johndoe` substitutions. After this, making a test case, running psi4, and running <https://github.com/dgasmith/psi4numpy> should work.
+
+    >>> install_name_tool -change /System/Library/Frameworks/Python.framework/Versions/2.7/Python /Users/johndoe/anaconda/lib/libpython2.7.dylib bin/psi4
+
+    >>> export PYTHONHOME=/Users/johndoe/anaconda
+
+_Detailed Solution_: 
 Make sure that your default python is anaconda and from the object directory make a test case, watch it fail, and confirm that the failure is due to `urandom`.
 
     >>> which python
