@@ -109,7 +109,7 @@ _Solution_: Confirm that the python linked to psi4 is still the system/Framework
 	    /System/Library/Frameworks/Python.framework/Versions/2.7/Python (compatibility version 2.7.0, current version 2.7.2)
 	    /usr/lib/libstdc++.6.dylib (compatibility version 7.0.0, current version 56.0.0)
 
-Make sure that your default python is anaconda and from the object directory make a test case, watch it fail, and confirm that the failure is due to `urandom`.:
+Make sure that your default python is anaconda and from the object directory make a test case, watch it fail, and confirm that the failure is due to `urandom`.
 
     >>> which python
     /Users/johndoe/anaconda/bin/python
@@ -118,9 +118,6 @@ Make sure that your default python is anaconda and from the object directory mak
     Test project /Users/johndoe/linux/psi4/objdir/tests
         Start 40: mints1
     1/1 Test #40: mints1 ...........................***Failed    7.49 sec
-
-    0% tests passed, 1 tests failed out of 1
-    ...
 
     >>> cat tests/Testing/Temporary/LastTest.log 
     Start testing: Sep 11 01:41 EDT
@@ -147,9 +144,75 @@ Make sure that your default python is anaconda and from the object directory mak
     "mints1" time elapsed: 00:00:07
     ----------------------------------------------------------
 
+You confirmed previously with `otool -L` that your psi4 executable was linked against system python. Now we'll switch it to linking against anaconda python, make the test case again, and watch it fail again with a different error, involving `site`. 
 
+    >>> install_name_tool -change /System/Library/Frameworks/Python.framework/Versions/2.7/Python /Users/johndoe/anaconda/lib/libpython2.7.dylib bin/psi4 
 
-to be continued ...
+    >>> otool -L bin/psi4 
+    bin/psi4:
+        /usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 169.3.0)
+        /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 744.19.0)
+        /Users/johndoe/anaconda/lib/libpython2.7.dylib (compatibility version 2.7.0, current version 2.7.2)
+        /System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate (compatibility version 1.0.0, current version 4.0.0)
+        /usr/lib/libstdc++.6.dylib (compatibility version 7.0.0, current version 56.0.0)
+
+    >>> make mints1
+    Test project /Users/johndoe/linux/psi4/objdir/tests
+        Start 40: mints1
+    1/1 Test #40: mints1 ...........................***Failed    1.34 sec
+
+    >>> cat tests/Testing/Temporary/LastTest.log 
+    Start testing: Sep 11 02:12 EDT
+    ----------------------------------------------------------
+    40/243 Testing: mints1
+    40/243 Test: mints1
+    Command: "/Users/johndoe/anaconda/bin/python" "/Users/johndoe/linux/psi4/tests/runtest.py"    "/Users/johndoe/linux/psi4/tests/mints1/input.dat" "/Users/johndoe/linux/psi4/objdir/testresults.log" "false" "/Users/johndoe/linux/psi4" "/Users/johndoe/linux/psi4/objdir/tests/mints1/output.dat" "/Users/johndoe/linux/psi4/objdir/bin/psi4"
+    Directory: /Users/johndoe/linux/psi4/objdir/tests/mints1
+    "mints1" start time: Sep 11 02:12 EDT
+    Output:
+    ----------------------------------------------------------
+    Could not find platform independent libraries <prefix>
+    Could not find platform dependent libraries <exec_prefix>
+    Consider setting $PYTHONHOME to <prefix>[:<exec_prefix>]
+    ImportError: No module named site
+    Exit Status: infile ( 1 ); autotest ( None ); overall ( 1 )
+    <end of output>
+    Test time =   1.34 sec
+    ----------------------------------------------------------
+    Test Failed.
+    "mints1" end time: Sep 11 02:12 EDT
+    "mints1" time elapsed: 00:00:01
+    ----------------------------------------------------------
+
+One final step (this is the unsavory one). Take your environment variable `PYTHONHOME` and set it to the anaconda location. This essentially disables system python and forces use of anaconda python (completely reversible with `unset PYTHONHOME`, of course). Make the test again, watch it pass, and enjoy mixing psi4, numpy, scipy to your heart's content.
+
+    >>> echo $PYTHONHOME
+
+    >>> python-config --prefix
+    /Users/johndoe/anaconda
+
+    >>> export PYTHONHOME=/Users/johndoe/anaconda
+
+    >>> make mints1
+    Test project /Users/johndoe/linux/psi4/objdir/tests
+        Start 40: mints1
+    1/1 Test #40: mints1 ...........................   Passed    0.41 sec
+
+Finally, a recap of the good settings:
+
+    >>> which python
+    /Users/johndoe/anaconda/bin/python
+
+    >>> otool -L bin/psi4 
+    bin/psi4:
+        /usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 169.3.0)
+        /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 744.19.0)
+        /Users/johndoe/anaconda/lib/libpython2.7.dylib (compatibility version 2.7.0, current version 2.7.2)
+        /System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate (compatibility version 1.0.0, current version 4.0.0)
+        /usr/lib/libstdc++.6.dylib (compatibility version 7.0.0, current version 56.0.0)
+
+        >>> echo $PYTHONHOME
+        /Users/johndoe/anaconda
 
 _Background_: System python and anaconda python handle linking differently. Most notably from comparing the below, system python uses absolute paths while anaconda python doesn't specify full paths and uses `@loader_path` to select the python library from the python executable. As far as building psi4 from a C++ background, the full path to libraries that system python uses seems the right approach, but anaconda considers the relative approach as a feature. See links below for helpful discussions on this issue. As the psi4 developers learn about python environments and module packaging and distributed binaries, I daresay we'll come around to the anaconda view, but for the present, use the hack above.
 
