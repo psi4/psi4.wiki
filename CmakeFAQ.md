@@ -111,6 +111,43 @@ _Solution_: Confirm that the python linked to psi4 is still the system/Framework
 
 to be continued ...
 
+_Background_: System python and anaconda python handle linking differently. 
+
+System python
+
+    >>> /usr/bin/python-config --ldflags
+    -L/System/Library/Frameworks/Python.framework/Versions/2.7/lib/python2.7/config -ldl -framework CoreFoundation -lpython2.7 -u _PyMac_Error /System/Library/Frameworks/Python.framework/Versions/2.7/Python
+
+    >>> otool -L /usr/bin/python
+    /usr/bin/python:
+        /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 744.12.0)
+        /usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 169.3.0)
+
+    >>> otool -L /usr/bin/../lib/libpython2.7.dylib 
+    /usr/bin/../lib/libpython2.7.dylib:
+        /System/Library/Frameworks/Python.framework/Versions/2.7/Python (compatibility version 2.7.0, current version 2.7.2)
+        /usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 169.3.0)
+
+Anaconda python
+
+    >>> /Users/johndoe/anaconda/bin/python-config --ldflags
+    -ldl -framework CoreFoundation -lpython2.7 -u _PyMac_Error
+
+    >>> otool -L /Users/johndoe/anaconda/bin/python
+    /Users/johndoe/anaconda/bin/python:
+        @loader_path/../lib/libpython2.7.dylib (compatibility version 2.7.0, current version 2.7.0)
+        /usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 111.0.0)
+        /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 476.0.0)
+        /usr/lib/libgcc_s.1.dylib (compatibility version 1.0.0, current version 1.0.0)
+
+    >>> otool -L /Users/johndoe/anaconda/bin/../lib/libpython2.7.dylib 
+    /Users/johndoe/anaconda/bin/../lib/libpython2.7.dylib:
+        libpython2.7.dylib (compatibility version 2.7.0, current version 2.7.0)
+        /usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 111.0.0)
+        /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 476.0.0)
+        /usr/lib/libgcc_s.1.dylib (compatibility version 1.0.0, current version 1.0.0)
+
+
 ---
 
 ### <a name="link"></a>Issue 
