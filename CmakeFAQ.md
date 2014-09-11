@@ -111,7 +111,7 @@ _Solution_: Confirm that the python linked to psi4 is still the system/Framework
 
 to be continued ...
 
-_Background_: System python and anaconda python handle linking differently. 
+_Background_: System python and anaconda python handle linking differently. Most notably from comparing the below, system python uses absolute paths while anaconda python doesn't specify full paths and uses `@loader_path` to select the python library from the python executable. As far as building psi4 from a C++ background, the full path to libraries that system python uses seems the right approach, but anaconda considers the relative approach as a feature. See links below for helpful discussions on this issue. As the psi4 developers learn about python environments and module packaging and distributed binaries, I daresay we'll come around to the anaconda view, but for the present, use the hack above.
 
 System python
 
@@ -147,6 +147,10 @@ Anaconda python
         /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 476.0.0)
         /usr/lib/libgcc_s.1.dylib (compatibility version 1.0.0, current version 1.0.0)
 
+Useful pages
+
+* <https://groups.google.com/a/continuum.io/forum/#!topic/anaconda/fUpqjkK5jEI>
+* <https://groups.google.com/a/continuum.io/forum/#!msg/anaconda/m9FFwDJIhH8/RNl88vM2BDgJ>
 
 ---
 
