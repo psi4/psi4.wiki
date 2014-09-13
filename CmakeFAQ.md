@@ -9,6 +9,7 @@ Frequently Encountered Problems for CMake Builds
 5. [Failure Upon Rerunning configure.cmake](#CMakeFailsWhenRestarting)
 6. [Compilation Fails Quickly](#CompFailsOnFirstStep)
 7. [Linking psi4 to non-system python on mac](#pyonmac)
+8. [Thread Error on `import psi4`](#psi4sopylib)
 
 *********************************
 
@@ -264,6 +265,49 @@ Useful pages
 
 ---
 
+### <a name="psi4sopylib"></a>Thread Error on `import psi4`
+[Return to top](#Top)
+
+_Problem_: You build the `bin/psi4.so` standalone python module (as opposed to the `bin/psi4` executable), but upon loading it in python, get the `thread` error below.
+
+    >>> python 
+    Python 2.7.7 |Anaconda 2.0.1 (x86_64)| (default, Jun  2 2014, 12:48:16) 
+    >>>> import sys
+    >>>> sys.path.append('./bin')
+    >>> import psi4
+    Fatal Python error: PyThreadState_Get: no current thread
+    Abort trap: 6
+
+_Solution_: Same as [here](#pyonmac). You're loading psi4 into a non-system python that `psi4.so` isn't linked against. Change the python library as below.
+
+    >>> otool -L bin/psi4.so
+    bin/psi4.so:
+	    ../../../bin/psi4.so (compatibility version 0.0.0, current version 0.0.0)
+	    /usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 169.3.0)
+	    /System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate (compatibility version 1.0.0, current version 4.0.0)
+	    /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 744.19.0)
+	    /System/Library/Frameworks/Python.framework/Versions/2.7/Python (compatibility version 2.7.0, current version 2.7.2)
+	    /usr/lib/libstdc++.6.dylib (compatibility version 7.0.0, current version 56.0.0)
+
+    >>> install_name_tool -change /System/Library/Frameworks/Python.framework/Versions/2.7/Python /Users/johndoe/anaconda/lib/libpython2.7.dylib bin/psi4.so 
+
+    >>> python
+    Python 2.7.7 |Anaconda 2.0.1 (x86_64)| (default, Jun  2 2014, 12:48:16) 
+    >>>> import sys
+    >>>> sys.path.append('./bin')
+    >>>> import psi4
+    >>>> help(psi4)
+
+    >>> otool -L bin/psi4.so 
+    bin/psi4.so:
+        ../../../bin/psi4.so (compatibility version 0.0.0, current version 0.0.0)
+        /usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 169.3.0)
+        /System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate (compatibility version 1.0.0, current version 4.0.0)
+        /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 744.19.0)
+        /Users/johndoe/anaconda/lib/libpython2.7.dylib (compatibility version 2.7.0, current version 2.7.2)
+        /usr/lib/libstdc++.6.dylib (compatibility version 7.0.0, current version 56.0.0)
+
+---
 ### <a name="link"></a>Issue 
 [Return to top](#Top)
 
