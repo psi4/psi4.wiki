@@ -66,6 +66,8 @@ _Problem_:On Macs, the following problem has been encountered by some users with
  
 _Solution_:  A definite solution is still pending, but at least one user has noted success after "wiping out the build and starting again".  Another user has expressed success after completely reinstalling `/usr/local` with homebrew.
 
+There is growing suspicion that this error occurs upon building with macports gcc/g++ but linking with system gnu libraries. Run `otool -L bin/psi4` on the binary to see if suspicious. Solution in this case is to hide macports from the build (proven to work) or add sufficient library paths to persuade the build to find macports libraries (untested).
+
 ---
 
 ### <a name="BoostNotFound"></a> Boost is not found
