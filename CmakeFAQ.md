@@ -11,6 +11,8 @@ Frequently Encountered Problems for CMake Builds
 7. [Linking psi4 to non-system python on mac](#pyonmac)
 8. [Thread Error on `import psi4`](#psi4sopylib)
 9. [CMake Test Suite Fails](#CTestFail)
+10. [How to Make a Plugin](#plugins)
+11. [How to Run Tests](#tests)
 
 *********************************
 
@@ -341,14 +343,57 @@ _Problem_:  An output similar to:
 10/72 Test #14: cc16 .............................***Failed    0.07 sec
 ```
 
-_Solution_:  In your build directory is a file: `<build_dir>/tests/Testing/Temporary/LastTest.log` or `<build_dir>/tests/Testing/Temporary/LastTest.log.tmp` depending on whether the last test was interrupted and a few other factors.  Either way, this file should contain CMake's testing output, as well as everything that was printed to the screen.  If this file does not exist, ensure that you are running (in your build directory):
+_Solution_:  In your build directory is a file: `<build_dir>/tests/Testing/Temporary/LastTest.log` or `<build_dir>/tests/Testing/Temporary/LastTest.log.tmp` depending on whether the last test was interrupted and a few other factors.  Either way, this file should contain CMake's testing output, as well as everything that was printed to the screen.  If this file does not exist, ensure that you are running the tests correctly (See: [How to Run Tests](#tests) )
+
+---
+
+
+### <a name="plugins"></a> How to use plugins
+[Return to top](#Top)
+
+_Problem_: You can't figure out how to use plugins.
+
+_Solution_:
+
+To make a plugin after compiling Psi4 with the "--with-plugins" flag (on by default) go to the directory where you would like your plugin folder to be created and type (assuming the Psi4 executable is in your path):
 
 ```bash
-#For the quick test set
-make quicktests
-#For the full test set
-make tests
+psi4 --new-plugin <plugin-name> <optional-plugin-template>
 ```
+
+Important::Make sure you give your plugin a descriptive name, as bland names like: test, plugin, etc. may cause conflicts with existing targets (in the previous two cases the target for launching the entire test set, and the one for building the library that will control your plugin).
+
+
+Now in the directory Psi4 created for your plugin you can modify the source files, add more, or do whatever.  Once you are done simply run:
+
+```bash
+make
+```
+
+in your plugin directory.
+
+---
+
+### <a name="tests"></a> How to Run the Tests
+[Return to top](#Top)
+
+_Problem_: You can't figure out how to run the tests.
+
+_Solution_:
+
+For the most part nothing has changed with respect to how the test suite is run.  There are four test options: "quicktests", "tests", "longtests", and "test".  The last target is defined by default by CMake and corresponds to the union of the three previous targets.  "quicktests" is the target I suspect most people have run in the past.  "tests" is "quicktests" plus some other tests.  And "longtests" runs a handful of tests deemed too long to run as part of "tests"; however, in my experience they are not horrendously long, so specifying "test" instead of "tests" isn't a big deal.  In the build directory type
+
+```bash
+make <test-set-you-want-to-run>
+```
+
+currently only the "test" target can be run in parallel.  This is done by:
+
+```bash
+make test ARGS=-j6
+```
+
+where 6 should be substituted for whatever number of processors you prefer to use.
 
 ---
 
