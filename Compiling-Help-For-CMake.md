@@ -6,9 +6,6 @@
 4. [Troubleshooting](#Troubleshooting)
    1. [Undefined References](#UndRef)
    2. [General Advice](#GenAdv)
-5. [How to do stuff you did with GNU Make with CMAKE](#CMAKEisbetter)
-   1. [Using Plugins](#plugins)
-   2. [Running Tests](#tests)
 
 <a name="Introduction"/>
 ## Introduction
@@ -198,44 +195,3 @@ simply add `unicorn.cc` to the list.
 [Return to top](#Top)
 
 If you get errors while compiling, CMake by default hides a lot of useful debugging information to make the compilation a lot cleaner.  If you set the environment variable `VERBOSE=1` the full compilation logs will be displayed.  Once you have fixed your problem, set `VERBOSE=""` to go back to a pretty output.
-
-<a name="CMAKEisbetter"/>
-##How to do stuff you did with GNU MAKE with CMAKE
-<a name="plugins"/>
-###Building and using plugins
-[Return to top](#Top) 
-
-To make a plugin after compiling Psi4 with the "--with-plugins" flag (on by default) go to the directory where you would like your plugin folder to be created and type (assuming the Psi4 executable is in your path):
-
-```bash
-psi4 --new-plugin <plugin-name> <optional-plugin-template>
-```
-****
-Important::Make sure you give your plugin a descriptive name, as bland names like: test, plugin, etc. may cause conflicts with existing targets (in the previous two cases the target for launching the entire test set, and the one for building the library that will control your plugin).
-***
-
-Now in the directory Psi4 created for your plugin you can modify the source files, add more, or do whatever.  Once you are done simply run:
-
-```bash
-make
-```
-
-in your plugin directory.
-
-<a name="tests"/>
-###Running tests
-[Return to top](#Top) 
-
-For the most part nothing has changed with respect to how the test suite is run.  There are four test options: "quicktests", "tests", "longtests", and "test".  The last target is defined by default by CMake and corresponds to the union of the three previous targets.  "quicktests" is the target I suspect most people have run in the past.  "tests" is "quicktests" plus some other tests.  And "longtests" runs a handful of tests deemed too long to run as part of "tests"; however, in my experience they are not horrendously long, so specifying "test" instead of "tests" isn't a big deal.  In the build directory type
-
-```bash
-make <test-set-you-want-to-run>
-```
-
-currently only the "test" target can be run in parallel.  This is done by:
-
-```bash
-make test ARGS=-j6
-```
-
-where 6 should be substituted for whatever number of processors you prefer to use.
