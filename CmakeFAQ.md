@@ -1,6 +1,9 @@
 Frequently Encountered Problems for CMake Builds
 ================================================
 <a name="Top">
+####New (robertodr) CMake Table of Contents
+(move any of the below up once they've been confirmed to happen with new build system)
+
 ####Table of Contents
 1. [Subprocess Error](#subprocess)
 2. [CMake Command Not Found](#nocmake)
