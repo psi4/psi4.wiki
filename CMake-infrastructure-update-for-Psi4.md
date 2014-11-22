@@ -207,7 +207,7 @@ This option overrides any other math option given to the script.
 
 ## C++11
 
-If the project is set up using `--cxx=on` (or `-DENABLE_CXX11_SUPPORT=ON`), CMake will probe the compiler for C++11 support. The C++11 support macros will check if the compiler has a keyword to enable the new standard in the form `-std=c++11` or `-std=c++0x`. If that is the case the macro `-DHAS_CXX11` is defined. This can be used to enable/disable code that depends on the new standard.
+If the project is set up using `--cxx11=on` (or `-DENABLE_CXX11_SUPPORT=ON`), CMake will probe the compiler for C++11 support. The C++11 support macros will check if the compiler has a keyword to enable the new standard in the form `-std=c++11` or `-std=c++0x`. If that is the case the macro `-DHAS_CXX11` is defined. This can be used to enable/disable code that depends on the new standard.
 The detected flag is also added to the C++ compiler flags. If C++11 is not supported `-std=gnu++98` is used instead.
 
 The CMake macro also checks for the new language features introduced by the new standard. If supported, a macro is defined, so that a further level of fine-tuning can be used by developers. These are the features CMake checks:
