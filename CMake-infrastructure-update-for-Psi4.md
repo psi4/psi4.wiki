@@ -191,6 +191,11 @@ If you want to use another BLAS/LAPACK implementation, pass the flags `-DBLAS_TY
 
 This will link against ATLAS (might be useful for debug builds) Installing the documentation packages is not strictly necessary. If you do not install the ATLAS packages, you will anyway get a working (albeit possibly very slow) implementation of BLAS/LAPACK.
 
+### Using the `--mkl` option
+
+It is possible to bypass math libraries detection by passing the `--mkl` flag to the `setup` script.
+The `-mkl` flag will be appended to the compiler flags. **There is no need to define `MATH_ROOT`** in this case. The `--mkl` option can take the values `sequential` or `parallel` or `cluster`. For an explanation of the difference read [here](https://nf.nci.org.au/facilities/software/intel-ct/12.1.6.233/Documentation/en_US/mkl/mkl_userguide/GUID-4CD563F6-40A0-41E7-89C9-9F30B80DA693.htm)
+
 ### Using Mac OS X Accelerate Framework
 
 I put an option to the setup script that forces usage of the Accelerate Framework for BLAS/LAPACK.
