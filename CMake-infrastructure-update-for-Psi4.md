@@ -544,6 +544,6 @@ Code coverage analysis using `gcov` are instead run daily. The results of config
 
 The `Continuous` dashboard is the one to be used for continuous integration server(s), server(s) that configure, build and test the project whenever a push to master (or some other branch) occurs. This is not currently set up for Psi4, but can be done in the future, possibly using [Jenkins CI](http://jenkins-ci.org/)
 
-I have setup a small [repository](git@github.com:robertodr/cdash-recipes.git) containing "recipes" for dashboard submission that you can adapt to your machine(s)
+I have setup a small [repository](https://github.com/robertodr/cdash-recipes) containing "recipes" for dashboard submission that you can adapt to your machine(s)
 
 ## CPack
