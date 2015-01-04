@@ -288,7 +288,7 @@ CMake will also produce an header file `FCMangle.h` located in `obj/include` tha
 * *global* Fortran names *without* underscores. If the symbol to be mangled is `amazing` you would use `#define amazing FC_GLOBAL(amazing, AMAZING)`
 * *global* Fortran names *with* underscores. If the symbol to be mangled is `amazing_stuff` you would use `#define amazing_stuff FC_GLOBAL_(amazing_stuff, AMAZING_STUFF)`
 * *module* Fortran names *without* underscores. If the symbol to be mangled is `amazing`, included in the module `fantastic`, you would use `#define amazing FC_MODULE(fantastic, amazing, FANTASTIC, AMAZING)`
-* *module* Fortran names *with* underscores. If the symbol to be mangled is `amazing_stuff`, included in the module `fantastic_stuff`, you would use `#define amazing_stuff FC_MODULE(fantastic_stuff, amazing_stuff, FANTASTIC_STUFF, AMAZING_STUFF)`
+* *module* Fortran names *with* underscores. If the symbol to be mangled is `amazing_stuff`, included in the module `fantastic_stuff`, you would use `#define amazing_stuff FC_MODULE_(fantastic_stuff, amazing_stuff, FANTASTIC_STUFF, AMAZING_STUFF)`
 
 This CMake module can generate more complicated mangling patterns, based on arguments to its invocation in the root `CMakeLists.txt`, see [here](http://www.cmake.org/cmake/help/v3.0/module/FortranCInterface.html)
 For the purposes of resolving name mangling of BLAS/LAPACK the basic usage seems to be enough.
