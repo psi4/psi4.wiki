@@ -233,7 +233,50 @@ The available features are listed at configure time as output of the `setup` or 
 
 C++11 support can be difficult to detect for Intel compilers, because they rely on the headers from GCC compilers. I still haven't figured out a general and bullet-proof strategy to disable C++11 support in these difficult cases.
 
-## Fortran name mangling
+## Fortran codes in Psi
+
+### How to include a Fortran code in Psi
+
+The Fortran codes currently included in Psi can be divided into three categories:
+
+1. optional replacement of C/C++ standard code, e.g. ERD replacing libint;
+2. optional components, e.g. PCMSolver;
+3. components to be compiled whenever a Fortran compiler is **explicitly** specified by the user at configuration. This is the case for the Douglas-Kroll-Hess integrals subroutines.
+
+Type 1 and type 2 Fortran projects can be enabled using the appropriate setup script option or the corresponding CMake variable `ENABLE_project` (e.g. `ENABLE_ERD` for ERD)
+Fortran is enabled at the beginning of the topmost CMakeLists.txt
+
+    # Decide if Fortran is needed
+    if(ENABLE_LIBERD)
+       if(CMAKE_Fortran_COMPILER)
+          enable_language(Fortran)
+          add_definitions(-DHAVE_FORTRAN)
+          # This is to use the CMake generated macros and not those based on FC_SYMBOL
+          add_definitions(-DUSE_FCMANGLE_H)
+          set(FORTRAN_ENABLED TRUE)
+       else()
+          message(FATAL_ERROR "The Fortran compiler has to be explicitly specified!")
+       endif()
+    endif()
+
+Some preprocessor definitions are added:
+
+1. `-DHAVE_FORTRAN` this will trigger enabling of the type 3 Fortran projects in the source code;
+2. `-DUSE_FCMANGLE_H` to use CMake-style determined Fortran name mangling conventions;
+3. `-DHAVE_project` to be used in the source code whenever segregation of code is to be achieved.
+
+Detection of the Fortran name mangling conventions is to be done separately, by calling the `fortran_enabler()` macro defined in `cmake/FortranEnabler.cmake` A compatibility check of the Fortran and C++ ABIs will also be performed by this macro. The call to the macro has to be in the leaf CMakeLists.txt. For ERD it is in `src/lib/CMakeLists.txt`:
+
+    if(ENABLE_LIBERD)
+       fortran_enabler()
+       add_subdirectory(liberd)
+    endif()
+
+Examples can be found in the source code and CMakeLists.txt files:
+
+1. `git grep HAVE_ERD` and `git grep ENABLE_ERD` for a type 1 Fortran code;
+2. `git grep HAVE_PCMSOLVER` and `git grep ENABLE_PCMSOLVER` for a type 2 Fortran code (**not yet on master**);
+3. `git grep HAVE_FORTRAN` for a type 3 Fortran code, currently only DKH.
 
 ### How CMake determines Fortran mangling conventions
 
