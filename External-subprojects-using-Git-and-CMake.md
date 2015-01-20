@@ -49,9 +49,10 @@ The additions to the root `CMakeLists.txt` look like:
     endif()
 
 The module is configured and built only it the `ENABLE_PCMSOLVER` variable is set, either _via_ the `setup` script or passing it directly to CMake. The additional dependency on `zlib` introduced by the module is checked. Notice that configuration of the module is skipped if the dependency is not satisfied, a warning is printed out if that is the case.
-The `CMakeLists.txt` file in `src/lib/libpcm` is structured as follows:
+The `CMakeLists.txt` file in `src/lib/libpcm` is structured as follows. Don't forget to `include(ConfigExternal)`:
 
     if(ENABLE_PCMSOLVER)
+       include(ConfigExternal)
        set(PCMSOLVER_TESTS ON)
        get_filename_component(ZLIB_ROOT ${ZLIB_LIBRARIES} PATH)
        # PCMSolver does not know profile
