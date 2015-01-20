@@ -114,6 +114,70 @@ Finally, make sure that:
 * linking of the resulting library is properly managed in Psi CMake system;
 * if any library in Psi depends on the external module, dependencies are properly handled. For example: `add_dependencies(psipcm pcmsolver)`
 
+## Building Psi without the submodules
+
+This is easy. Just configure and build as you usually would. One important caveat: even if you won't be compiling the external projects, you will need to have access to their repositories. Before merging any functionality depending on external submodules to master, make that cloning it doesn't require any special action from the other developers!
+
+## Check out external sources without building Psi
+
+This is easily done with the following combo:
+
+    git submodule init
+    git submodule update
+
+You will find the sources where they were configured to be when first added to the project, most likely in `external`.
+
+## Update external sources
+
+When initializing an external module, you will be referencing a specific commit. For each external project, the Git system in Psi will be pointing to this commit. This pointer will not change unless you tell Psi that it has changed, meaning that you updated the external sources and committed the change in the pointed-to-commit to Psi.
+To update external sources, you need to go to the directory where the external project in question was cloned:
+  
+     cd external/pcmsolver
+
+Now you can switch to the branch you would like to reference and possibly update it:
+
+     git checkout awesome_new_feature
+     git pull origin awesome_new_feature
+
+It is now time to register the change within Psi:
+
+     cd ../..
+     git add external/pcmsolver
+     git commit -m "Update reference to PCMSolver external module."
+
+That's it!
+
+## How to work on both projects simultaneously?
+
+Suppose you are trying to interface Psi and an external module. You need to modify some files in Psi and some in the external module. How to do that?
+First of all, you will need to switch to the proper branch for the module. When any external project is cloned it is in a "detached HEAD" state, since it points to a specific commit, not a branch.
+
+    cd external/pcmsolver
+    git checkout psi_interface
+    ... some coding goes on here ...
+    git add psi_interface.cpp
+    git commit -m "Added file for interfacing with psi"
+    git push origin psi_interface
+
+You then have to follow a similar workflow in Psi. The **first** thing to do is to commit modifications to the external modules:
+
+    cd ../..
+    git commit external/pcmsolver
+    ... some coding goes on here ...
+    git commit UsePCMSolver.h
+    git push origin pcm
+
+## External project tracking different remotes on different Psi branches
+
+This sounds involved but it might happen more often than you think. Let’s again take `PCMSolver` as an example. The version released in Psi lives on GitHub and is publicly accessible. 
+On some other Psi branches though, we would maybe like to work with the development version of the module. This version is not publicly accessible and resides at another remote URL.
+
+Each Psi branch has its own `.gitmodules` file, correctly configured to track the right remote. When switching Psi branches though, the same switch of remotes does not happen for submodules. To be more explicit, assume you have `Psi_branch-public` tracking GitHub and `Psi_branch-private` tracking repo.ctcc.no. Moreover, assume you are currently working on `Psi_branch-public`. As explained [here](http://blogs.atlassian.com/2013/03/git-submodules-workflows-tips/#tip1), the correct workflow to switch from one to the other is:
+
+    git checkout Psi_branch-private
+    git submodule sync
+
+The `git submodule sync` command synchronizes submodules’ remote URL configuration setting to the value specified in `.gitmodules` (taken from [here](https://www.kernel.org/pub/software/scm/git/docs/git-submodule.html))
 
 ## Removing submodules
 
