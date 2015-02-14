@@ -83,6 +83,7 @@ _Problem_:  When compiling in parallel (with `make -j n` and n>1), it is possibl
 
 _Solution_:  This stems from a sort of data-race.  Essentially under certain conditions compiling Psi4 takes less time than compiling Boost, causing the linking of Psi4 to crash.  For the time being, the solution is to simply wait for Boost to finish compiling (by default all threads finish what they are doing, when one aborts), then restart the compilation.  Because all of the objects have already been made, all that remains is linking, which shouldn't take more than a couple of seconds.  In the future the build should be finagled so that all processes go to building Boost first, and then, after Boost is built, they should build Psi4.
 
+If attempting to use a Boost installation provided by HomeBrew on the mac, be sure to install "boost-python" instead of the "boost" package.
 ---
 
 ### <a name="CMakeFailsWhenRestarting"></a> CMake Fails when restarting a build
