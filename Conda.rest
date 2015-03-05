@@ -55,8 +55,12 @@ Getting Started
     # $ source deactivate
     #
 
-* activate the sandbox (must be bash)
+* activate the sandbox (must be bash). psi4 has arrived!
     >>> source activate p4env
+    >>> which psi4
+    /path/to/miniconda/envs/p4env/bin/psi4
+
+* At this point, the experienced psi4 user can start running the executable, fixing ``PSI_SCRATCH``, ``PSIDATADIR``, lack of input file faults along the way. (Important proviso: your ``LD_LIBRARY_PATH`` setting can interfere with proper linking. Adjust so that ``ldd psi4`` shows linkage to *conda* libpython, not system libpython.) If you don't want to think that much and just want a working environment, proceed to next step.
 
 * run the suggested script, answering questions, particularly regarding ``PSI_SCRATCH``
     >>> /nv/hp16/lburns7/data/miniconda/envs/p4env/share/psi/scripts/setenv.py
@@ -149,16 +153,3 @@ Useful Commands
    * pythonpath should be empty or set to non-interfering packages (e.g., qcdb)
    * ld_library_path shouldn’t contain anything with a libpython
    >>> conda info -a
-
-# set the psidatadir for now. i can fix this later.
->>> psi4
-Unable to read the PSI4 Python folder - check the PSIDATADIR environmental variable
-      Current value of PSIDATADIR is /theoryfs2/ds/cdsgroup/psi4-install/miniconda/envs/_build/share/psi
->>> export PSIDATADIR=/home/loriab//miniconda/envs/t1env/share/psi/
-
-# make an input file and try the binary out
->>> vi input.dat
->>> psi4
->>> vi output.dat
-
-# in future, to update
