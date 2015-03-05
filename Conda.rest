@@ -29,9 +29,9 @@ Quick Steps
       - https://conda.binstar.org/psi4
       - defaults
 
-# make psi4 sandbox; 2nd command only works on bash- prepend to PATH on tcsh
->>> conda create -n t1env python=2.7 psi4
->>> source activate t1env
+* make psi4 sandbox called `p4env` with only python and psi4. 2nd command only works on bash- prepend `miniconda/envs/p4env/bin` to `PATH` on csh
+    >>> conda create -n p4env python=2.7 psi4
+    >>> source activate p4env
 
 >>> which psi4
 ~/miniconda/envs/t1env/bin/psi4
