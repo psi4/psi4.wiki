@@ -33,7 +33,49 @@ Getting Started
 
 * make psi4 sandbox called ``p4env`` with only python and psi4. 2nd command only works on bash- prepend ``miniconda/envs/p4env/bin`` to ``PATH`` on csh
     >>> conda create -n p4env python=2.7 psi4
+    Fetching packages ...
+    psi4-0.0.9-py2 100% |###################################################################| Time: 0:00:02  18.14     MB/s
+    setuptools-12. 100% |###################################################################| Time: 0:00:00   3.49 MB/s
+    pip-6.0.8-py27 100% |###################################################################| Time: 0:00:00   7.32 MB/s
+    Extracting packages ...
+    [      COMPLETE      ] |#####################################################################################| 100%
+    Linking packages ...
+     Thank you for installing psi4. It is recommended that you run script
+        >>> /nv/hp16/lburns7/data/miniconda/envs/p4env/share/psi/scripts/setenv.py
+      to configure the runtime environment. Additional resources can be found at
+        Website: www.psicode.org
+        GitHub:  https://github.com/psi4/psi4public/wiki
+        Manual:  bit.ly/psi4manual
+    [      COMPLETE      ] |#####################################################################################| 100%
+    #
+    # To activate this environment, use:
+    # $ source activate p4env
+    #
+    # To deactivate this environment, use:
+    # $ source deactivate
+    #
+
+* activate the sandbox (must be bash)
     >>> source activate p4env
+
+* run the suggested script, answering questions, particularly regarding ``PSI_SCRATCH``
+    >>> /nv/hp16/lburns7/data/miniconda/envs/p4env/share/psi/scripts/setenv.py
+    System libc is version 2.12, and conda psi4 requires libc version 2.7 or higher .... GOOD
+    ...
+    bash-prompt>>> . /nv/hp16/lburns7/data/miniconda/envs/p4env/share/psi/scripts/psi4setup.sh
+    export LD_LIBRARY_PATH=/opt/torque/current/lib:/usr/local/packages/intel/mkl/10.3/lib/intel64:/usr/local/packages/openmpi/1.4.3/intel-12.1.4/lib:/usr/local/packages/intel/compiler/12.1.4/compiler/lib/intel64:/opt/oracle/current/lib:/nv/hp16/lburns7
+    export PSI_SCRATCH=/nv/hp16/lburns7/scratch
+    export PSIPATH=:/nv/hp16/lburns7/cdsgroup/scripts/bin:
+    export PSIDATADIR=/nv/hp16/lburns7/data/miniconda/envs/p4env/share/psi
+    ...
+    Your shell environment has not been changed by this script. A psi4 test 
+      job will be run under the environment conditions suggested by this script.
+	SCF energy........................................................PASSED
+
+* execute that environment script and test (``setenvtest.in`` written by script above)
+    >>> . /nv/hp16/lburns7/data/miniconda/envs/p4env/share/psi/scripts/psi4setup.sh
+    >>> psi4 setenvtest.in 
+	SCF energy........................................................PASSED
 
 Future Updates
 --------------
