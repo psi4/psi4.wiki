@@ -9,8 +9,8 @@ Conda Advantages
 * can distrubute dependencies w/psi4 (for user's sake) and separate from psi4 (for developer's sake)
 * Linux-only at this time
 
-Quick Steps
------------
+Getting Started
+---------------
 
 * Get miniconda from http://conda.pydata.org/miniconda.html (or anaconda, but former is lightweight)
     >>> wget "http://repo.continuum.io/miniconda/Miniconda-3.8.3-Linux-x86_64.sh"
@@ -24,16 +24,24 @@ Quick Steps
 * update the conda system itself
     >>> conda update conda
 
-# subscribe to psi4 channel at https://binstar.org/psi4, make sure show up in rc
+* subscribe to psi4 channel at https://binstar.org/psi4, make sure show up in rc
     >>> conda config --add channels https://conda.binstar.org/psi4
     >>> cat ~/.condarc
     channels:
       - https://conda.binstar.org/psi4
       - defaults
 
-# make psi4 sandbox called ``p4env`` with only python and psi4. 2nd command only works on bash- prepend ``miniconda/envs/p4env/bin`` to ``PATH`` on csh
+* make psi4 sandbox called ``p4env`` with only python and psi4. 2nd command only works on bash- prepend ``miniconda/envs/p4env/bin`` to ``PATH`` on csh
     >>> conda create -n p4env python=2.7 psi4
     >>> source activate p4env
+
+Future Updates
+--------------
+
+>>> conda update psi4
+
+Useful Commands
+---------------
 
 >>> which psi4
 ~/miniconda/envs/t1env/bin/psi4
@@ -45,7 +53,6 @@ Quick Steps
    * libpython is linked against a system python, not conda python akin to libm. this is bad. library precedence is rpath > ld_library_path > runpath > others. runpath is baked in, but user ld_library_path can interfere. remove from ld_library_path any paths that contain a libpython.so . re-run ldd to confirm linked to conda libpython
    * no libraries “not found”. this is good
    >>> ldd /nv/pf1/lburns7/data/miniconda/envs/t1env/bin/psi4
-/nv/pf1/lburns7/data/miniconda/envs/t1env/bin/psi4: /lib64/libc.so.6: weak version `GLIBC_2.14' not found (required by /nv/pf1/lburns7/data/miniconda/envs/t1env/bin/psi4)
 	linux-vdso.so.1 =>  (0x00007ffff7ffe000)
 	libutil.so.1 => /lib64/libutil.so.1 (0x0000003e87c00000)
 	libm.so.6 => /nv/pf1/lburns7/data/miniconda/envs/t1env/bin/../lib/libm.so.6 (0x00000032b9600000)
@@ -57,17 +64,49 @@ Quick Steps
 	/lib64/ld-linux-x86-64.so.2 (0x0000003e75400000)
 
 
-# if you don’t have libc >= 2.14, the current conda package probably won’t work for you. i solved this a few days ago, but apparently lost it in forcing cmake to do my bidding. will next see if i can solve libc and python simultaneously, but for now, older systems are out of luck.
+* If you don’t have libc >= 2.7, the conda package won’t work for you. This is checked in the setenv.py script, but you can do a quick pre-check.
+    >>> ldd --version
+    ldd (GNU libc) 2.17
 
-# see what packages are installed
->>> conda list
+* see what packages are installed
+    >>> conda list 
+
+* see what psi4 is linked to (python here is bad)
+    >>> conda inspect linkages psi4 
+    system-5.8-1:
+       libm.so.6 (lib/libm.so.6)
+    system:
+       libc.so.6 (/lib64/libc.so.6)
+       libdl.so.2 (/lib64/libdl.so.2)
+       libpthread.so.0 (/lib64/libpthread.so.0)
+       libpython2.7.so.1.0 (/theoryfs2/ds/cdsgroup/psi4-install/Python-2.7.6/lib/libpython2.7.so.1.0)
+       librt.so.1 (/lib64/librt.so.1)
+       libutil.so.1 (/lib64/libutil.so.1)
+       linux-vdso.so.1 ()
+    not found:
+
+* see what psi4 is linked to after removing system python from ``LD_LIBRARY_PATH`` (all good)
+    >>> conda inspect linkages psi4 
+    python-2.7.9-1:
+        libpython2.7.so.1.0 (lib/libpython2.7.so.1.0)
+    system-5.8-1:
+        libm.so.6 (lib/libm.so.6)
+    system:
+        libc.so.6 (/lib64/libc.so.6)
+        libdl.so.2 (/lib64/libdl.so.2)
+        libpthread.so.0 (/lib64/libpthread.so.0)
+        librt.so.1 (/lib64/librt.so.1)
+        libutil.so.1 (/lib64/libutil.so.1)
+        linux-vdso.so.1 ()
+    not found:
 
 
-# find out about the current environment.
-# * pythonhome should be empty
-# * pythonpath should be empty or set to non-interfering packages (e.g., qcdb)
-# * ld_library_path shouldn’t contain anything with a libpython
->>> conda info -a (no pythonpath, pythonhome, ld_library_path)
+
+* find out about the current environment.
+   * pythonhome should be empty
+   * pythonpath should be empty or set to non-interfering packages (e.g., qcdb)
+   * ld_library_path shouldn’t contain anything with a libpython
+   >>> conda info -a
 
 # set the psidatadir for now. i can fix this later.
 >>> psi4
@@ -81,4 +120,3 @@ Unable to read the PSI4 Python folder - check the PSIDATADIR environmental varia
 >>> vi output.dat
 
 # in future, to update
->>> conda update psi4
