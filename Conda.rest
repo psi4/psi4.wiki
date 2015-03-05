@@ -1,21 +1,33 @@
->>> wget "http://repo.continuum.io/miniconda/Miniconda-3.8.3-Linux-x86_64.sh"
+Conda Advantages
+----------------
 
->>> bash Miniconda-3.8.3-Linux-x86_64.sh
+* never need sudo permissions
+* don't need python libraries installed
+* don't need to get a new cmake
+* quick to install
+* Linux-only at this time
 
-# if declined installer’s offer to set up for you
->>> export PATH=/theoryfs2/ds/loriab/miniconda/bin/:$PATH  
+Quick Steps
+-----------
 
->>> conda update conda
+* Get miniconda from http://conda.pydata.org/miniconda.html (or anaconda, but former is lightweight)
+    >>> wget "http://repo.continuum.io/miniconda/Miniconda-3.8.3-Linux-x86_64.sh"
 
-# see what packages are installed
->>> conda list
+* Install miniconda (let it put conda/bin in your path)
+    >>> bash Miniconda-3.8.3-Linux-x86_64.sh
 
-# subscribe to psi4 channel, make sure show up in rc
->>> conda config --add channels https://conda.binstar.org/psi4
->>> cat ~/.condarc
-channels:
-  - https://conda.binstar.org/psi4
-  - defaults
+* if declined installer’s offer to set up for you
+    >>> export PATH=/path/to/miniconda/bin/:$PATH  
+
+* update the conda system itself
+    >>> conda update conda
+
+* subscribe to psi4 channel, make sure show up in rc
+    >>> conda config --add channels https://conda.binstar.org/psi4
+    >>> cat ~/.condarc
+    channels:
+      - https://conda.binstar.org/psi4
+      - defaults
 
 # make psi4 sandbox; 2nd command only works on bash- prepend to PATH on tcsh
 >>> conda create -n t1env python=2.7 psi4
@@ -44,6 +56,9 @@ channels:
 
 
 # if you don’t have libc >= 2.14, the current conda package probably won’t work for you. i solved this a few days ago, but apparently lost it in forcing cmake to do my bidding. will next see if i can solve libc and python simultaneously, but for now, older systems are out of luck.
+
+# see what packages are installed
+>>> conda list
 
 
 # find out about the current environment.
