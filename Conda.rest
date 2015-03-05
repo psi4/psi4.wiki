@@ -24,27 +24,27 @@ Quick Steps
 * update the conda system itself
     >>> conda update conda
 
-* subscribe to psi4 channel at https://binstar.org/psi4, make sure show up in rc
+# subscribe to psi4 channel at https://binstar.org/psi4, make sure show up in rc
     >>> conda config --add channels https://conda.binstar.org/psi4
     >>> cat ~/.condarc
     channels:
       - https://conda.binstar.org/psi4
       - defaults
 
-* make psi4 sandbox called @p4env@ with only python and psi4. 2nd command only works on bash- prepend @miniconda/envs/p4env/bin@ to @PATH@ on csh
+# make psi4 sandbox called ``p4env`` with only python and psi4. 2nd command only works on bash- prepend ``miniconda/envs/p4env/bin`` to ``PATH`` on csh
     >>> conda create -n p4env python=2.7 psi4
     >>> source activate p4env
 
 >>> which psi4
 ~/miniconda/envs/t1env/bin/psi4
 
-# check the link status of psi4. here, we see:
-# * libm is linked w/i the miniconda dir. this is good
-# * fundamental libraries like libc, ld-linux, pthreads found system libraries to link against. this is good
-# * mkl, c++, and gcc libraries are absent (statically linked). this is good
-# * libpython is linked against a system python, not conda python akin to libm. this is bad. library precedence is rpath > ld_library_path > runpath > others. runpath is baked in, but user ld_library_path can interfere. remove from ld_library_path any paths that contain a libpython.so . re-run ldd to confirm linked to conda libpython
-# * no libraries “not found”. this is good
->>> ldd /nv/pf1/lburns7/data/miniconda/envs/t1env/bin/psi4
+* check the link status of psi4. here, we see:
+   * libm is linked w/i the miniconda dir. this is good
+   * fundamental libraries like libc, ld-linux, pthreads found system libraries to link against. this is good
+   * mkl, c++, and gcc libraries are absent (statically linked). this is good
+   * libpython is linked against a system python, not conda python akin to libm. this is bad. library precedence is rpath > ld_library_path > runpath > others. runpath is baked in, but user ld_library_path can interfere. remove from ld_library_path any paths that contain a libpython.so . re-run ldd to confirm linked to conda libpython
+   * no libraries “not found”. this is good
+   >>> ldd /nv/pf1/lburns7/data/miniconda/envs/t1env/bin/psi4
 /nv/pf1/lburns7/data/miniconda/envs/t1env/bin/psi4: /lib64/libc.so.6: weak version `GLIBC_2.14' not found (required by /nv/pf1/lburns7/data/miniconda/envs/t1env/bin/psi4)
 	linux-vdso.so.1 =>  (0x00007ffff7ffe000)
 	libutil.so.1 => /lib64/libutil.so.1 (0x0000003e87c00000)
