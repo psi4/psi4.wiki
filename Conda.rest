@@ -1,0 +1,67 @@
+>>> wget "http://repo.continuum.io/miniconda/Miniconda-3.8.3-Linux-x86_64.sh"
+
+>>> bash Miniconda-3.8.3-Linux-x86_64.sh
+
+# if declined installer’s offer to set up for you
+>>> export PATH=/theoryfs2/ds/loriab/miniconda/bin/:$PATH  
+
+>>> conda update conda
+
+# see what packages are installed
+>>> conda list
+
+# subscribe to psi4 channel, make sure show up in rc
+>>> conda config --add channels https://conda.binstar.org/psi4
+>>> cat ~/.condarc
+channels:
+  - https://conda.binstar.org/psi4
+  - defaults
+
+# make psi4 sandbox; 2nd command only works on bash- prepend to PATH on tcsh
+>>> conda create -n t1env python=2.7 psi4
+>>> source activate t1env
+
+>>> which psi4
+~/miniconda/envs/t1env/bin/psi4
+
+# check the link status of psi4. here, we see:
+# * libm is linked w/i the miniconda dir. this is good
+# * fundamental libraries like libc, ld-linux, pthreads found system libraries to link against. this is good
+# * mkl, c++, and gcc libraries are absent (statically linked). this is good
+# * libpython is linked against a system python, not conda python akin to libm. this is bad. library precedence is rpath > ld_library_path > runpath > others. runpath is baked in, but user ld_library_path can interfere. remove from ld_library_path any paths that contain a libpython.so . re-run ldd to confirm linked to conda libpython
+# * no libraries “not found”. this is good
+>>> ldd /nv/pf1/lburns7/data/miniconda/envs/t1env/bin/psi4
+/nv/pf1/lburns7/data/miniconda/envs/t1env/bin/psi4: /lib64/libc.so.6: weak version `GLIBC_2.14' not found (required by /nv/pf1/lburns7/data/miniconda/envs/t1env/bin/psi4)
+	linux-vdso.so.1 =>  (0x00007ffff7ffe000)
+	libutil.so.1 => /lib64/libutil.so.1 (0x0000003e87c00000)
+	libm.so.6 => /nv/pf1/lburns7/data/miniconda/envs/t1env/bin/../lib/libm.so.6 (0x00000032b9600000)
+	librt.so.1 => /lib64/librt.so.1 (0x0000003e76c00000)
+	libdl.so.2 => /lib64/libdl.so.2 (0x0000003e75c00000)
+	libpython2.7.so.1.0 => /usr/local/packages/python/2.7.7/lib/libpython2.7.so.1.0 (0x00007ffff7be0000)
+	libpthread.so.0 => /lib64/libpthread.so.0 (0x0000003e76400000)
+	libc.so.6 => /lib64/libc.so.6 (0x0000003e75800000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000003e75400000)
+
+
+# if you don’t have libc >= 2.14, the current conda package probably won’t work for you. i solved this a few days ago, but apparently lost it in forcing cmake to do my bidding. will next see if i can solve libc and python simultaneously, but for now, older systems are out of luck.
+
+
+# find out about the current environment.
+# * pythonhome should be empty
+# * pythonpath should be empty or set to non-interfering packages (e.g., qcdb)
+# * ld_library_path shouldn’t contain anything with a libpython
+>>> conda info -a (no pythonpath, pythonhome, ld_library_path)
+
+# set the psidatadir for now. i can fix this later.
+>>> psi4
+Unable to read the PSI4 Python folder - check the PSIDATADIR environmental variable
+      Current value of PSIDATADIR is /theoryfs2/ds/cdsgroup/psi4-install/miniconda/envs/_build/share/psi
+>>> export PSIDATADIR=/home/loriab//miniconda/envs/t1env/share/psi/
+
+# make an input file and try the binary out
+>>> vi input.dat
+>>> psi4
+>>> vi output.dat
+
+# in future, to update
+>>> conda update psi4
