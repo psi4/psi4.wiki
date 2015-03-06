@@ -76,8 +76,8 @@ Getting Started
       job will be run under the environment conditions suggested by this script.
 	SCF energy........................................................PASSED
 
-* execute that environment script and test (``setenvtest.in`` written by script above)
-    >>> . /nv/hp16/lburns7/data/miniconda/envs/p4env/share/psi/scripts/psi4setup.sh
+* execute the appropriate (sh/csh) environment script and test (``setenvtest.in`` written by script above)
+    >>> source /nv/hp16/lburns7/data/miniconda/envs/p4env/share/psi/scripts/psi4setup.sh
     >>> psi4 setenvtest.in 
 	SCF energy........................................................PASSED
 
