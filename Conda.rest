@@ -12,6 +12,12 @@ Conda Advantages
 Getting Started
 ---------------
 
+* You'll need to have the commands ``wget`` and ``bzip2`` available to run the below. Run ``which`` to test, and install from yum, source, etc. if unavailable.
+    >>> which wget
+    /usr/bin/wget
+    >>> which bzip2
+    /usr/bin/bzip2
+
 * Get miniconda from http://conda.pydata.org/miniconda.html (or anaconda, but former is lightweight)
     >>> wget "http://repo.continuum.io/miniconda/Miniconda-3.8.3-Linux-x86_64.sh"
 
