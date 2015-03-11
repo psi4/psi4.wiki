@@ -12,16 +12,16 @@ Conda Advantages
 Getting Started
 ---------------
 
-* You'll need to have the commands ``wget`` and ``bzip2`` available to run the below. Run ``which`` to test, and install from yum, source, etc. if unavailable.
+* You'll need to have the slightly exotic commands ``wget`` and ``bzip2`` available to run the below. Run ``which`` to test, and install from yum, source, etc. if unavailable.
     >>> which wget
     /usr/bin/wget
     >>> which bzip2
     /usr/bin/bzip2
 
 * Get miniconda from http://conda.pydata.org/miniconda.html (or anaconda, but former is lightweight)
-    >>> wget "http://repo.continuum.io/miniconda/Miniconda-3.8.3-Linux-x86_64.sh"
+    >>> wget "http://repo.continuum.io/miniconda/Miniconda-latest-Linux-x86_64.sh"
 
-* Install miniconda (let it put conda/bin in your path)
+* Install miniconda (let it put conda/bin in your path) (you may need to replace the filename with the correct filename for the installer you downloaded)
     >>> bash Miniconda-3.8.3-Linux-x86_64.sh
 
 * if declined installer’s offer to set up for you
@@ -159,3 +159,18 @@ Useful Commands
    * pythonpath should be empty or set to non-interfering packages (e.g., qcdb)
    * ld_library_path shouldn’t contain anything with a libpython
    >>> conda info -a
+
+
+Building the Binary
+-------------------
+
+* from basic miniconda installation
+   >>> conda update conda
+   >>> conda install conda-build
+   >>> conda install jinja2
+   >>> conda install binstar
+
+* handy condarc shortcuts
+   >>> conda config --add channels https://conda.binstar.org/psi4
+   
+
