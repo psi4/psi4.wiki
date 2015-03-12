@@ -37,8 +37,8 @@ Getting Started
       - https://conda.binstar.org/psi4
       - defaults
 
-* make psi4 sandbox called ``p4env`` with only python and psi4. 2nd command only works on bash- prepend ``miniconda/envs/p4env/bin`` to ``PATH`` on csh
-    >>> conda create -n p4env python=2.7 psi4
+* make psi4 sandbox called ``p4env`` (python loaded as dependency). 2nd command only works on bash- prepend ``miniconda/envs/p4env/bin`` to ``PATH`` on csh
+    >>> conda create -n p4env psi4
     Fetching packages ...
     psi4-0.0.9-py2 100% |###################################################################| Time: 0:00:02  18.14     MB/s
     setuptools-12. 100% |###################################################################| Time: 0:00:00   3.49 MB/s
