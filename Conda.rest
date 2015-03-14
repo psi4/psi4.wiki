@@ -171,6 +171,8 @@ Building the Binary
    >>> conda install binstar
 
 * handy ``.condarc`` settings
+   * subscribe to psi4 binstar testing channel
+      >>> conda config --add channels http://conda.binstar.org/psi4/channel/testing
    * subscribe to psi4 binstar channel
       >>> conda config --add channels https://conda.binstar.org/psi4
    * auto upload conda-build packages (if you don't want to auto-upload a particular build, invoke with ``conda build --no-binstar-upload psi4``)
@@ -179,6 +181,7 @@ Building the Binary
       >>> cat ~/.condarc
       channels:
         - https://conda.binstar.org/psi4
+        - http://conda.binstar.org/psi4/channel/testing
         - defaults
       binstar_upload: yes
    
