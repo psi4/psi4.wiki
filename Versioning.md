@@ -1,9 +1,11 @@
-Developers
-----------
+* Currently relying on shortened git hashes for versioning. These are great for specificity but useless for ordering. Proposing the following scheme for versioning henceforth that derives an orderable version number from the git hash. Some references on versioning:
+  * http://semver.org/
+  * https://www.python.org/dev/peps/pep-0440/
+  * https://www.python.org/dev/peps/pep-0386/
 
-* ``MAJOR.minor.patch``
+* ``MAJOR.minor.patch`` as interpreted for psi4
   * ``MAJOR`` currently = 0, next paper = 1
-  * ``minor`` increment by making a tag (see below) of MAJOR.minor at any commit of medium or higher import
+  * ``minor`` increment by making a tag (see below) of ``MAJOR.minor`` at any commit of medium or higher import
   * ``patch`` bug fixes or minor contributions, auto-incremented at each commit
 
 * Whenever make commit of moderate import (such that you might want to tell someone to get version x.x or higher for a feature), make a tag for that commit.
@@ -23,7 +25,8 @@ Developers
       </pre>
 
 * ``conda-build`` uses tags and ``git describe --tags`` results to form a version label uniting an orderable version number and git hashes.
-  * ``linux-64/psi4-0.1.5-py27_gb0c872d.tar.bz2``
+  * ``linux-64/psi4-0.1.5-py27_gb0c872d.tar.bz2`` is file as stored at https://binstar.org/psi4/psi4/files
+  * ``psi4`` is project name
   * ``0.1`` is latest tag
   * ``5`` is number of commits since latest tag
   * ``py27`` built with python 2.7
