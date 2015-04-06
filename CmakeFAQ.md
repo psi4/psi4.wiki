@@ -16,6 +16,7 @@ Frequently Encountered Problems for CMake Builds
 9. [CMake Test Suite Fails](#CTestFail)
 10. [How to Make a Plugin](#plugins)
 11. [How to Run Tests](#tests)
+12. [Python Thread Error with CSX](#babel1)
 
 *********************************
 
@@ -398,6 +399,50 @@ make test ARGS=-j6
 ```
 
 where 6 should be substituted for whatever number of processors you prefer to use.
+
+---
+
+### <a name="bable1"></a>Python Thread Error with CSX
+[Return to top](#Top)
+
+_Problem_: While trying to write CSX files (``psi4.set_global_option('WRITE_CSX', 'TRUE')`` in ``.psi4rc`` or ``write_csx true`` in input), you get the following:
+
+```bash
+Fatal Python error: PyThreadState_Get: no current thread
+Abort trap: 6
+```
+
+_Solution_: Check that the python OpenBabel library exists (``/Users/johndoe/psi4/objdir/lib/python2.7/site-packages/_openbabel.so``). If this doesn't, that's another problem beyond the scope of this item. Check that this shared library is findable through ``PYTHONPATH`` (``export PYTHONPATH=/Users/johndoe/psi4/objdir/lib/python2.7/site-packages:$PYTHONPATH``). Check that OpenBabel and Psi4 are built against the same python through ``otool -L``.:
+
+```bash
+>>> otool -L /Users/johndoe/psi4/objdir/lib/python2.7/site-packages/_openbabel.so 
+/Users/johndoe/psi4/objdir/lib/python2.7/site-packages/_openbabel.so:
+	/System/Library/Frameworks/Python.framework/Versions/2.7/Python (compatibility version 2.7.0, current version 2.7.6)
+	/Users/johndoe/psi4/objdir/lib/libopenbabel.4.dylib (compatibility version 4.0.0, current version 4.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1197.1.1)
+	/usr/lib/libz.1.dylib (compatibility version 1.0.0, current version 1.2.5)
+	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 120.0.0)
+>>> otool -L bin/psi4
+bin/psi4:
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1213.0.0)
+	/System/Library/Frameworks/Python.framework/Versions/2.6/Python (compatibility version 2.6.0, current version 2.6.9)
+	/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLAPACK.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 120.0.0)
+```
+
+If Pythons are different, change one so they match.
+
+```bash
+>>> install_name_tool -change /System/Library/Frameworks/Python.framework/Versions/2.6/Python /System/Library/Frameworks/Python.framework/Versions/2.7/Python bin/psi4
+>>> otool -L bin/psi4
+bin/psi4:
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1213.0.0)
+	/System/Library/Frameworks/Python.framework/Versions/2.7/Python (compatibility version 2.6.0, current version 2.6.9)
+	/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLAPACK.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 120.0.0)
+```
 
 ---
 
