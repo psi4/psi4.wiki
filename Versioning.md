@@ -4,7 +4,7 @@
   * https://www.python.org/dev/peps/pep-0386/
 
 * ``MAJOR.minor.patch`` as interpreted for psi4
-  * ``MAJOR`` currently = 0, next paper = 1
+  * ``MAJOR`` currently = 0, convert from beta = 1, next paper = 2
   * ``minor`` increment by making a tag (see below) of ``MAJOR.minor`` at any commit of medium or higher import
   * ``patch`` bug fixes or minor contributions, auto-incremented at each commit
 
