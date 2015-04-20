@@ -540,7 +540,7 @@ so that it's possible to spot when one of the three broke, pinpoint the offendin
 * run coverage builds, to analyse how much code functionality is covered by the regression test suite;
 * run dynamic analysis builds, either using Valgrind or sanitizers (sanitizers only work with Clang 3.6)
 
-The dashboard is currently hosted on a server at KTH in Stockholm, courtesy of dr. Radovan Bast. The URL is: https://repo.theochem.kth.se/cdash/index.php?project=Psi
+The dashboard is currently hosted on a server at KTH in Stockholm, courtesy of dr. Radovan Bast. The URL is: https://testboard.org/cdash/index.php?project=Psi
 To submit data for a build, you will need to register. The following is an example submission script:
 
     #!/bin/bash
