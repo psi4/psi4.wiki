@@ -1,0 +1,195 @@
+Conda Advantages
+----------------
+
+* never need sudo permissions
+* don't need python libraries installed
+* don't need to get a new cmake
+* quick to install
+* binstar tracks downloads
+* can distrubute dependencies w/psi4 (for user's sake) and separate from psi4 (for developer's sake)
+* Linux-only at this time
+
+Getting Started
+---------------
+
+* You'll need to have the slightly exotic commands ``wget`` and ``bzip2`` available to run the below. Run ``which`` to test, and install from yum, source, etc. if unavailable.
+    >>> which wget
+    /usr/bin/wget
+    >>> which bzip2
+    /usr/bin/bzip2
+
+* Get miniconda from http://conda.pydata.org/miniconda.html (or anaconda, but former is lightweight)
+    >>> wget "http://repo.continuum.io/miniconda/Miniconda-latest-Linux-x86_64.sh"
+
+* Install miniconda (let it put conda/bin in your path) (you may need to replace the filename with the correct filename for the installer you downloaded)
+    >>> bash Miniconda-3.8.3-Linux-x86_64.sh
+
+* if declined installer’s offer to set up for you
+    >>> export PATH=/path/to/miniconda/bin/:$PATH  
+
+* update the conda system itself
+    >>> conda update conda
+
+* subscribe to psi4 channel at https://binstar.org/psi4, make sure show up in rc
+    >>> conda config --add channels https://conda.binstar.org/psi4
+    >>> cat ~/.condarc
+    channels:
+      - https://conda.binstar.org/psi4
+      - defaults
+
+* make psi4 sandbox called ``p4env`` (python loaded as dependency). 2nd command only works on bash- prepend ``miniconda/envs/p4env/bin`` to ``PATH`` on csh
+    >>> conda create -n p4env psi4
+    Fetching packages ...
+    psi4-0.0.9-py2 100% |###################################################################| Time: 0:00:02  18.14     MB/s
+    setuptools-12. 100% |###################################################################| Time: 0:00:00   3.49 MB/s
+    pip-6.0.8-py27 100% |###################################################################| Time: 0:00:00   7.32 MB/s
+    Extracting packages ...
+    [      COMPLETE      ] |#####################################################################################| 100%
+    Linking packages ...
+     Thank you for installing psi4. It is recommended that you run script
+        >>> /nv/hp16/lburns7/data/miniconda/envs/p4env/share/psi/scripts/setenv.py
+      to configure the runtime environment. Additional resources can be found at
+        Website: www.psicode.org
+        GitHub:  https://github.com/psi4/psi4public/wiki
+        Manual:  bit.ly/psi4manual
+    [      COMPLETE      ] |#####################################################################################| 100%
+    #
+    # To activate this environment, use:
+    # $ source activate p4env
+    #
+    # To deactivate this environment, use:
+    # $ source deactivate
+    #
+
+* activate the sandbox (must be bash). psi4 has arrived!
+    >>> source activate p4env
+    >>> which psi4
+    /path/to/miniconda/envs/p4env/bin/psi4
+
+* At this point, the experienced psi4 user can start running the executable, fixing ``PSI_SCRATCH``, ``PSIDATADIR``, lack of input file faults along the way. (Important proviso: your ``LD_LIBRARY_PATH`` setting can interfere with proper linking. Adjust so that ``ldd psi4`` shows linkage to *conda* libpython, not system libpython.) If you don't want to think that much and just want a working environment, proceed to next step.
+
+* run the suggested script, answering questions, particularly regarding ``PSI_SCRATCH``
+    >>> /nv/hp16/lburns7/data/miniconda/envs/p4env/share/psi/scripts/setenv.py
+    System libc is version 2.12, and conda psi4 requires libc version 2.7 or higher .... GOOD
+    ...
+    bash-prompt>>> . /nv/hp16/lburns7/data/miniconda/envs/p4env/share/psi/scripts/psi4setup.sh
+    export LD_LIBRARY_PATH=/opt/torque/current/lib:/usr/local/packages/intel/mkl/10.3/lib/intel64:/usr/local/packages/openmpi/1.4.3/intel-12.1.4/lib:/usr/local/packages/intel/compiler/12.1.4/compiler/lib/intel64:/opt/oracle/current/lib:/nv/hp16/lburns7
+    export PSI_SCRATCH=/nv/hp16/lburns7/scratch
+    export PSIPATH=:/nv/hp16/lburns7/cdsgroup/scripts/bin:
+    export PSIDATADIR=/nv/hp16/lburns7/data/miniconda/envs/p4env/share/psi
+    ...
+    Your shell environment has not been changed by this script. A psi4 test 
+      job will be run under the environment conditions suggested by this script.
+	SCF energy........................................................PASSED
+
+* execute the appropriate (sh/csh) environment script and test (``setenvtest.in`` written by script above)
+    >>> source /nv/hp16/lburns7/data/miniconda/envs/p4env/share/psi/scripts/psi4setup.sh
+    >>> psi4 setenvtest.in 
+	SCF energy........................................................PASSED
+
+Future Updates
+--------------
+
+>>> conda update psi4
+
+Useful Commands
+---------------
+
+>>> which psi4
+~/miniconda/envs/t1env/bin/psi4
+
+* check the link status of psi4. here, we see:
+   * libm is linked w/i the miniconda dir. this is good
+   * fundamental libraries like libc, ld-linux, pthreads found system libraries to link against. this is good
+   * mkl, c++, and gcc libraries are absent (statically linked). this is good
+   * libpython is linked against a system python, not conda python akin to libm. this is bad. library precedence is rpath > ld_library_path > runpath > others. runpath is baked in, but user ld_library_path can interfere. remove from ld_library_path any paths that contain a libpython.so . re-run ldd to confirm linked to conda libpython
+   * no libraries “not found”. this is good
+   >>> ldd /nv/pf1/lburns7/data/miniconda/envs/t1env/bin/psi4
+	linux-vdso.so.1 =>  (0x00007ffff7ffe000)
+	libutil.so.1 => /lib64/libutil.so.1 (0x0000003e87c00000)
+	libm.so.6 => /nv/pf1/lburns7/data/miniconda/envs/t1env/bin/../lib/libm.so.6 (0x00000032b9600000)
+	librt.so.1 => /lib64/librt.so.1 (0x0000003e76c00000)
+	libdl.so.2 => /lib64/libdl.so.2 (0x0000003e75c00000)
+	libpython2.7.so.1.0 => /usr/local/packages/python/2.7.7/lib/libpython2.7.so.1.0 (0x00007ffff7be0000)
+	libpthread.so.0 => /lib64/libpthread.so.0 (0x0000003e76400000)
+	libc.so.6 => /lib64/libc.so.6 (0x0000003e75800000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000003e75400000)
+
+
+* If you don’t have libc >= 2.7, the conda package won’t work for you. This is checked in the setenv.py script, but you can do a quick pre-check.
+    >>> ldd --version
+    ldd (GNU libc) 2.17
+
+* see what packages are installed
+    >>> conda list 
+
+* see what psi4 is linked to (python here is bad)
+    >>> conda inspect linkages psi4 
+    system-5.8-1:
+       libm.so.6 (lib/libm.so.6)
+    system:
+       libc.so.6 (/lib64/libc.so.6)
+       libdl.so.2 (/lib64/libdl.so.2)
+       libpthread.so.0 (/lib64/libpthread.so.0)
+       libpython2.7.so.1.0 (/theoryfs2/ds/cdsgroup/psi4-install/Python-2.7.6/lib/libpython2.7.so.1.0)
+       librt.so.1 (/lib64/librt.so.1)
+       libutil.so.1 (/lib64/libutil.so.1)
+       linux-vdso.so.1 ()
+    not found:
+
+* see what psi4 is linked to after removing system python from ``LD_LIBRARY_PATH`` (all good)
+    >>> conda inspect linkages psi4 
+    python-2.7.9-1:
+        libpython2.7.so.1.0 (lib/libpython2.7.so.1.0)
+    system-5.8-1:
+        libm.so.6 (lib/libm.so.6)
+    system:
+        libc.so.6 (/lib64/libc.so.6)
+        libdl.so.2 (/lib64/libdl.so.2)
+        libpthread.so.0 (/lib64/libpthread.so.0)
+        librt.so.1 (/lib64/librt.so.1)
+        libutil.so.1 (/lib64/libutil.so.1)
+        linux-vdso.so.1 ()
+    not found:
+
+
+
+* find out about the current environment.
+   * pythonhome should be empty
+   * pythonpath should be empty or set to non-interfering packages (e.g., qcdb)
+   * ld_library_path shouldn’t contain anything with a libpython
+   >>> conda info -a
+
+
+Building the Binary
+-------------------
+
+* from basic miniconda installation
+   >>> conda update conda
+   >>> conda install conda-build
+   >>> conda install jinja2
+   >>> conda install binstar
+
+* handy ``.condarc`` settings
+   * subscribe to psi4 binstar testing channel
+      >>> conda config --add channels http://conda.binstar.org/psi4/channel/testing
+   * subscribe to psi4 binstar channel
+      >>> conda config --add channels https://conda.binstar.org/psi4
+   * auto upload conda-build packages (if you don't want to auto-upload a particular build, invoke with ``conda build --no-binstar-upload psi4``)
+      >>> conda config --set binstar_upload yes
+   * resulting ``~/.condarc`` (2-character indent matters in yaml formatting)
+      >>> cat ~/.condarc
+      channels:
+        - https://conda.binstar.org/psi4
+        - http://conda.binstar.org/psi4/channel/testing
+        - defaults
+      binstar_upload: yes
+   
+* relocatable binary. As of conda-build 1.11.0, patchelf is setting ``RUNPATH`` to ``$ORIGIN/../lib``. This is being changed (https://github.com/conda/conda-build/pull/345) to set ``RPATH``. Once in place, psi4 will properly find conda libpython (so long as it's been created in an environment with python) over any system python in ``LD_LIBRARY_PATH``. Until then, edit ``/pathto/miniconda/pkgs/conda-build-1.11.0-py27_0/lib/python2.7/site-packages/conda_build/post.py`` so that the patchelf line has ``--force-rpath`` like ``call([patchelf, '--force-rpath', '--set-rpath', rpath, path])``. The proof is in the installed executable. Below (``RPATH``) is right. If it says ``RUNPATH``, it's susceptible to influence from ``LD_LIBRARY_PATH``.
+   >>> readelf -d /pathto/miniconda/envs/p4envR/bin/psi4
+   Dynamic section at offset 0x43b9c68 contains 34 entries: 
+     Tag        Type                         Name/Value
+   . . .
+   0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+   0x000000000000000f (RPATH)              Library rpath: [$ORIGIN/../lib]
+

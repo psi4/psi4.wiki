@@ -17,9 +17,6 @@ We had an initial beta release of the code in spring 2012 and an initial public 
 * Stable branch (4.0bN) `PSI4 Users Manual <http://sirius.chem.vt.edu/psi4manual/latest/index.html>`_
 * Development branch (master) `PSI4 Users Manual <http://sirius.chem.vt.edu/psi4manual/master/index.html>`_
 
-* [[ProgWkspJan2014]] -- Programming Workshop, January 2014
-
-
 .. comment PSI4 News
 .. comment ---------
 
@@ -52,10 +49,13 @@ PSI4 Source Code
 ----------------
 
 * `The Git Parable <http://tom.preston-werner.com/2009/05/19/the-git-parable.html>`_ -- Practicalities behind Git
-* [[GitObtainingNew]] -- Checking out the code from the Git repository (for new developers -- github only)
-* [[GitObtaining]] -- Checking out the code from the Git repository (for longtime developers -- sirius & github era)
-* [[GitBranches]] -- Managing local branches and their interaction with the repository
-* [[GitTarball]] -- Creating a tarball file from a branch
+* [[How to Obtain the Code from GitHub|GitObtainingNew]] -- Checking out the code from the Git repository (for new developers -- github only)
+* [[Making Branches with Git|GitBranches]] -- Managing local branches and their interaction with the repository
+* [[How to Create a Tarball from Git|GitTarball]] -- Creating a tarball file from a branch
+* [[Git Tutorial|GitTutorial]] -- Quick tutorial for Git
+* [[Synchronizing Public and Private Branches|GitPublicAndPrivate]] -- How to synchronize work between the public and private repositories
+* [[Obsolete GitHub/Sirius Instructions|GitObtaining]] -- Checking out the code from the Git repository (for longtime developers -- sirius & github era)
+* [[Building with cmake|CmakeFAQ]] -- Frequently encountered problems with solutions
 
 Information about Existing Libraries and Modules
 ------------------------------------------------
@@ -77,5 +77,5 @@ Useful Documents
 * [[BLAS and LAPACK|BLASandLAPACK]] -- How to properly call BLAS1-3 and LAPACK
 * [[QT Creator and Psi|QtCreatorAndPsi]] -- How (and why) to use the Qt Creator IDE for PSI4 development
 * `The C++0x FAQ <http://www.stroustrup.com>`_
-* `The Biggest Changes in C++11 <http://blog.smartbear.com/software-quality/bid/167271/>`_
+* `The Biggest Changes in C++11 <http://blog.smartbear.com/c-plus-plus/the-biggest-changes-in-c11-and-why-you-should-care/>`_
 * `autoconf <http://www.freesoftwaremagazine.com/articles/configuring_a_project_with_autoconf>`_ -- A readable chapter on autoconf, config.status, Makefile.in etc. that is largely consistent with psi4's make system
