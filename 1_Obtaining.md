@@ -32,14 +32,62 @@ Obtaining Psi4
 
   * I want to compile it myself for best performance on my computer.
 
-* I really like curly braces and/or DBOC, so I want Psi3. [Goto Psi3 at sourceforge](#psi3sourceforge).
+    * I'm willing to have minimal dealings with git (e.g., commands ``git clone`` and ``git pull``) in return for easy access in future to new features and bug fixes. [Goto Clone-from-GitHub](#clonepsi4public)
+
+    * I won't deal with this newfangled git. [Goto Tarball-from-GitHub](#tarballpsi4public) 
+
+* I really like curly braces and/or DBOC, so I want Psi3. [Goto Psi3-from-sourceforge](#psi3sourceforge).
 
 
 
 ---
 
-### <a name="nocmake"></a>Obtaining cmake
+### <a name="condabinary"></a>Binary
 [Return to top](#Top)
+
+sdlkfjslk
+
+---
+
+### <a name="Psi3-from-sourceforge"></a>Psi3 from sourceforge
+[Return to top](#Top)
+
+sdlkfjslk
+
+---
+
+### <a name="tarballpsi4public"></a>Tarball from Public GitHub Repository
+[Return to top](#Top)
+
+sdlkfjslk
+
+---
+
+### <a name="clonepsi4public"></a>Clone from Public GitHub Repository
+[Return to top](#Top)
+
+sdlkfjslk
+
+---
+
+### <a name="condabinary"></a>Binary
+[Return to top](#Top)
+
+sdlkfjslk
+
+---
+
+### <a name="condabinary"></a>Binary
+[Return to top](#Top)
+
+sdlkfjslk
+
+---
+
+### <a name="condabinary"></a>Binary
+[Return to top](#Top)
+
+sdlkfjslk
 
 _Problem_: There is no `cmake` in my path:
 
