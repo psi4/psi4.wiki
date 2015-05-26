@@ -77,21 +77,32 @@ sdlkfjslk
 ### <a name="clonepsi4public"></a>Clone from Public GitHub Repository
 [Return to top](#Top)
 
-sdlkfjslk
+*Get Initially*: Psi4 works like [every other GitHub repo](https://help.github.com/articles/which-remote-url-should-i-use/). Locally, clone as below.
+
+    # use https or ssh
+    >>> git clone https://github.com/psi4/psi4public.git
 
 ---
 
 ### <a name="forkpsi4public"></a>Fork from Public GitHub Repository
 [Return to top](#Top)
 
-sdlkfjslk
+_Get Initially_: Go to https://github.com/psi4/psi4public, and hit the "Fork" button to store a Psi4 repository in your GitHub account. Locally, proceed to clone:
+
+    # replace johndoe
+    # use https or ssh
+    >>> git clone https://github.com/johndoe/psi4public.git
 
 ---
 
-### <a name="condabinary"></a>Binary
+### <a name="forkpsi4private"></a>Fork from GitHub Repository Private Mirror
 [Return to top](#Top)
 
-sdlkfjslk
+_Get Initially_: E-mail a [Professor-in-charge](http://psicode.org/developers.php) with your situation and your GitHub username to arrange collaborator access to the private GitHub repository. After you've received e-mail from GitHub notifying you've been added to the repo and *are logged in to GitHub*, https://github.com/psi4/psi4 should be accessible. Hit the "Fork" button to store a non-public Psi4 repository in your GitHub account without associated fees. Locally, proceed to clone:
+
+    # replace johndoe
+    # use https or ssh
+    >>> git clone https://github.com/johndoe/psi4.git
 
 ---
 
