@@ -34,11 +34,17 @@ Obtaining Psi4
 
     * I'm willing to have minimal dealings with git (e.g., commands ``git clone`` and ``git pull``) in return for easy access in future to new features and bug fixes. [Goto Clone-from-GitHub](#clonepsi4public)
 
-    * I won't deal with this newfangled git. [Goto Tarball-from-GitHub](#tarballpsi4public) 
+    * I won't deal with this newfangled git. [Goto Tarball-from-GitHub](#tarballpsi4public)
+
+* I want to run *and* develop in Psi4. 
 
 * I really like curly braces and/or DBOC, so I want Psi3. [Goto Psi3-from-sourceforge](#psi3sourceforge).
 
-
+plugin system
+version control status
+get the code
+get updates
+contribute back
 
 ---
 
