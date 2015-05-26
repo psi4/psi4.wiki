@@ -26,23 +26,15 @@ Obtaining Psi4
 
   * Provided I still get good, threaded BLAS/LAPACK, I’m willing to sacrifice processor architecture tuning to avoid compiling it myself.
 
+    * I'm on Linux. [Goto Binary](#condabinary)
 
-* I really like curly braces and/or DBOC, so I want Psi3.
+    * I'm on Mac. Binary forthcoming as soon as I get a chance to work on it. Meanwhile, [Goto ???](#???)
 
-_Problem_: Upon executing ``configure.cmake``, you get (``subprocess`` is the key clue):
+  * I want to compile it myself for best performance on my computer.
 
-    Traceback (most recent call last):
-      File "../configure.cmake", line 290, in <module>
-        execute(args)
-      File "../configure.cmake", line 15, in execute
-        process = subprocess.Popen(command)
-      File "/Users/johndoe/anaconda/lib/python2.7/subprocess.py", line 710, in __init__
-        errread, errwrite)
-      File "/Users/johndoe/anaconda/lib/python2.7/subprocess.py", line 1327, in _execute_child
-        raise child_exception
-        OSError: [Errno 2] No such file or directory
+* I really like curly braces and/or DBOC, so I want Psi3. [Goto Psi3 at sourceforge](#psi3sourceforge).
 
-_Solution_: The ``cmake`` executable is not in your path. See [here](#nocmake)
+
 
 ---
 
