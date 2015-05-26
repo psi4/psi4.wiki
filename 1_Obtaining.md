@@ -3,19 +3,12 @@ Obtaining Psi4
 <a name="Top">
 ####Table of Contents
 0. [Quiz](#quiz)
-
-1. [Subprocess Error](#subprocess)
-2. [CMake Command Not Found](#nocmake)
-3. [Problems Linking on OS Maverick](#MacProblems)
-4. [Boost Not Found on Parallel Builds](#BoostNotFound)
-5. [Failure Upon Rerunning configure.cmake](#CMakeFailsWhenRestarting)
-6. [Compilation Fails Quickly](#CompFailsOnFirstStep)
-7. [Linking psi4 to non-system python on mac](#pyonmac)
-8. [Thread Error on `import psi4`](#psi4sopylib)
-9. [CMake Test Suite Fails](#CTestFail)
-10. [How to Make a Plugin](#plugins)
-11. [How to Run Tests](#tests)
-12. [Python Thread Error with CSX](#babel1)
+0. [Psi3 from SourceForge](#Psi3-from-sourceforge)
+0. [Conda Binary](#condabinary)
+0. [Tarball from Public GitHub Repository](#tarballpsi4public)
+0. [Clone from Public GitHub Repository](#clonepsi4public)
+0. [Fork from Public GitHub Repository](#forkpsi4public)
+0. [Fork from Private GitHub Repository](#forkpsi4private)
 
 *********************************
 
@@ -36,9 +29,15 @@ Obtaining Psi4
 
     * I won't deal with this newfangled git. [Goto Tarball-from-GitHub](#tarballpsi4public)
 
-* I want to run *and* develop in Psi4. 
+* I want to run *and* develop in Psi4.
 
-* I really like curly braces and/or DBOC, so I want Psi3. [Goto Psi3-from-sourceforge](#psi3sourceforge).
+  * In keeping with the open-source philosophy, I don't mind my code being as public as Psi4 itself during the development process. [Goto Fork-from-GitHub](#forkpsi4public)
+
+  * I have scientific competitors I want to scoop with a paper from my code. [Goto Fork-from-GitHub-Private](#forkpsi4private)
+
+  * *something about plugins*
+
+* I really like curly braces and/or DBOC, so I want Psi3. [Goto Psi3-from-SourceForge](#psi3sourceforge).
 
 plugin system
 version control status
@@ -48,17 +47,23 @@ contribute back
 
 ---
 
-### <a name="condabinary"></a>Binary
+### <a name="condabinary"></a>Conda Binary
 [Return to top](#Top)
 
 sdlkfjslk
 
 ---
 
-### <a name="Psi3-from-sourceforge"></a>Psi3 from sourceforge
+### <a name="Psi3-from-SourceForge"></a>Psi3 from SourceForge
 [Return to top](#Top)
 
-sdlkfjslk
+_Get Initially_: A tarball of the most recent version (c.2009) of Psi3 (3.4.0) is available from [SourceForge](http://sourceforge.net/projects/psicode/files/psi/3.4.0/)
+
+_Build_: Follow the  ``INSTALL`` file that comes with the distribution. An old computer is probably handy for generating a working executable.
+
+_Get Updates_: Updates are not forthcoming.
+
+_Contribute Back_: This code is not under any development.
 
 ---
 
@@ -76,7 +81,7 @@ sdlkfjslk
 
 ---
 
-### <a name="condabinary"></a>Binary
+### <a name="forkpsi4public"></a>Fork from Public GitHub Repository
 [Return to top](#Top)
 
 sdlkfjslk
