@@ -4,6 +4,8 @@ Frequently Encountered Problems for CMake Builds
 ####New (robertodr) CMake Table of Contents
 (move any of the below up once they've been confirmed to happen with new build system)
 
+0. [How do I see the actual compiling commands (or errors) with CMake?](#cmakeverbose)
+
 ####Table of Contents
 1. [Subprocess Error](#subprocess)
 2. [CMake Command Not Found](#nocmake)
@@ -443,6 +445,13 @@ bin/psi4:
 	/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib (compatibility version 1.0.0, current version 1.0.0)
 	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 120.0.0)
 ```
+
+---
+
+### <a name="cmakeverbose"></a>How do I see the actual compiling commands (or errors) with CMake?
+[Return to top](#Top)
+
+CMake by default hides a lot of useful debugging information to make the compilation cleaner. Issue ``make VERBOSE=1`` to display the full compilation commands and errors.
 
 ---
 
