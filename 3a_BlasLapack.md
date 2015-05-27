@@ -8,11 +8,49 @@ Prerequisites: BLAS and LAPACK libraries
 
 ---
 
-### <a name="quiz"></a>Find-the-code Quiz
+### <a name="setup"></a>Imposing your will upon CMake
 [Return to top](#Top)
 
 ---
 
+### <a name="setup"></a>Imposing your will upon CMake
+[Return to top](#Top)
+
+## Math libraries
+
+The current math libraries detection system (written by Radovan Bast and Jonas Juselius) probes the system for BLAS/LAPACK implementations. The macros start searching based on the `MATH_ROOT` environment variable. On a system where Intel MKL is installed, this would point to the location of MKL:
+
+    # Defines various Intel-related environment variables (MKLROOT included)
+    source /opt/intel/bin/compilervars.sh intel64
+    export MATH_ROOT=$MKLROOT
+
+Having set `MATH_ROOT` correctly should be enough, if you are OK with using MKL.
+I say _should_ because it didn't work on my Mac, but it did on my Linux laptop...
+Psi4 doesn't have a builtin implementation of BLAS/LAPACK Instead of going all the way through the compilation to get a failure from the linker, I inserted a fatal error in the root `CMakeLists.txt`
+if no BLAS/LAPACK implementations are found.
+If you want to use another BLAS/LAPACK implementation, pass the flags `-DBLAS_TYPE=name -DLAPACK_TYPE=name` to the setup script. For example, the following works on Ubuntu 14.04 with these packages installed:
+
+    sudo apt-get install libblas3gf libblas-doc libblas-dev liblapack3gf liblapack-doc liblapack-dev libatlas-base-dev libatlas-dev libatlas-doc libatlas3-base
+    ./setup -DBLAS_TYPE=ATLAS -DLAPACK_TYPE=ATLAS
+
+This will link against ATLAS (might be useful for debug builds) Installing the documentation packages is not strictly necessary. If you do not install the ATLAS packages, you will anyway get a working (albeit possibly very slow) implementation of BLAS/LAPACK.
+
+### Using the `--mkl` option
+
+It is possible to bypass math libraries detection by passing the `--mkl` flag to the `setup` script.
+The `-mkl` flag will be appended to the compiler flags. **There is no need to define `MATH_ROOT`** in this case. The `--mkl` option can take the values `sequential` or `parallel` or `cluster`. For an explanation of the difference read [here](https://nf.nci.org.au/facilities/software/intel-ct/12.1.6.233/Documentation/en_US/mkl/mkl_userguide/GUID-4CD563F6-40A0-41E7-89C9-9F30B80DA693.htm)
+
+### Using Mac OS X Accelerate Framework
+
+I put an option to the setup script that forces usage of the Accelerate Framework for BLAS/LAPACK.
+Ideally, the math libraries detection macros should be modified to account for the presence of the framework. For the moment, the patch is enough:
+
+    ./setup --accelerate
+
+This option overrides any other math option given to the script.
+
+
+---
 
 ### <a name="recommendations"></a>Recommendations
 [Return to top](#Top)
