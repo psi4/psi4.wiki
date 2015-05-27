@@ -17,13 +17,13 @@ Prerequisites: BLAS and LAPACK libraries
 ### <a name="recommendations"></a>Recommendations
 [Return to top](#Top)
 
-Much of the speed and efficiency of the PSI4 programs depends on the
+Much of the speed and efficiency of the Psi4 program depends on the
 corresponding speed and efficiency of the available BLAS and LAPACK libraries
 (especially the former).  In addition, the most common compilation problems
 involve these libraries.  Users may therefore wish to consider the following
-BLAS and LAPACK recommendations when building PSI4:
+BLAS and LAPACK recommendations when building Psi4:
 
-(1) It is NOT wise to use the stock BLAS library provided with many
+0. It is NOT wise to use the stock BLAS library provided with many
     Linux distributions like RedHat. This library is usually just the
     netlib distribution and is completely unoptimized. PSI4's
     performance will suffer if you choose this route. 
@@ -33,7 +33,7 @@ BLAS and LAPACK recommendations when building PSI4:
     RedHat/Fedora stock BLAS and LAPACK, make sure that the blas-devel
     and lapack-devel packages are installed.
 
-(2) Perhaps the best choice, if you have it available, is
+0. Perhaps the best choice, if you have it available, is
     Intel's MKL library, which includes BLAS and LAPACK (note: use
     version 11 or later, we had reports of occasional errors using version 
     10).  MKL is efficient and works well in threaded mode.
@@ -42,7 +42,7 @@ BLAS and LAPACK recommendations when building PSI4:
     (http://math-atlas.sourceforge.net/), which is readily available
     on all Linux distributions. Another alternative is OpenBLAS
     (https://github.com/xianyi/OpenBLAS, formerly GotoBLAS). These
-    work well on nearly every achitecture to which the PSI4 developers
+    work well on nearly every architecture to which the Psi4 developers
     have access, though we have identified at least one case in which
     the Goto libraries yielded faulty DGEMM calls.  On Mac OS X
     systems, the vecLib package that comes with Xcode works well.
@@ -54,19 +54,19 @@ BLAS and LAPACK recommendations when building PSI4:
 
 .. _`sec:install_IV_3`:
 
-(3) PSI4 does not require a Fortran compiler, unless the resident BLAS
+0. Psi4 does not require a Fortran compiler, unless the resident BLAS
     and LAPACK libraries require Fortran-based system libraries.  If you see
     compiler complaints about missing symbols like "do_fio" or "e_wsfe", then
     your libraries were most likely compiled with g77 or gfortran, which
     require ``-lg2c`` to resolve the Fortran I/O calls.  Use of the same gcc
-    package for PSI4 should normally resolve this problem.
+    package for Psi4 should normally resolve this problem.
 
-(4) The PSI4 configure script can often identify and use several
+0. The Psi4 configure script can often identify and use several
     different BLAS and LAPACK libraries, but its ability to do this
     automatically depends on a number of factors, including correspondence
-    between the compiler used for PSI4 and the compiler used to build
+    between the compiler used for Psi4 and the compiler used to build
     BLAS/LAPACK, placement of the libraries in commonly searched directories,
-    etc. PSI4's configure script will find your BLAS and LAPACK if any of the
+    etc. Psi4's configure script will find your BLAS and LAPACK if any of the
     the following are installed in standard locations (e.g. ``/usr/local/lib``):
 
     (a) ATLAS: ``libf77blas.a`` and ``libatlas.a``, plus netlib's ``liblapack.a``
@@ -81,7 +81,7 @@ BLAS and LAPACK recommendations when building PSI4:
 (5) If configure cannot identify your BLAS and LAPACK libraries
     automatically, you can specify them on the command-line using the
     ``--with-blas`` and ``--with-lapack`` arguments described above.  Here are a few
-    examples that work on the PSI4 developers' systems:
+    examples that work on the Psi4 developers' systems:
 
     (a) Linux with ATLAS::
 
