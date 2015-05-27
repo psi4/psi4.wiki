@@ -8,12 +8,10 @@ Building the Binary
 
 * from basic miniconda installation
 
-    ```
     >>> conda update conda
     >>> conda install conda-build
     >>> conda install jinja2
     >>> conda install binstar
-    ```
 
 * handy ``.condarc`` settings
    * subscribe to psi4 binstar testing channel
