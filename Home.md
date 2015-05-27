@@ -10,6 +10,12 @@ End revamped wiki
 
 ---
 
+Archives
+--------
+
+* [How to create a flat public GitHub mirror from a branch](GitTarball#creating-a-flat-public-github-mirror-from-a-branch)
+
+---
 PSI4 Source Code
 ----------------
 
