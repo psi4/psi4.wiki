@@ -13,7 +13,9 @@ End revamped wiki
 Archives
 --------
 
-* [How to create a flat public GitHub mirror from a branch](GitTarball#creating-a-flat-public-github-mirror-from-a-branch)
+* [Steps to increment release number in code and docs with GnuMake system](zArchive_GitTarball#increment-the-code)
+* [How to create a tarball file from a branch](zArchive_GitTarball#creating-a-tarball-file-from-a-branch)
+* [How to create a flat public GitHub mirror from a branch](zArchive_GitTarball#creating-a-flat-public-github-mirror-from-a-branch)
 
 ---
 PSI4 Source Code
