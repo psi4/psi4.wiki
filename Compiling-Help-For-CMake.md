@@ -189,9 +189,3 @@ TRUECXXSRC = pony.cc cuddle.cc <other source files>
 ```
 
 simply add `unicorn.cc` to the list.
-
-<a name="GenAdv"/>
-###General debugging advice
-[Return to top](#Top)
-
-If you get errors while compiling, CMake by default hides a lot of useful debugging information to make the compilation a lot cleaner.  If you set the environment variable `VERBOSE=1` the full compilation logs will be displayed.  Once you have fixed your problem, set `VERBOSE=""` to go back to a pretty output.
