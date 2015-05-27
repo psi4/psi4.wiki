@@ -4,7 +4,8 @@ Frequently Encountered Problems for CMake Builds
 ####New (robertodr) CMake Table of Contents
 (move any of the below up once they've been confirmed to happen with new build system)
 
-0. [How do I see the actual compiling commands (or errors) with CMake?](#cmakeverbose)
+0. [How do I see the actual compiling commands (or errors) with ``cmake``?](#cmakeverbose)
+0. [How do I get ``vi`` to highlight git's merge conflict syntax?](#vigitmerge)
 
 ####Table of Contents
 1. [Subprocess Error](#subprocess)
@@ -448,10 +449,21 @@ bin/psi4:
 
 ---
 
-### <a name="cmakeverbose"></a>How do I see the actual compiling commands (or errors) with CMake?
+### <a name="cmakeverbose"></a>How do I see the actual compiling commands (or errors) with ``cmake``?
 [Return to top](#Top)
 
 CMake by default hides a lot of useful debugging information to make the compilation cleaner. Issue ``make VERBOSE=1`` to display the full compilation commands and errors.
+
+---
+
+### <a name="vigitmerge"></a>How do I get ``vi`` to highlight git's merge conflict syntax?
+[Return to top](#Top)
+
+Edit your ``~/.vimrc`` file to include the lines below. Hitting the ``F7`` key will toggle highlighting of git's conflict markers.
+
+    >>> cat ~/.vimrc
+    set hlsearch
+    map <F7> :/\(<<<<<<<\\|=======\\|>>>>>>>\)<CR>
 
 ---
 
