@@ -6,27 +6,46 @@ Moved to the Sphinx documentation: http://sirius.chem.vt.edu/psi4manual/master/c
 Building the Binary
 -------------------
 
-* from basic miniconda installation
+These aren't all the tricks to get a generic binary, just tips to get a psi4 package through ``conda build psi4``
 
+* from basic miniconda installation
+    
+    ```
     >>> conda update conda
     >>> conda install conda-build
     >>> conda install jinja2
     >>> conda install binstar
+    ```
 
 * handy ``.condarc`` settings
    * subscribe to psi4 binstar testing channel
-      >>> conda config --add channels http://conda.binstar.org/psi4/channel/testing
+
+       ```
+       >>> conda config --add channels http://conda.binstar.org/psi4/channel/testing
+       ```
+
    * subscribe to psi4 binstar channel
-      >>> conda config --add channels https://conda.binstar.org/psi4
+
+       ```
+       >>> conda config --add channels https://conda.binstar.org/psi4
+       ```
+
    * auto upload conda-build packages (if you don't want to auto-upload a particular build, invoke with ``conda build --no-binstar-upload psi4``)
-      >>> conda config --set binstar_upload yes
+
+       ```
+       >>> conda config --set binstar_upload yes
+       ```
+
    * resulting ``~/.condarc`` (2-character indent matters in yaml formatting)
-      >>> cat ~/.condarc
-      channels:
-        - https://conda.binstar.org/psi4
-        - http://conda.binstar.org/psi4/channel/testing
-        - defaults
-      binstar_upload: yes
+
+       ```
+       >>> cat ~/.condarc
+       channels:
+         - https://conda.binstar.org/psi4
+         - http://conda.binstar.org/psi4/channel/testing
+         - defaults
+       binstar_upload: yes
+       ```
 
 * set build directory. ``export CONDA_BLD_PATH=/scratch/cdsgroup/conda-builds`` to build elsewhere than the default ``Miniconda/conda-bld/work/build``.
    
