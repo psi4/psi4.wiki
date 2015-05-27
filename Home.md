@@ -13,10 +13,12 @@ End revamped wiki
 Archives
 --------
 
-* [How to connect a local repository to both public and private GitHub repos](zArchive_GitPublicAndPrivate#setting-up-access-to-both-public-and-private-repositories)
-* [How to sync to public and private GitHub repositories](zArchive_GitPublicAndPrivate#synchronizing-the-repositories)
+* [How to ``cherry-pick`` a commit from master into a branch (ordinary git info)](zArchive_GitBranches#remote-branches)
+* [How to use ``reflog`` and ``rebase --interactive`` to revive a long-lived branch](zArchive_GitBranches#tangled-rebasing)
+* [How to connect a local repository to both public and private ``remote`` GitHub repositories](zArchive_GitPublicAndPrivate#setting-up-access-to-both-public-and-private-repositories)
+* [How to synchronize the public and private GitHub repositories](zArchive_GitPublicAndPrivate#synchronizing-the-repositories)
 * [How to increment release number in code and docs (GnuMake)](zArchive_GitTarball#increment-the-code)
-* [How to create a tarball file from a branch](zArchive_GitTarball#creating-a-tarball-file-from-a-branch)
+* [How to create a tarball ``archive`` from a branch](zArchive_GitTarball#creating-a-tarball-file-from-a-branch)
 * [How to create a flat public GitHub mirror from a branch](zArchive_GitTarball#creating-a-flat-public-github-mirror-from-a-branch)
 
 ---
@@ -26,9 +28,8 @@ PSI4 Source Code
 * `The Git Parable <http://tom.preston-werner.com/2009/05/19/the-git-parable.html>`_ -- Practicalities behind Git
 * [[How to Obtain the Code from GitHub|GitObtainingNew]] -- Checking out the code from the Git repository (for new developers -- github only)
 * [[Making Branches with Git|GitBranches]] -- Managing local branches and their interaction with the repository
-* [[How to Create a Tarball from Git|GitTarball]] -- Creating a tarball file from a branch
 * [[Git Tutorial|GitTutorial]] -- Quick tutorial for Git
-* [[Synchronizing Public and Private Branches|GitPublicAndPrivate]] -- How to synchronize work between the public and private repositories
+
 * [[Obsolete GitHub/Sirius Instructions|GitObtaining]] -- Checking out the code from the Git repository (for longtime developers -- sirius & github era)
 * [[Building with cmake|CmakeFAQ]] -- Frequently encountered problems with solutions
 
