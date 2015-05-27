@@ -28,11 +28,8 @@ Archives
 PSI4 Source Code
 ----------------
 
-* `The Git Parable <http://tom.preston-werner.com/2009/05/19/the-git-parable.html>`_ -- Practicalities behind Git
 * [[How to Obtain the Code from GitHub|GitObtainingNew]] -- Checking out the code from the Git repository (for new developers -- github only)
-* [[Making Branches with Git|GitBranches]] -- Managing local branches and their interaction with the repository
 * [[Git Tutorial|GitTutorial]] -- Quick tutorial for Git
-
 * [[Obsolete GitHub/Sirius Instructions|GitObtaining]] -- Checking out the code from the Git repository (for longtime developers -- sirius & github era)
 * [[Building with cmake|CmakeFAQ]] -- Frequently encountered problems with solutions
 
