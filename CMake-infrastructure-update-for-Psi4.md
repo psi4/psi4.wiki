@@ -148,14 +148,7 @@ The major difference with the previous `configure.cmake` script is that it accep
 
 ## How to help CMake find libraries
 
-CMake goes looking for libraries in typical directories in your computer. If the needed libraries are installed somewhere else, you should help CMake in finding them by setting _hint variables_.
-The hint variables are usually defined in the corresponding `Find*.cmake` module.
-For Boost they are:
 
-    BOOST_INCLUDEDIR       - Preferred include directory e.g. <prefix>/include
-    BOOST_LIBRARYDIR       - Preferred library directory e.g. <prefix>/lib
-
-These can be set using the `--boost-incdir` and `--boost-libdir` options of the `setup` script.
 For Python detection, the `FindPythonLibs.cmake` module is hooked up to detection of the Python interpreter. You can hint which Python interpreter to use by exporting the variable:
 
     PYTHON_EXECUTABLE          - path to the Python interpreter
