@@ -1,20 +1,28 @@
 Boost libraries
 ===============
 
+In Psi4, [Boost](www.boost.org) connects the core compiled C++ code with the flexible Python driver.
+filesystem python regex serialization system timer chrono thread
 <a name="Top">
 ####Table of Contents
 
 0.
 
-[Boost](www.boost.org) connects
 
-
+--boost-incdir=$CONDA/envs/boostenv/include --boost-libdir=$CONDA/envs/boostenv/lib
 ---
 
 ### <a name="setup"></a>Imposing your will upon CMake
 [Return to top](#Top)
 
+* By default, CMake builds the Boost (currently 1.57) that comes bundled with the Psi4 source.
+
+* Supply path to pre-built libraries.
+
 ---
+
+
+min 1.55
 
 ### <a name="setup"></a>Imposing your will upon CMake
 [Return to top](#Top)
