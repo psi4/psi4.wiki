@@ -1,10 +1,9 @@
 Boost libraries
 ===============
 
-In Psi4, [Boost](www.boost.org) connects the core compiled C++ code with the flexible Python driver.
+In Psi4, [Boost](www.boost.org) connects the core compiled C++ code with the flexible Python driver and provides advanced C++ language features.
 
 ### <a name="examples"></a>Examples
-[Return to top](#Top)
 
  * #####Build Bundled
 
@@ -33,11 +32,8 @@ In Psi4, [Boost](www.boost.org) connects the core compiled C++ code with the fle
 ---
 
 ### <a name="setup"></a>Imposing your will upon CMake
-[Return to top](#Top)
 
-* By default, CMake builds the Boost (currently 1.57) that comes bundled with the Psi4 source.
-
-* Supply path to pre-built libraries.
+* #####Relevant ``setup`` Options:
 
     ```
   --boost-incdir PATH   The includes directory for boost. 'boost/version.hpp'
@@ -48,8 +44,20 @@ In Psi4, [Boost](www.boost.org) connects the core compiled C++ code with the fle
                         blank cmake will attempt to find one on your system.
                         Failing that it will build one for you (default: None)
     ```
-### <a name="setup"></a>Imposing your will upon CMake
-[Return to top](#Top)
+
+* #####Relevant ``cmake`` Options:
+
+    ```
+    BOOST_INCLUDEDIR       - Preferred include directory e.g. <prefix>/include
+    BOOST_LIBRARYDIR       - Preferred library directory e.g. <prefix>/lib
+    ```
+
+---
+### <a name="notes"></a>Notes
+
+* Dependency Status: Required
+
+* Minimum action to build: None. By default, the Boost source bundled with the Psi4 distribution will be built.
 
 * Minimum allowed version: ``1.55`` (May 2015)
 
@@ -68,7 +76,9 @@ In Psi4, [Boost](www.boost.org) connects the core compiled C++ code with the fle
 
 * Psi4 links against *static* (e.g. ``libboost_filesystem-1_57.a``) not dynamic (i.e., ``.so`` or ``.dylib``) libraries
 
-* Errors can occur at linktime or runtime if the Boost python library is not compiled against the same Python as Psi4 itself. This *cannot* be fixed by ``install_name_tool`` (Mac) or ``patchelf`` (Linux). Ensure Python compatibility by doing ex
+* Errors can occur at linktime or runtime if the Boost python library is not compiled against the same Python as Psi4 itself. This *cannot* be fixed by ``install_name_tool`` (Mac) or ``patchelf`` (Linux). Ensure Python compatibility by doing [this](#build-bundled-against-specific-python) or [this](#link-against-pre-built-conda-psi4dependencies-package).
+
+---
 
 CMake goes looking for libraries in typical directories in your computer. If the needed libraries are installed somewhere else, you should help CMake in finding them by setting _hint variables_.
 The hint variables are usually defined in the corresponding `Find*.cmake` module.
@@ -79,23 +89,10 @@ For Boost they are:
 
 These can be set using the `--boost-incdir` and `--boost-libdir` options of the `setup` script.
 
----
 
-### <a name="recommendations"></a>Recommendations
 [Return to top](#Top)
+  * By default, CMake builds the Boost (currently 1.57) that comes bundled with the Psi4 source.
 
-D. Boost Libraries
+* Supply path to pre-built libraries.
 
-     PSI4 can use a user-provided boost C++ library, or, alternatively,
-     build the boost version 1.53.0 that comes bundled with the distribution.
-     By default, PSI4 will look in your include/library paths for
-     a compatible and complete boost installation (boost 1.46 or newer). A
-     boost installation in a nonstandard location can be specified by the
-     ``--with-boost=PATH`` and ``--with-boost-libdir=PATH`` configure flags. If a
-     default or user-specified boost installation is found to be incomplete,
-     incompatible, or nonexistent, boost 1.53.0 will be unpacked automatically
-     and built as part of the PSI4 build process.
-
-     Relevant Configure Options:
-     
 ---
