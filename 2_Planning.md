@@ -10,36 +10,16 @@ I. Compilation Prerequisites
      on a few architectures.  It is optional in a few cases (e.g. Mac OS X
      systems).
 
-* Optimized BLAS library (preferably NOT one supplied by a standard
-  Linux distribution; see recommendations at :ref:`Section IV <sec:install_IV>` below)
-
-* Optimized LAPACK library (preferably NOT one supplied by a standard
-  Linux distribution; see recommendations at :ref:`Section IV <sec:install_IV>` below)
+* Optimized [BLAS and LAPACK libraries](3a_BlasLapack) (preferably NOT one supplied by a standard
+  Linux distribution)
 
 * POSIX threads (Pthreads) library (optional)
 
-* Python interpreter (2.6 or higher; psi4 is Python3 compatible)
-
-* Python developer libraries corresponding to your interpreter.
-
-  .. note:: To check to see if you have the Python developer libraries
-     installed look for the Python config program. If your Python interpreter
-     is named ``python`` look for the config program ``python-config``,
-     likewise if your interpreter is ``python2.6``, the config program is
-     ``python2.6-config``. If you cannot find the config program the
-     developer libraries will not be detected and the PSI4 configure script
-     will fail. The library is called ``python-devel`` for Fedora and
-     ``python-dev`` for Ubuntu.
+* [Python interpreter and corresponding developer libraries](3c_Python) (2.6 or higher; Psi4 is Python3 compatible)
 
 * GNU utilities: (see http://www.gnu.org)
 
   * make
-  * autoconf (version 2.52 or higher)
-
-    .. note:: autoconf is only needed for special
-       architectures or to compile the development branch.
-
-  * aclocal
   * fileutils (esp. install)
 
 * For documentation: (available pre-built off http://www.psicode.org)
