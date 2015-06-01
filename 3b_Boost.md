@@ -2,12 +2,6 @@ Boost libraries
 ===============
 
 In Psi4, [Boost](www.boost.org) connects the core compiled C++ code with the flexible Python driver.
-filesystem python regex serialization system timer chrono thread
-
-<a name="Top">
-####Table of Contents
-
-0.
 
 ### <a name="examples"></a>Examples
 [Return to top](#Top)
@@ -24,6 +18,13 @@ filesystem python regex serialization system timer chrono thread
     setup --boost-incdir=$CONDA/envs/boostenv/include --boost-libdir=$CONDA/envs/boostenv/lib
     ```
 
+* #####Link Against Pre-Built Conda Psi4dependencies Package
+
+    ```
+    setup --conda-dependdir=$CONDA/envs/p4dep
+    ```
+
+    ``conda create -n p4dep psi4dependencies``
 ---
 
 ### <a name="setup"></a>Imposing your will upon CMake
@@ -32,8 +33,6 @@ filesystem python regex serialization system timer chrono thread
 * By default, CMake builds the Boost (currently 1.57) that comes bundled with the Psi4 source.
 
 * Supply path to pre-built libraries.
-
-
 
     ```
   --boost-incdir PATH   The includes directory for boost. 'boost/version.hpp'
@@ -90,47 +89,5 @@ D. Boost Libraries
      and built as part of the PSI4 build process.
 
      Relevant Configure Options:
-
-     * ``--with-boost[=value]`` --- Use Boost library from a standard location
-       if yes (default), from the specified location if <path>, or disable
-       it if no.
-
-     * ``--with-boost-libdir=directory`` ---
-       Force given directory for boost libraries. Note that this will override
-       library path detection, so use this parameter only if default library
-       detection fails and you know exactly where your boost libraries are
-       located. 
- 
-     * ``--with-boost-filesystem[=special-lib]`` ---
-       Use the Filesystem library from boost. It is possible to specify a 
-       certain library for the linker e.g., ::
-
-          --with-boost-filesystem=boost_filesystem-gcc-mt
-
-     * ``--with-boost-python`` --- Specify the boost python library or suffix to use.
-
-     * ``--with-boost-regex[=special-lib]`` ---
-       Use the Regex library from boost. It is possible to specify a certain
-       library for the linker e.g., ::
-
-          --with-boost-regex=boost_regex-gcc-mt-d-1_33_1
-
-     * ``--with-boost-serialization[=special-lib]`` ---
-       Use the Serialization library from boost. It is possible to specify a
-       certain library for the linker e.g., ::
-
-          --with-boost-serialization=boost_serialization-gcc-mt-d-1_33_1
-
-     * ``--with-boost-system[=special-lib]`` ---
-       Use the System library from boost. It is possible to specify a certain
-       library for the linker e.g., ::
-
-          --with-boost-system=boost_system-gcc-mt
-
-     * ``--with-boost-thread[=special-lib]`` ---
-       Use the Thread library from boost. It is possible to specify a certain
-       library for the linker e.g., ::
-
-          --with-boost-thread=boost_thread-gcc-mt
      
 ---
