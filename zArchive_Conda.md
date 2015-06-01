@@ -59,3 +59,22 @@ These aren't all the tricks to get a generic binary, just tips to get a psi4 pac
    0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
    0x000000000000000f (RPATH)              Library rpath: [$ORIGIN/../lib]
    ```
+
+Getting and Using the ``Psi4dependencies`` Package
+--------------------------------------------------
+
+* Contents:
+
+* Install into a conda environment. Installing into the primary conda tree is fine for users of the binary, but if you're going to be compiling Psi4, it's important to be able to separate system and conda libraries and headers.
+
+* Do something like the following. You must be subscribed to the psi4 binstar channel.
+
+    ```
+    >>> conda create -n p4dep psi4dependencies
+    >>> ls $CONDA/envs/p4dep/lib
+    ```
+
+* $CONDA/envs/p4dep is now ready to be used as an argument to ``setup``
+   
+    
+
