@@ -1,7 +1,4 @@
 This page summarizes the latest infrastructure updates for CMake support in Psi4.
-Due to problems with the Python detection in CMake 2.8, I decided to switch to CMake 3.0 as minimum required version. ~~The `FindPythonInterp.cmake` and `FindPythonLibs.cmake` are much better and it's simply too much (useless) effort to patch up the older versions of these modules.~~
-It turns out that even using the latest CMake 3.1.0 release candidate leads to unmatching interpreter/libraries found. I inserted some macros that explicitly force `FindPythonLibs.cmake` to look for libraries and headers in directories suggested by the interpreter.
-I would anyway keep CMake 3.0 as minimum required version. It has better documentation online than the preceding versions and I always have the hope that the Python stuff is going to be fixed natively one day.
 
 ##  Using the setup script (Python frontend to CMake)
 
@@ -149,11 +146,6 @@ The major difference with the previous `configure.cmake` script is that it accep
 ## How to help CMake find libraries
 
 
-For Python detection, the `FindPythonLibs.cmake` module is hooked up to detection of the Python interpreter. You can hint which Python interpreter to use by exporting the variable:
-
-    PYTHON_EXECUTABLE          - path to the Python interpreter
-
-this can be set using the `--python` option of the `setup` script.
 
 In general, if you have a library in an esoteric location on your machine, you have to help CMake by passing the appropriate hint variables. This can be done either by using the appropriate `setup` script options, by exporting environment variables or by appending `-DPATH_TO_THIS=/path/to/this -DPATH_TO_THAT=/path/to/that` options to the `setup` script invocation.
 
