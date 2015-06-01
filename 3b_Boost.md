@@ -12,19 +12,24 @@ In Psi4, [Boost](www.boost.org) connects the core compiled C++ code with the fle
     setup
     ```
 
+* #####Build Bundled Against Specific Python
+
+    ```
+    setup --python=/path/to/python/executable
+    ```
+
 * #####Link Against Pre-Built
 
     ```
     setup --boost-incdir=$CONDA/envs/boostenv/include --boost-libdir=$CONDA/envs/boostenv/lib
     ```
 
-* #####Link Against Pre-Built Conda Psi4dependencies Package
+* #####Link Against Pre-Built [Conda Psi4dependencies Package](zArchive_Conda#getting-and-using-the-psi4dependencies-package)
 
     ```
     setup --conda-dependdir=$CONDA/envs/p4dep
     ```
 
-    ``conda create -n p4dep psi4dependencies``
 ---
 
 ### <a name="setup"></a>Imposing your will upon CMake
@@ -61,6 +66,9 @@ In Psi4, [Boost](www.boost.org) connects the core compiled C++ code with the fle
      * timer
      * thread
 
+* Psi4 links against *static* (e.g. ``libboost_filesystem-1_57.a``) not dynamic (i.e., ``.so`` or ``.dylib``) libraries
+
+* Errors can occur at linktime or runtime if the Boost python library is not compiled against the same Python as Psi4 itself. This *cannot* be fixed by ``install_name_tool`` (Mac) or ``patchelf`` (Linux). Ensure Python compatibility by doing ex
 
 CMake goes looking for libraries in typical directories in your computer. If the needed libraries are installed somewhere else, you should help CMake in finding them by setting _hint variables_.
 The hint variables are usually defined in the corresponding `Find*.cmake` module.
