@@ -13,6 +13,7 @@ End revamped wiki
 Archives
 --------
 
+* [How to get and use the conda ``Psi4dependencies`` package](zArchive_Conda#getting-and-using-the-psi4dependencies-package)
 * [Long one-page introduction to ``git``(ordinary git info)](zArchive_GitTutorialLong)
 * [How to set up ``conda`` to build a Psi4 binary](zArchive_Conda#building-the-binary)
 * [How to ``cherry-pick`` a commit from master into a branch (ordinary git info)](zArchive_GitBranches#remote-branches)
