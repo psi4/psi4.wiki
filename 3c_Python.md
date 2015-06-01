@@ -58,4 +58,9 @@ In Psi4, [Python](www.python.org) allows the core compiled C++ code to be flexib
 
 * Errors can occur at runtime if the active python interpreter in your shell does not correspond with the python library Psi4 is compiled against. Compare the interpreter (``which python``) and the runtime library (``ldd psi4``), and adjust your shell if they don't look to match.
 
+* In addition to the Python interpreter (e.g., ``python``), Psi4 requires the Python developer libraries (e.g., ``libpython.so``). ``cmake`` will fail if these aren't present, or look for the ``python-config`` corresponding to your interpreter (e.g., ``python2.6-config`` if your interpreter is ``python2.6``). If not found, you may need to install additional OS packages:
+
+  * Fedora ``python-devel``
+  * Ubuntu ``python-dev``
+
 ---
