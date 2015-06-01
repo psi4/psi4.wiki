@@ -3,13 +3,27 @@ Boost libraries
 
 In Psi4, [Boost](www.boost.org) connects the core compiled C++ code with the flexible Python driver.
 filesystem python regex serialization system timer chrono thread
+
 <a name="Top">
 ####Table of Contents
 
 0.
 
+### <a name="examples"></a>Examples
+[Return to top](#Top)
 
---boost-incdir=$CONDA/envs/boostenv/include --boost-libdir=$CONDA/envs/boostenv/lib
+ * #####Build Bundled
+
+    ```
+    setup
+    ```
+
+* #####Link Against Pre-Built
+
+    ```
+    setup --boost-incdir=$CONDA/envs/boostenv/include --boost-libdir=$CONDA/envs/boostenv/lib
+    ```
+
 ---
 
 ### <a name="setup"></a>Imposing your will upon CMake
@@ -19,13 +33,35 @@ filesystem python regex serialization system timer chrono thread
 
 * Supply path to pre-built libraries.
 
----
 
 
-min 1.55
-
+    ```
+  --boost-incdir PATH   The includes directory for boost. 'boost/version.hpp'
+                        should be in this directory. If this is left blank
+                        cmake will attempt to find one on your system. Failing
+                        that it will build one for you (default: None)
+  --boost-libdir PATH   The libraries directory for boost. If this is left
+                        blank cmake will attempt to find one on your system.
+                        Failing that it will build one for you (default: None)
+    ```
 ### <a name="setup"></a>Imposing your will upon CMake
 [Return to top](#Top)
+
+* Minimum allowed version: ``1.55`` (May 2015)
+
+* Bundled version: ``1.57`` (May 2015)
+
+* Required Compiled Boost Modules:
+
+     * chrono
+     * filesystem
+     * python
+     * regex
+     * serialization
+     * system
+     * timer
+     * thread
+
 
 CMake goes looking for libraries in typical directories in your computer. If the needed libraries are installed somewhere else, you should help CMake in finding them by setting _hint variables_.
 The hint variables are usually defined in the corresponding `Find*.cmake` module.
@@ -52,15 +88,6 @@ D. Boost Libraries
      default or user-specified boost installation is found to be incomplete,
      incompatible, or nonexistent, boost 1.53.0 will be unpacked automatically
      and built as part of the PSI4 build process.
-
-     Required Compiled Boost Modules (all Boost 1.46.0 or later): 
-
-     * Filesystem
-     * Python
-     * Regex
-     * Serialization
-     * System
-     * Thread
 
      Relevant Configure Options:
 
