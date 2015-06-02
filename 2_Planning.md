@@ -1,32 +1,43 @@
-I. Compilation Prerequisites
-----------------------------
+Tools and Dependencies for Building Psi4 Core
+---------------------------------------------
 
 * C++ Compiler
 
 * F77 Compiler (the F95 compiler ``gfortran`` with gcc-4.X will work)
 
-  .. note:: The F77 compiler is only used to determine the symbol-naming
-     convention of and some system routines for the BLAS and LAPACK libraries
-     on a few architectures.  It is optional in a few cases (e.g. Mac OS X
-     systems).
+  * only used to determine the symbol-naming convention for BLAS and LAPACK libraries
+  * optional for Mac OS X
 
 * Optimized [BLAS and LAPACK libraries](3a_BlasLapack) (preferably NOT one supplied by a standard
   Linux distribution)
 
-* POSIX threads (Pthreads) library (optional)
+* Selected [Boost libraries](3b_Boost) (1.55 or higher; optional in that bundled with Psi4 distribution)
 
 * [Python interpreter and corresponding developer libraries](3c_Python) (2.6 or higher; Psi4 is Python3 compatible)
 
-* GNU utilities: (see http://www.gnu.org)
+* [CMake](3d_CMake) (3.0 or higher)
 
-  * make
-  * fileutils (esp. install)
+* System utilities
 
-* For documentation: (available pre-built off http://www.psicode.org)
+  * [GNU](www.gnu.org) make
+  * [GNU](www.gnu.org) install
+  * POSIX threads (Pthreads) library
 
-  * latex
-  * sphinx (version 1.1 or higher)
-  * dvipng (for latex math in html)
+---
+
+Available Add-Ons and their Dependencies
+----------------------------------------
+
+* Psi4 Documentation (available pre-built off http://www.psicode.org)
+
+  * ``latex``
+  * ``sphinx-build`` (1.1 or higher)
+  * ``dvipng`` (for LaTeX math in html)
+
+
+---
+
+
 
 For Ubuntu users, you will need the following packages installed:
 gfortran [for linking to BLAS/LAPACK], g++, autoconf, python-dev 
