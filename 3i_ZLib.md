@@ -14,7 +14,7 @@ In Psi4, [Zlib](http://www.zlib.net/) is a handy data compression/decompression 
 * #####Link Against Specific Location
 
     ```
-    setup --zlib-dir=/path/to/zlib/rootdir NYI
+    setup --zlib-dir=/path/to/zlib/rootdir
     ```
 
 * #####Link Against Pre-Built [Conda Psi4dependencies Package](zArchive_Conda#getting-and-using-the-psi4dependencies-package)
@@ -30,20 +30,21 @@ In Psi4, [Zlib](http://www.zlib.net/) is a handy data compression/decompression 
 * #####Relevant ``setup`` Options:
 
     ```
-    --zlib-dir PATH        The root directory for zlib. ``include/zlib.h`` and 
-                           ``lib/libz.so should be in this directory. If this is left blank
-                           cmake will attempt to find one on your system. (default: None)
+    --zlib-dir PATH       The root directory for zlib. 'include/zlib.h' and
+                          'lib/libz.so' (or similar) should be in this
+                          directory. If this is left blank cmake will attempt to
+                          find one on your system. (default: None)
     ```
 
 * #####Relevant ``cmake`` Options:
 
     ```
-    -DZLIB_ROOT="PATH"    - enable ERD integral package (OFF to disable)
+    -DZLIB_ROOT=PATH      - preferred zlib directory
     ```
 
 ---
 ### <a name="notes"></a>Notes
 
-* Dependency Status: Optional
+* Dependency Status: Optional for core Psi4
 
 ---
