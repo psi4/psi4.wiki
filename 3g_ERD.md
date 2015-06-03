@@ -1,7 +1,7 @@
 ERD Library
 ===========
 
-In Psi4, ERD is an integral package that be used in place of LibInt.
+In Psi4, [ERD](http://onlinelibrary.wiley.com/doi/10.1002/jcc.21018/abstract) is an integral package that be used in place of LibInt.
 
 ### <a name="examples"></a>Examples
 
