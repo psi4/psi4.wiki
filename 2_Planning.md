@@ -3,7 +3,7 @@ Tools and Dependencies for Building Psi4 Core
 
 * C++ Compiler
 
-* F77 Compiler (the F95 compiler ``gfortran`` with gcc-4.X will work)
+* [F77 Compiler](3e_Fortran) (the F95 compiler ``gfortran`` with gcc-4.X will work)
 
   * only used to determine the symbol-naming convention for BLAS and LAPACK libraries
   * optional for Mac OS X
@@ -34,9 +34,9 @@ Available Add-Ons and their Dependencies
   * ``sphinx-build`` (1.1 or higher)
   * ``dvipng`` (for LaTeX math in html)
 
-* ERD [description](http://psicode.org/psi4manual/master/erd.html)
+* [ERD](3f_ERD) (in place of LibInt) [_docs_](http://psicode.org/psi4manual/master/erd.html)
 
-  * [Fortran Compiler](3d_Fortran)
+  * [Fortran Compiler](3e_Fortran)
 
 ---
 
