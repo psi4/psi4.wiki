@@ -11,13 +11,7 @@ In Psi4, [ERD](http://onlinelibrary.wiley.com/doi/10.1002/jcc.21018/abstract) is
     setup
     ```
 
-* #####Build with ERD Integrals and Auto-detected Fortran Compiler
-
-    ```
-    setup --erd
-    ```
-
-* #####Build with ERD Integrals and Specific (Intel) Fortran Compiler
+* #####Build with ERD Integrals and Intel Fortran Compiler
 
     ```
     setup --erd --fc ifort
@@ -53,4 +47,5 @@ In Psi4, [ERD](http://onlinelibrary.wiley.com/doi/10.1002/jcc.21018/abstract) is
 
 * Bullet point here about whether ERD is a full replacement for LibInt or if it's missing some functionality.
 
+A Fortran compiler must be specified to enable ERD
 ---
