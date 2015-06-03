@@ -1,7 +1,7 @@
 Tools and Dependencies for Building Psi4 Core
 ---------------------------------------------
 
-* C++ Compiler
+* [C++ Compiler](3f_CXX)
 
 * [F77 Compiler](3e_Fortran) (the F95 compiler ``gfortran`` with gcc-4.X will work)
 
@@ -34,7 +34,7 @@ Available Add-Ons and their Dependencies
   * ``sphinx-build`` (1.1 or higher)
   * ``dvipng`` (for LaTeX math in html)
 
-* [ERD](3f_ERD) (in place of LibInt) [_docs_](http://psicode.org/psi4manual/master/erd.html)
+* [ERD](3g_ERD) (in place of LibInt) [_docs_](http://psicode.org/psi4manual/master/erd.html)
 
   * [Fortran Compiler](3e_Fortran)
 
