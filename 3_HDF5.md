@@ -1,7 +1,7 @@
-ZLib Library
+HDF5 Library
 ============
 
-In Psi4, [Zlib](www.hdfgroup.org/HDF5/) is a data and file management library for CheMPS2.
+In Psi4, [HDF5](www.hdfgroup.org/HDF5/) is a data and file management library for CheMPS2.
 
 ### <a name="examples"></a>Examples
 
