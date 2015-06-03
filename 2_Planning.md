@@ -3,7 +3,7 @@ Tools and Dependencies for Building Psi4 Core
 
 * [C++ Compiler](9_CXX)
 
-* [F77 Compiler](9_Fortran) (the F95 compiler ``gfortran`` with gcc-4.X will work)
+* [F77 Compiler](9_Fortran)
 
   * only used to determine the symbol-naming convention for BLAS and LAPACK libraries
   * optional for Mac OS X
