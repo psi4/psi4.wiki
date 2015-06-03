@@ -45,30 +45,11 @@ The new Python frontend to CMake is the `setup` script located in the root direc
                             [default: False]
 
     Basic options:
-       --cc STRING           set the C compiler [default: pick automatically or
-                             based on CC=...] (default: None)
-       --cxx STRING          set the C++ compiler [default: pick automatically or
-                             based on CXX=...] (default: None)
-       --fc STRING           set the Fortran compiler [default: pick automatically
-                             or based on FC=...] (default: None)
        --type [{release,debug,profile}]
                              set the CMake build type [default: release]
        --prefix PATH         set the install path for make install [default:
                              /usr/local/psi4]
-       --show                show CMake command and exit [default: False]
-       --cmake STRING        set the CMake executable to use [default: cmake; e.g.
-                             --cmake cmake28] (default: cmake)
 
-    Boost and Python options:
-       --boost-incdir PATH   The includes directory for boost. If this is left
-                             blank cmake will attempt to find one on your system.
-                             Failing that it will build one for you (default: None)
-       --boost-libdir PATH   The libraries directory for boost. If this is left
-                             blank cmake will attempt to find one on your system.
-                             Failing that it will build one for you (default: None)
-       --python = PYTHON     The Python interpreter (development version) to use.
-                             CMake will detect one automatically, if omitted.
-                             (default: None)
 
     Parallelization:
        --mpi                 enable MPI [default: False]
@@ -125,21 +106,6 @@ The new Python frontend to CMake is the `setup` script located in the root direc
       --gpu-dfcc            Enable GPU_DFCC external project [default: False]
       --dummy-plugin        Enable dummy plugin external project [default: False]
 
-    Pass extra flags to the compiler:
-      --extra-cc-flags STRING
-                            extra C flags [default: None]
-      --extra-cxx-flags STRING
-                            extra C++ flags [default: None]
-      --extra-fc-flags STRING
-                            extra Fortran flags [default: None]
-
-    Bypass compiler flags:
-       --custom-cc-flags STRING
-                            C flags [default: None]
-       --custom-cxx-flags STRING
-                            C++ flags [default: None]
-       --custom-fc-flags STRING
-                            Fortran flags [default: None]
 
 The major difference with the previous `configure.cmake` script is that it accepts `-D` options and forwards them to CMake call directly. The script uses `argparse.py`, I put a copy of it in the `cmake` directory.
 
@@ -154,8 +120,8 @@ In general, if you have a library in an esoteric location on your machine, you h
 There are three ways of setting compiler flags for the whole project and the plugins:
 
 1. by specifying the build type `--type=[{release,debug,profile}]` or `-DCMAKE_BUILD_TYPE={Release,Debug,Profile}`. This sets some sensible defaults for the three cases. Only profiling with `gprof` is currently supported. A profiling build type is just a release build type with the addition of the flags for linking against `gprof`. The default flags are defined in the files `CXXFlags.cmake`, `CFlags.cmake` and `FortranFlags.cmake` in `cmake/compilers`
-2. by specifying the build type and some extra flags using `--extra-cc-flags`, `--extra-cxx-flags` and `--extra-fortran-flags` (or the corresponding -D CMake option) These flags are appended to the default ones. **No checks** are performed on the compatibility with the default flags.
-3. completely bypass defaults and define your own compiler flags. Use the options `--custom-cc-flags`, `--custom-cxx-flags` and `--custom-fortran-flags`. **No checks** are performed on the suitability of these flags.
+2. by specifying the build type and some extra flags using `--extra-cc-flags`, ...
+3. completely bypass defaults and define your own compiler flags. Use the options `--custom-cc-flags`, ...
 
 ## C++11
 
@@ -213,7 +179,7 @@ Fortran is enabled at the beginning of the topmost CMakeLists.txt
 
 Some preprocessor definitions are added:
 
-1. `-DHAVE_FORTRAN` this will trigger enabling of the type 3 Fortran projects in the source code;
+1. `-DHAVE_FORTRAN` this will trigger enabling of the type 3 Fortran projects in the source code; COLLECTED
 2. `-DUSE_FCMANGLE_H` to use CMake-style determined Fortran name mangling conventions;
 3. `-DHAVE_project` to be used in the source code whenever segregation of code is to be achieved.
 
