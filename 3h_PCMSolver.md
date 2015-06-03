@@ -14,7 +14,7 @@ In Psi4, [PCMSolver](https://github.com/PCMSolver/pcmsolver) is a library that p
 * #####Build PCMSolver with GNU Fortran Compiler and Specific zlib
 
     ```
-    setup --pcmsolver --fc gfortran --zlib-dir=/path/to/zlib/root
+    setup --pcmsolver --fc gfortran --zlib-dir /path/to/zlib/root
     ```
 
 ---
