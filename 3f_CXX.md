@@ -1,17 +1,17 @@
 C++ and C Compilers
 ===================
 
-In Psi4, a C++ compiler is only a formality for core features but may be required for add-ons.
+In Psi4, a C++ compiler is vital for building the code.
 
 ### <a name="examples"></a>Examples
 
- * #####Build with Compilers in $PATH
+ * #####Build with Auto-detected Compilers in $PATH
 
     ```
     setup
     ```
 
-* #####Build with Specific (Intel) Compilers
+* #####Build with Specific (Intel) Compilers in $PATH
 
     ```
     setup --cc icc --cxx icpc
