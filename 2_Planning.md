@@ -43,6 +43,11 @@ Available Add-Ons and their Dependencies
   * [Fortran Compiler](3e_Fortran)
   * [Zlib Library](3i_ZLib)
 
+* [CheMPS2](3j_CheMPS2) [_docs_](http://psicode.org/psi4manual/master/chemps2.html)
+
+  * [GSL Library](3l_GSL)
+  * [HDF5](3k_HDF5)
+
 ---
 
 
