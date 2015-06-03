@@ -13,6 +13,7 @@ End revamped wiki
 Archives
 --------
 
+* [How to switch ``origin`` between git remotes (ordinary git info)](zArchive_GitObtaining#obtaining-psi4-from-github)
 * [How to get and use the conda ``Psi4dependencies`` package](zArchive_Conda#getting-and-using-the-psi4dependencies-package)
 * [Long one-page introduction to ``git``(ordinary git info)](zArchive_GitTutorialLong)
 * [How to set up ``conda`` to build a Psi4 binary](zArchive_Conda#building-the-binary)
