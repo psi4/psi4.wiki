@@ -34,6 +34,9 @@ Available Add-Ons and their Dependencies
   * ``sphinx-build`` (1.1 or higher)
   * ``dvipng`` (for LaTeX math in html)
 
+* ERD [description](http://psicode.org/psi4manual/master/erd.html)
+
+  * [Fortran Compiler](3d_Fortran)
 
 ---
 
