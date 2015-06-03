@@ -48,8 +48,8 @@ In Psi4, [Boost](www.boost.org) connects the core compiled C++ code with the fle
 * #####Relevant ``cmake`` Options:
 
     ```
-    -DBOOST_INCLUDEDIR       - Preferred include directory e.g. <prefix>/include
-    -DBOOST_LIBRARYDIR       - Preferred library directory e.g. <prefix>/lib
+    -DBOOST_INCLUDEDIR=PATH     - Preferred include directory e.g. <prefix>/include
+    -DBOOST_LIBRARYDIR=PATH     - Preferred library directory e.g. <prefix>/lib
     ```
 
 ---
