@@ -5,16 +5,16 @@ In Psi4, [PCMSolver](https://github.com/PCMSolver/pcmsolver) is a library that p
 
 ### <a name="examples"></a>Examples
 
-* #####Build PCMSolver with Auto-detected Fortran Compiler
+* #####Build PCMSolver with Intel Fortran Compiler
 
     ```
-    setup --pcmsolver
+    setup --pcmsolver --fc ifort
     ```
 
-* #####Build PCMSolver with Specific (Intel) Fortran Compiler
+* #####Build PCMSolver with GNU Fortran Compiler and Specific zlib
 
     ```
-    setup --erd --fc ifort
+    setup --pcmsolver --fc gfortran --zlib-dir=/path/to/zlib/root
     ```
 
 ---
@@ -36,12 +36,14 @@ In Psi4, [PCMSolver](https://github.com/PCMSolver/pcmsolver) is a library that p
 * #####Relevant Preprocessor Options:
 
     ```
-    HAVE_PCMSOLVER              - set when ERD is enabled
+    HAVE_PCMSOLVER              - set when PCMSolver is enabled
     ```
 
 ---
 ### <a name="notes"></a>Notes
 
 * Dependency Status: Optional
+
+* A Fortran compiler must be specified to enable PCMSolver.
 
 ---
