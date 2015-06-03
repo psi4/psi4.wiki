@@ -14,7 +14,7 @@ In Psi4, a Fortran compiler is only a formality for core features but may be req
 * #####Build with Specific Compiler
 
     ```
-    setup --python=/path/to/python/interpreter
+    setup --python /path/to/python/interpreter
     ```
 
 * #####Link Against [Conda Psi4dependencies Package](zArchive_Conda#getting-and-using-the-psi4dependencies-package)
@@ -56,6 +56,8 @@ In Psi4, a Fortran compiler is only a formality for core features but may be req
 ### <a name="notes"></a>Notes
 
 * Approved compilers: ``gfortran`` (GNU), ``ifort`` (Intel)
+
+* (the F95 compiler ``gfortran`` with gcc-4.X will work)
 
 * When the value of ``--extra-fc-flags`` is appended to the default flags, no checks are performed for compatibility with the defaults.
 
