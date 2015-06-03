@@ -19,8 +19,8 @@ Tools and Dependencies for Building Psi4 Core
 
 * System utilities
 
-  * [GNU](www.gnu.org) make
-  * [GNU](www.gnu.org) install
+  * GNU make
+  * GNU install
   * POSIX threads (Pthreads) library
 
 ---
@@ -28,7 +28,7 @@ Tools and Dependencies for Building Psi4 Core
 Available Add-Ons and their Dependencies
 ----------------------------------------
 
-* Psi4 Documentation (available pre-built off http://www.psicode.org)
+* Psi4 Documentation (available pre-built at http://www.psicode.org/psi4manual/master/index.html)
 
   * ``latex``
   * ``sphinx-build`` (1.1 or higher)
@@ -37,6 +37,11 @@ Available Add-Ons and their Dependencies
 * [ERD](3g_ERD) (in place of LibInt) [_docs_](http://psicode.org/psi4manual/master/erd.html)
 
   * [Fortran Compiler](3e_Fortran)
+
+* [PCMSolver](3h_PCMSolver) [_docs_](http://psicode.org/psi4manual/master/pcmsolver.html)
+
+  * [Fortran Compiler](3e_Fortran)
+  * [Zlib Library](3i_ZLib)
 
 ---
 
