@@ -20,7 +20,7 @@ In Psi4, [HDF5](www.hdfgroup.org/HDF5/) is a data and file management library fo
 * #####Link Against Pre-Built [Conda Psi4dependencies Package](zArchive_Conda#getting-and-using-the-psi4dependencies-package)
 
     ```
-    setup --conda-dependdir=$CONDA/envs/p4dep
+    setup --conda-dependdir $CONDA/envs/p4dep
     ```
 
 ---
