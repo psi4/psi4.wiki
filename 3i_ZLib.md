@@ -1,7 +1,7 @@
 ZLib Library
 ============
 
-In Psi4, [Zlib](http://www.zlib.net/) is a handy data compression/decompression library.
+In Psi4, [Zlib](www.hdfgroup.org/HDF5/) is a data and file management library for CheMPS2.
 
 ### <a name="examples"></a>Examples
 
@@ -14,7 +14,7 @@ In Psi4, [Zlib](http://www.zlib.net/) is a handy data compression/decompression 
 * #####Link Against Specific Location
 
     ```
-    setup --zlib-dir=/path/to/zlib/rootdir
+    setup --hdf5-dir /path/to/hdf5/rootdir
     ```
 
 * #####Link Against Pre-Built [Conda Psi4dependencies Package](zArchive_Conda#getting-and-using-the-psi4dependencies-package)
@@ -30,8 +30,8 @@ In Psi4, [Zlib](http://www.zlib.net/) is a handy data compression/decompression 
 * #####Relevant ``setup`` Options:
 
     ```
-    --zlib-dir PATH       The root directory for zlib. 'include/zlib.h' and
-                          'lib/libz.so' (or similar) should be in this
+    --hdf5-dir PATH       The root directory for hdf5. 'include/hdf5.h' and
+                          'lib/libhdf5.so' (or similar) should be in this
                           directory. If this is left blank cmake will attempt to
                           find one on your system. (default: None)
     ```
@@ -39,7 +39,7 @@ In Psi4, [Zlib](http://www.zlib.net/) is a handy data compression/decompression 
 * #####Relevant ``cmake`` Options:
 
     ```
-    -DZLIB_ROOT=PATH      - preferred zlib directory
+    -DHDF5_ROOT=PATH      - preferred hdf5 directory
     ```
 
 ---
