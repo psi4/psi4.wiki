@@ -18,22 +18,49 @@ The LibInt integral code handles arbitrary order angular momentum, but compiling
 
 #### How to fix ``RuntimeError: value for ERI`` error
 
-You will need to rebuild the code. Start with a fresh $objdir and adjust ``N`` in ``setup --max-am-eri`` according to 
+You will need to rebuild the code. Start with a fresh $objdir and adjust ``N`` in ``setup --max-am-eri`` according to [here](2_Planning#how-to-configure-code-to-use-high-angular-momentum-basis-sets)
+
+
+* #####Relevant ``setup`` Options:
 
     ```
 positional arguments:
   build path            build directory [default: /theoryfs2/ds/cdsgroup/psi4-
                         compile/psi4mangle/psi4/objdir]
+    ```
 
+* #####Relevant ``setup`` Options:
+
+    ```
   -h, --help            show this help message and exit
 
+    ```
+
+* #####Relevant ``setup`` Options:
+
+    ```
   --type [{release,debug,profile}]
                         set the CMake build type [default: release]
+    ```
+
+* #####Relevant ``setup`` Options:
+
+    ```
   --prefix PATH         set the install path for make install [default:
                         /usr/local/psi4]
+    ```
+
+* #####Relevant ``setup`` Options:
+
+    ```
     --extra-ld-flags STRING
                           extra linker flags (usually -Llibdir -llibname type
                           arguments) [default: None]
+    ```
+
+* #####Relevant ``setup`` Options:
+
+    ```
   -D STRING             forward directly to cmake (example: -D ENABLE_THIS=1
                         -D ENABLE_THAT=1); you can also forward CPP defintions
                         all the way to the program (example: -D CPP="-DDEBUG")
