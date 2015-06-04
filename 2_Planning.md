@@ -135,30 +135,31 @@ Run ``./setup --help`` to get the summary below (ca. June 2015) and more.
 
 
 ---
-### HIn progress
+### How to set CMake and Preprocessor options through the ``setup`` script
 
-The LibIn
+CMake can always be invoked directly to build Psi4 [](see active cmake). But more often you have a working ``setup`` configuration and just need to convey a couple CMake or Preprocessor variables.
 
-* ######Build with Higher Angular Momentum
+* ###### Build with Hint Variable to CMake
 
     ```
-    setup --max-am-eri 6
+    setup -DGSL_ROOT_DIR=$CONDA/envs/boostenv
     ```
 
 * ###### Relevant ``setup`` Options:
 
     ```
     -D STRING             forward directly to cmake (example: -D ENABLE_THIS=1
-                          -D ENABLE_THAT=1); you can also forward CPP defintions
-                          all the way to the program (example: -D CPP="-DDEBUG")
+                          -D ENABLE_THAT=1); you can also forward CPP definitions
+                          all the way to the program (example: -D CPP="-DDEBUG"); 
+                          also handle multi-word arguments
+                          (example: -D MORELIBS="-L/path/to/lib /path/to/lib2")
                           (default: [])
     ```
-                # e.g., -D MORELIBS="-L/path/to/lib /path/to/lib2"
 
 * ###### Relevant ``cmake`` Options:
 
     ```
-    -DLIBINT_OPT_AM=MAX_ANGULAR_  -Maximum angular momentum level
+    -DSTRING              -express to cmake
     ```
 ---
 
@@ -168,13 +169,6 @@ The LibIn
 
 
 
-* #####Relevant ``setup`` Options:
-
-    ```
-    --extra-ld-flags STRING
-                          extra linker flags (usually -Llibdir -llibname type
-                          arguments) [default: None]
-    ```
 
 
 ---
