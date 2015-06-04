@@ -88,10 +88,10 @@ The LibInt integral code handles arbitrary order angular momentum, but compiling
 
     ```
     --max-am-eri MAX_ANGULAR_MOMENTUM
-                          The maximum angular momentum level (1=p, 2=d, 3=f,
-                          etc.) for the libint and libderiv packages. Note: A
-                          value of N implies a maximum first derivative of N-1,
-                          and maximum second derivative of N-2. [default: 5]
+                                            The maximum angular momentum level (1=p, 2=d, 3=f,
+                                            etc.) for the libint and libderiv packages. Note: A
+                                            value of N implies  a maximum first derivative of N-1,
+                                            and maximum second derivative of N-2. [default: 5]
     ```
 
 * ###### Relevant ``cmake`` Options:
@@ -101,9 +101,9 @@ The LibInt integral code handles arbitrary order angular momentum, but compiling
     ```
 ---
 
-#### How to configure code to use high angular momentum basis sets
+### How to configure code to use high angular momentum basis sets SKELETON
 
-The LibInt integral code handles arbitrary order angular momentum, but compiling that is prohibitive. The default of ``5`` is generally good. ``6`` has met all of a research group's needs for years. ``4`` is handy for quickly testing other parts of the build.
+The LibIn
 
 * ######Build with Higher Angular Momentum
 
@@ -115,18 +115,18 @@ The LibInt integral code handles arbitrary order angular momentum, but compiling
 
     ```
     --max-am-eri MAX_ANGULAR_MOMENTUM
-                          The maximum angular momentum level (1=p, 2=d, 3=f,
-                          etc.) for the libint and libderiv packages. Note: A
-                          value of N implies a maximum first derivative of N-1,
-                          and maximum second derivative of N-2. [default: 5]
+                                  The maximum angular momentum level (1=p, 2=d, 3=f,
+                                  etc.) for the libint and libderiv packages. Note: A
+                                  value of N implies a maximum first derivative of N-1,
+                                  and maximum second derivative of N-2. [default: 5]
     ```
 
 * ###### Relevant ``cmake`` Options:
 
     ```
-    -DLIBINT_OPT_AM=MAX_ANGULAR_MOMENTUM    -Maximum angular momentum level
+    -DLIBINT_OPT_AM=MAX_ANGULAR_  -Maximum angular momentum level
     ```
-
+---
 
 
 
@@ -176,3 +176,161 @@ positional arguments:
                         (default: [])
 
     ```
+
+
+### How to configure code to use high angular momentum basis sets SKELETON
+
+The LibIn
+
+* ######Build with Higher Angular Momentum
+
+    ```
+    setup --max-am-eri 6
+    ```
+
+* ###### Relevant ``setup`` Options:
+
+    ```
+    --max-am-eri MAX_ANGULAR_MOMENTUM
+                                  The maximum angular momentum level (1=p, 2=d, 3=f,
+                                  etc.) for the libint and libderiv packages. Note: A
+                                  value of N implies a maximum first derivative of N-1,
+                                  and maximum second derivative of N-2. [default: 5]
+    ```
+
+* ###### Relevant ``cmake`` Options:
+
+    ```
+    -DLIBINT_OPT_AM=MAX_ANGULAR_  -Maximum angular momentum level
+    ```
+---
+### How to configure code to use high angular momentum basis sets SKELETON
+
+The LibIn
+
+* ######Build with Higher Angular Momentum
+
+    ```
+    setup --max-am-eri 6
+    ```
+
+* ###### Relevant ``setup`` Options:
+
+    ```
+    --max-am-eri MAX_ANGULAR_MOMENTUM
+                                  The maximum angular momentum level (1=p, 2=d, 3=f,
+                                  etc.) for the libint and libderiv packages. Note: A
+                                  value of N implies a maximum first derivative of N-1,
+                                  and maximum second derivative of N-2. [default: 5]
+    ```
+
+* ###### Relevant ``cmake`` Options:
+
+    ```
+    -DLIBINT_OPT_AM=MAX_ANGULAR_  -Maximum angular momentum level
+    ```
+---
+### How to configure code to use high angular momentum basis sets SKELETON
+
+The LibIn
+
+* ######Build with Higher Angular Momentum
+
+    ```
+    setup --max-am-eri 6
+    ```
+
+* ###### Relevant ``setup`` Options:
+
+    ```
+    --max-am-eri MAX_ANGULAR_MOMENTUM
+                                  The maximum angular momentum level (1=p, 2=d, 3=f,
+                                  etc.) for the libint and libderiv packages. Note: A
+                                  value of N implies a maximum first derivative of N-1,
+                                  and maximum second derivative of N-2. [default: 5]
+    ```
+
+* ###### Relevant ``cmake`` Options:
+
+    ```
+    -DLIBINT_OPT_AM=MAX_ANGULAR_  -Maximum angular momentum level
+    ```
+---
+### How to configure code to use high angular momentum basis sets SKELETON
+
+The LibIn
+
+* ######Build with Higher Angular Momentum
+
+    ```
+    setup --max-am-eri 6
+    ```
+
+* ###### Relevant ``setup`` Options:
+
+    ```
+    --max-am-eri MAX_ANGULAR_MOMENTUM
+                                  The maximum angular momentum level (1=p, 2=d, 3=f,
+                                  etc.) for the libint and libderiv packages. Note: A
+                                  value of N implies a maximum first derivative of N-1,
+                                  and maximum second derivative of N-2. [default: 5]
+    ```
+
+* ###### Relevant ``cmake`` Options:
+
+    ```
+    -DLIBINT_OPT_AM=MAX_ANGULAR_  -Maximum angular momentum level
+    ```
+---
+### How to configure code to use high angular momentum basis sets SKELETON
+
+The LibIn
+
+* ######Build with Higher Angular Momentum
+
+    ```
+    setup --max-am-eri 6
+    ```
+
+* ###### Relevant ``setup`` Options:
+
+    ```
+    --max-am-eri MAX_ANGULAR_MOMENTUM
+                                  The maximum angular momentum level (1=p, 2=d, 3=f,
+                                  etc.) for the libint and libderiv packages. Note: A
+                                  value of N implies a maximum first derivative of N-1,
+                                  and maximum second derivative of N-2. [default: 5]
+    ```
+
+* ###### Relevant ``cmake`` Options:
+
+    ```
+    -DLIBINT_OPT_AM=MAX_ANGULAR_  -Maximum angular momentum level
+    ```
+---
+### How to configure code to use high angular momentum basis sets SKELETON
+
+The LibIn
+
+* ######Build with Higher Angular Momentum
+
+    ```
+    setup --max-am-eri 6
+    ```
+
+* ###### Relevant ``setup`` Options:
+
+    ```
+    --max-am-eri MAX_ANGULAR_MOMENTUM
+                                  The maximum angular momentum level (1=p, 2=d, 3=f,
+                                  etc.) for the libint and libderiv packages. Note: A
+                                  value of N implies a maximum first derivative of N-1,
+                                  and maximum second derivative of N-2. [default: 5]
+    ```
+
+* ###### Relevant ``cmake`` Options:
+
+    ```
+    -DLIBINT_OPT_AM=MAX_ANGULAR_  -Maximum angular momentum level
+    ```
+---
