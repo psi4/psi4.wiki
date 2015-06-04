@@ -1,20 +1,19 @@
 
 
-The new Python frontend to CMake is the `setup` script located in the root directory of Psi4:
-    Configure Psi4 using CMake
+#####Configure the compilation
+
+The frontend to CMake is the Python `setup` script located in ``$top-level-psi4-dir``. This script defines many argparse-style arguments (``setup --help`` for details) and also accepts ``-D`` arguments to forward directly to the CMake call.
 
 
-
-The major difference with the previous `configure.cmake` script is that it accepts `-D` options and forwards them to CMake call directly. The script uses `argparse.py`, I put a copy of it in the `cmake` directory.
 
 Quick Summary
 -------------
 
-    cd $top-level-psi4-dir
-    ./setup objdir
-    cd objdir
-    make -j`getconf _NPROCESSORS_ONLN`
-    make install
+    >>> cd $top-level-psi4-dir
+    >>> ./setup [your compilation configuration options here] objdir
+    >>> cd objdir
+    >>> make -j`getconf _NPROCESSORS_ONLN`
+    >>> make install
 
 Detailed Instructions
 ---------------------
