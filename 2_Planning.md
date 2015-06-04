@@ -164,10 +164,6 @@ The LibIn
 
 
 
-* #####Relevant ``setup`` Options:
-
-    ```
-    ```
 
 
 
@@ -243,6 +239,6 @@ Consider [your options]().
 * ###### Relevant ``setup`` Options:
 
     ```
-positional arguments:
+positional arguments (last):
     OBJDIR              build directory [default: /Users/johndoe/psi4/objdir]
     ```
