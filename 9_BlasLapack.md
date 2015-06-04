@@ -196,5 +196,13 @@ BLAS and LAPACK recommendations when building Psi4:
   (a standard location like /usr/local/lib is easier for PSI to find).
   It is probably helpful to rename the file liblapack.a.
      
+* What are known contraindicated Intel MKL versions?
+
+  * Errors have been reported with 10 that are fixed by 11
+
+* What are known contraindicated ``icpc`` versions?
+
+  * An error ``identifier "__is_trivial" is undefined`` has been reported with 12.0.2 that is fixed by 12.0.4
+
 ---
 
