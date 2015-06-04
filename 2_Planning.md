@@ -1,19 +1,5 @@
 
 
-#### How to configure code to use high angular momentum basis sets
-
-The LibInt integral code handles arbitrary order angular momentum, but compiling that is prohibitive. The default of ``5`` is generally good. ``6`` has met all of a research group's needs for years. ``4`` is handy for quickly testing other parts of the build.
-
-* ###### Examples
-
-    ```
-    --max-am-eri MAX_ANGULAR_MOMENTUM
-                          The maximum angular momentum level (1=p, 2=d, 3=f,
-                          etc.) for the libint and libderiv packages. Note: A
-                          value of N implies a maximum first derivative of N-1,
-                          and maximum second derivative of N-2. [default: 5]
-    -DLIBINT_OPT_AM={0}
-    ```
 
 
 #### How to fix ``RuntimeError: value for ERI`` error
@@ -21,52 +7,6 @@ The LibInt integral code handles arbitrary order angular momentum, but compiling
 You will need to rebuild the code. Start with a fresh $objdir and adjust ``N`` in ``setup --max-am-eri`` according to [here](2_Planning#how-to-configure-code-to-use-high-angular-momentum-basis-sets)
 
 
-* #####Relevant ``setup`` Options:
-
-    ```
-positional arguments:
-  build path            build directory [default: /theoryfs2/ds/cdsgroup/psi4-
-                        compile/psi4mangle/psi4/objdir]
-    ```
-
-* #####Relevant ``setup`` Options:
-
-    ```
-  -h, --help            show this help message and exit
-
-    ```
-
-* #####Relevant ``setup`` Options:
-
-    ```
-  --type [{release,debug,profile}]
-                        set the CMake build type [default: release]
-    ```
-
-* #####Relevant ``setup`` Options:
-
-    ```
-  --prefix PATH         set the install path for make install [default:
-                        /usr/local/psi4]
-    ```
-
-* #####Relevant ``setup`` Options:
-
-    ```
-    --extra-ld-flags STRING
-                          extra linker flags (usually -Llibdir -llibname type
-                          arguments) [default: None]
-    ```
-
-* #####Relevant ``setup`` Options:
-
-    ```
-  -D STRING             forward directly to cmake (example: -D ENABLE_THIS=1
-                        -D ENABLE_THAT=1); you can also forward CPP defintions
-                        all the way to the program (example: -D CPP="-DDEBUG")
-                        (default: [])
-
-    ```
 
 Tools and Dependencies for Building Psi4 Core
 ---------------------------------------------
@@ -130,3 +70,109 @@ Available Add-Ons and their Dependencies
 
 For Ubuntu users, you will need the following packages installed:
 gfortran [for linking to BLAS/LAPACK], g++, autoconf, python-dev 
+
+
+
+---
+### How to configure code to use high angular momentum basis sets
+
+The LibInt integral code handles arbitrary order angular momentum, but compiling that is prohibitive. The default of ``5`` is generally good. ``6`` has met all of a research group's needs for years. ``4`` is handy for quickly testing other parts of the build.
+
+* ######Build with Higher Angular Momentum
+
+    ```
+    setup --max-am-eri 6
+    ```
+
+* ###### Relevant ``setup`` Options:
+
+    ```
+    --max-am-eri MAX_ANGULAR_MOMENTUM
+                          The maximum angular momentum level (1=p, 2=d, 3=f,
+                          etc.) for the libint and libderiv packages. Note: A
+                          value of N implies a maximum first derivative of N-1,
+                          and maximum second derivative of N-2. [default: 5]
+    ```
+
+* ###### Relevant ``cmake`` Options:
+
+    ```
+    -DLIBINT_OPT_AM=MAX_ANGULAR_MOMENTUM    -Maximum angular momentum level
+    ```
+---
+
+#### How to configure code to use high angular momentum basis sets
+
+The LibInt integral code handles arbitrary order angular momentum, but compiling that is prohibitive. The default of ``5`` is generally good. ``6`` has met all of a research group's needs for years. ``4`` is handy for quickly testing other parts of the build.
+
+* ######Build with Higher Angular Momentum
+
+    ```
+    setup --max-am-eri 6
+    ```
+
+* ###### Relevant ``setup`` Options:
+
+    ```
+    --max-am-eri MAX_ANGULAR_MOMENTUM
+                          The maximum angular momentum level (1=p, 2=d, 3=f,
+                          etc.) for the libint and libderiv packages. Note: A
+                          value of N implies a maximum first derivative of N-1,
+                          and maximum second derivative of N-2. [default: 5]
+    ```
+
+* ###### Relevant ``cmake`` Options:
+
+    ```
+    -DLIBINT_OPT_AM=MAX_ANGULAR_MOMENTUM    -Maximum angular momentum level
+    ```
+
+
+
+
+* #####Relevant ``setup`` Options:
+
+    ```
+positional arguments:
+  build path            build directory [default: /theoryfs2/ds/cdsgroup/psi4-
+                        compile/psi4mangle/psi4/objdir]
+    ```
+
+* #####Relevant ``setup`` Options:
+
+    ```
+  -h, --help            show this help message and exit
+
+    ```
+
+* #####Relevant ``setup`` Options:
+
+    ```
+  --type [{release,debug,profile}]
+                        set the CMake build type [default: release]
+    ```
+
+* #####Relevant ``setup`` Options:
+
+    ```
+  --prefix PATH         set the install path for make install [default:
+                        /usr/local/psi4]
+    ```
+
+* #####Relevant ``setup`` Options:
+
+    ```
+    --extra-ld-flags STRING
+                          extra linker flags (usually -Llibdir -llibname type
+                          arguments) [default: None]
+    ```
+
+* #####Relevant ``setup`` Options:
+
+    ```
+  -D STRING             forward directly to cmake (example: -D ENABLE_THIS=1
+                        -D ENABLE_THAT=1); you can also forward CPP defintions
+                        all the way to the program (example: -D CPP="-DDEBUG")
+                        (default: [])
+
+    ```
