@@ -31,14 +31,14 @@ Available Add-Ons and their Dependencies
 * Psi4 Testing
 
   * [CTest](9_CTest)
-  * [Perl](9_Perl) (for some coupled-cluster tests)
+  * Perl (for some coupled-cluster tests) <http://www.perl.org/>
 
 * Psi4 Documentation (available pre-built at http://www.psicode.org/psi4manual/master/index.html)
 
-  * ``latex``
-  * ``sphinx-build`` (1.1 or higher)
-  * ``dvipng`` (for LaTeX math in html)
-  * [Perl](9_Perl)
+  * LaTeX <http://www.latex-project.org/>
+  * Sphinx (1.1 or higher) <http://sphinx-doc.org/>
+  * dvipng (for LaTeX math in html) <http://savannah.nongnu.org/projects/dvipng/>
+  * Perl (for some auto-documentation scripts) <http://www.perl.org/>
 
 * [ERD](9_ERD) (in place of LibInt) [_docs_](http://psicode.org/psi4manual/master/erd.html)
 
