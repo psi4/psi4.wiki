@@ -8,8 +8,8 @@ You will need to rebuild the code. Start with a fresh $objdir and adjust ``N`` i
 
 
 
-Tools and Dependencies for Building Psi4 Core
----------------------------------------------
+Dependencies for Building Core Psi4
+-----------------------------------
 
 * [C++ Compiler](9_CXX)
 
@@ -74,11 +74,15 @@ gfortran [for linking to BLAS/LAPACK], g++, autoconf, python-dev
 
 
 ---
+
+Notes and FAQ
+-------------
+
 ### How to configure code to use high angular momentum basis sets
 
 The LibInt integral code handles arbitrary order angular momentum, but compiling that is prohibitive. The default of ``5`` is generally good. ``6`` has met all of a research group's needs for years. ``4`` is handy for quickly testing other parts of the build.
 
-* ######Build with Higher Angular Momentum
+* ###### Build with Higher Angular Momentum
 
     ```
     setup --max-am-eri 6
@@ -131,7 +135,6 @@ Run ``./setup --help`` to get the summary below (ca. June 2015) and more.
 
 
 ---
-
 ### How to configure code to use high angular momentum basis sets SKELETON
 
 The LibIn
@@ -145,12 +148,12 @@ The LibIn
 * ###### Relevant ``setup`` Options:
 
     ```
-    --max-am-eri MAX_ANGULAR_MOMENTUM
-                                  The maximum angular momentum level (1=p, 2=d, 3=f,
-                                  etc.) for the libint and libderiv packages. Note: A
-                                  value of N implies a maximum first derivative of N-1,
-                                  and maximum second derivative of N-2. [default: 5]
+    -D STRING             forward directly to cmake (example: -D ENABLE_THIS=1
+                          -D ENABLE_THAT=1); you can also forward CPP defintions
+                          all the way to the program (example: -D CPP="-DDEBUG")
+                          (default: [])
     ```
+                # e.g., -D MORELIBS="-L/path/to/lib /path/to/lib2"
 
 * ###### Relevant ``cmake`` Options:
 
@@ -180,8 +183,6 @@ positional arguments:
 * #####Relevant ``setup`` Options:
 
     ```
-  --prefix PATH         set the install path for make install [default:
-                        /usr/local/psi4]
     ```
 
 * #####Relevant ``setup`` Options:
@@ -195,42 +196,34 @@ positional arguments:
 * #####Relevant ``setup`` Options:
 
     ```
-  -D STRING             forward directly to cmake (example: -D ENABLE_THIS=1
-                        -D ENABLE_THAT=1); you can also forward CPP defintions
-                        all the way to the program (example: -D CPP="-DDEBUG")
-                        (default: [])
 
     ```
 
+---
+### How to configure code to install elsewhere than ``/usr/local/psi4``
 
-### How to configure code to use high angular momentum basis sets SKELETON
+Unless using the conda package, which is relocatable, the installation directory must be specified with ``--prefix`` before compiling.
 
-The LibIn
-
-* ######Build with Higher Angular Momentum
+* ###### Build with Specific Install Directory
 
     ```
-    setup --max-am-eri 6
+    setup --prefix /nfs/common/software/psi4
     ```
 
 * ###### Relevant ``setup`` Options:
 
     ```
-    --max-am-eri MAX_ANGULAR_MOMENTUM
-                                  The maximum angular momentum level (1=p, 2=d, 3=f,
-                                  etc.) for the libint and libderiv packages. Note: A
-                                  value of N implies a maximum first derivative of N-1,
-                                  and maximum second derivative of N-2. [default: 5]
+    --prefix PATH                 set the install path for make install [default:
+                                  /usr/local/psi4]
     ```
 
 * ###### Relevant ``cmake`` Options:
 
     ```
-    -DLIBINT_OPT_AM=MAX_ANGULAR_  -Maximum angular momentum level
+    -DCMAKE_INSTALL_PREFIX=PATH   -preferred install location
     ```
 
 ---
-
 ### How to configure code to use high angular momentum basis sets SKELETON
 
 The LibIn
