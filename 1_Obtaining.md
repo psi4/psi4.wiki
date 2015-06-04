@@ -66,43 +66,6 @@ Not applicable as not under git control.
 
 ---
 
-### <a name="Psi3-from-SourceForge"></a>Psi3 from SourceForge
-[Return to top](#Top)
-
-######Get Initially######
-A tarball of the most recent version (c.2009) of Psi3 (3.4.0) is available from [SourceForge](http://sourceforge.net/projects/psicode/files/psi/3.4.0/)
-
-######Build######
-Follow the  ``INSTALL`` file that comes with the distribution. An old computer is probably handy for generating a working executable.
-
-######Get Updates######
-Updates are not forthcoming.
-
-######Contribute Back######
-This code is not under any development.
-
----
-
-### <a name="tarballpsi4public"></a>Tarball from Public GitHub Repository
-[Return to top](#Top)
-
-######Get Initially######
-From the Psi4 repository at https://github.com/psi4/psi4public, hit the "Download ZIP" button. Locally, unpack as below.
-
-    >>> unzip psi4public-master.zip
-    >>> cd psi4public-master
-    # this is your $top-level-psi4-dir
-
-######Build######
-
-######Get Updates######
-Download new tarball and rebuild.
-
-######Contribute Back######
-Not applicable as source not under git control.
-
----
-
 ### <a name="clonepsi4public"></a>Clone from Public GitHub Repository
 [Return to top](#Top)
 
@@ -153,6 +116,43 @@ E-mail a [Professor-in-charge](http://psicode.org/developers.php) with your situ
 ######Build######
 ######Get Updates######
 ######Contribute Back######
+
+---
+
+### <a name="tarballpsi4public"></a>Tarball from Public GitHub Repository
+[Return to top](#Top)
+
+######Get Initially######
+From the Psi4 repository at https://github.com/psi4/psi4public, hit the "Download ZIP" button. Locally, unpack as below.
+
+    >>> unzip psi4public-master.zip
+    >>> cd psi4public-master
+    # this is your $top-level-psi4-dir
+
+######Build######
+
+######Get Updates######
+Download new tarball and rebuild.
+
+######Contribute Back######
+Not applicable as source not under git control.
+
+---
+
+### <a name="Psi3-from-SourceForge"></a>Psi3 from SourceForge
+[Return to top](#Top)
+
+######Get Initially######
+A tarball of the most recent version (c.2009) of Psi3 (3.4.0) is available from [SourceForge](http://sourceforge.net/projects/psicode/files/psi/3.4.0/)
+
+######Build######
+Follow the  ``INSTALL`` file that comes with the distribution. An old computer is probably handy for generating a working executable.
+
+######Get Updates######
+Updates are not forthcoming.
+
+######Contribute Back######
+This code is not under any development.
 
 ---
 
