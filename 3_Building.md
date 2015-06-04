@@ -1,6 +1,18 @@
 $top-level-psi4-dir
 
+The new Python frontend to CMake is the `setup` script located in the root directory of Psi4:
+    Configure Psi4 using CMake
 
+
+
+The major difference with the previous `configure.cmake` script is that it accepts `-D` options and forwards them to CMake call directly. The script uses `argparse.py`, I put a copy of it in the `cmake` directory.
+
+
+mkdir build
+cd build
+../configure.cmake 
+make
+make install
 
 
 
