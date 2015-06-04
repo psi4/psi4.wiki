@@ -135,7 +135,7 @@ Run ``./setup --help`` to get the summary below (ca. June 2015) and more.
 
 
 ---
-### How to configure code to use high angular momentum basis sets SKELETON
+### HIn progress
 
 The LibIn
 
@@ -167,18 +167,9 @@ The LibIn
 * #####Relevant ``setup`` Options:
 
     ```
-positional arguments:
-  build path            build directory [default: /theoryfs2/ds/cdsgroup/psi4-
-                        compile/psi4mangle/psi4/objdir]
     ```
 
 
-* #####Relevant ``setup`` Options:
-
-    ```
-  --type [{release,debug,profile}]
-                        set the CMake build type [default: release]
-    ```
 
 
 * #####Relevant ``setup`` Options:
@@ -191,9 +182,9 @@ positional arguments:
 
 
 ---
-### How to configure code to install elsewhere than ``/usr/local/psi4``
+### How to install elsewhere than ``/usr/local/psi4``
 
-Unless using the conda package, which is relocatable, the installation directory must be specified with ``--prefix`` before compiling.
+Unless using the conda package, which is relocatable, the installation directory must be specified with configuration flag ``--prefix`` before compiling.
 
 * ###### Build with Specific Install Directory
 
@@ -217,7 +208,7 @@ Unless using the conda package, which is relocatable, the installation directory
 ---
 ### How to compile for debugging
 
-Flags to turn optimizations off and debugging on can be set across the project and plugins with the ``--type`` configuration flag.
+Flags to turn optimizations off and debugging on can be set across the project and plugins with configuration flag ``--type`` before compiling.
 
 * ######Build without optimization
 
@@ -239,107 +230,19 @@ Flags to turn optimizations off and debugging on can be set across the project a
     ```
 
 ---
-### How to configure code to use high angular momentum basis sets SKELETON
+### How to compile elsewhere than ``$top-level-psi4-dir/objdir``
 
-The LibIn
+Consider [your options]().
 
-* ######Build with Higher Angular Momentum
-
-    ```
-    setup --max-am-eri 6
-    ```
-
-* ###### Relevant ``setup`` Options:
+* ######Build in Specific Directory
 
     ```
-    --max-am-eri MAX_ANGULAR_MOMENTUM
-                                  The maximum angular momentum level (1=p, 2=d, 3=f,
-                                  etc.) for the libint and libderiv packages. Note: A
-                                  value of N implies a maximum first derivative of N-1,
-                                  and maximum second derivative of N-2. [default: 5]
-    ```
-
-* ###### Relevant ``cmake`` Options:
-
-    ```
-    -DLIBINT_OPT_AM=MAX_ANGULAR_  -Maximum angular momentum level
-    ```
----
-### How to configure code to use high angular momentum basis sets SKELETON
-
-The LibIn
-
-* ######Build with Higher Angular Momentum
-
-    ```
-    setup --max-am-eri 6
+    setup [any other compilation configuration options here] obj-intel
     ```
 
 * ###### Relevant ``setup`` Options:
 
     ```
-    --max-am-eri MAX_ANGULAR_MOMENTUM
-                                  The maximum angular momentum level (1=p, 2=d, 3=f,
-                                  etc.) for the libint and libderiv packages. Note: A
-                                  value of N implies a maximum first derivative of N-1,
-                                  and maximum second derivative of N-2. [default: 5]
+positional arguments:
+    OBJDIR              build directory [default: /Users/johndoe/psi4/objdir]
     ```
-
-* ###### Relevant ``cmake`` Options:
-
-    ```
-    -DLIBINT_OPT_AM=MAX_ANGULAR_  -Maximum angular momentum level
-    ```
----
-### How to configure code to use high angular momentum basis sets SKELETON
-
-The LibIn
-
-* ######Build with Higher Angular Momentum
-
-    ```
-    setup --max-am-eri 6
-    ```
-
-* ###### Relevant ``setup`` Options:
-
-    ```
-    --max-am-eri MAX_ANGULAR_MOMENTUM
-                                  The maximum angular momentum level (1=p, 2=d, 3=f,
-                                  etc.) for the libint and libderiv packages. Note: A
-                                  value of N implies a maximum first derivative of N-1,
-                                  and maximum second derivative of N-2. [default: 5]
-    ```
-
-* ###### Relevant ``cmake`` Options:
-
-    ```
-    -DLIBINT_OPT_AM=MAX_ANGULAR_  -Maximum angular momentum level
-    ```
----
-### How to configure code to use high angular momentum basis sets SKELETON
-
-The LibIn
-
-* ######Build with Higher Angular Momentum
-
-    ```
-    setup --max-am-eri 6
-    ```
-
-* ###### Relevant ``setup`` Options:
-
-    ```
-    --max-am-eri MAX_ANGULAR_MOMENTUM
-                                  The maximum angular momentum level (1=p, 2=d, 3=f,
-                                  etc.) for the libint and libderiv packages. Note: A
-                                  value of N implies a maximum first derivative of N-1,
-                                  and maximum second derivative of N-2. [default: 5]
-    ```
-
-* ###### Relevant ``cmake`` Options:
-
-    ```
-    -DLIBINT_OPT_AM=MAX_ANGULAR_  -Maximum angular momentum level
-    ```
----
