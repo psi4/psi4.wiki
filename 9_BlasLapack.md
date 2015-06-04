@@ -11,6 +11,23 @@ Prerequisites: BLAS and LAPACK libraries
 ### <a name="setup"></a>Imposing your will upon CMake
 [Return to top](#Top)
 
+
+    ```
+  --mkl [{sequential,parallel,cluster}]
+                        pass -mkl=STRING flag to the compiler and linker
+                        [default: None] (default: none)
+  --blas [{auto,builtin,none,/full/path/lib.a}]
+                        specify BLAS library; possible choices are "auto",
+                        "builtin", "none", or full path [default: auto]
+  --lapack [{auto,builtin,none,/full/path/lib.a}]
+                        specify LAPACK library; possible choices are "auto",
+                        "builtin", "none", or full path [default: auto]
+  --extra-math-flags STRING
+                        extra linker flags (usually -Llibdir -llibname type
+                        arguments) [default: None]
+  --accelerate          build using Mac OS X Accelerate Framework [default:
+                        False]
+    ```
 ---
 
 ### <a name="setup"></a>Imposing your will upon CMake
