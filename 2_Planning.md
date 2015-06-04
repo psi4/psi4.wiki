@@ -28,11 +28,17 @@ Tools and Dependencies for Building Psi4 Core
 Available Add-Ons and their Dependencies
 ----------------------------------------
 
+* Psi4 Testing
+
+  * [CTest](9_CTest)
+  * [Perl](9_Perl) (for some coupled-cluster tests)
+
 * Psi4 Documentation (available pre-built at http://www.psicode.org/psi4manual/master/index.html)
 
   * ``latex``
   * ``sphinx-build`` (1.1 or higher)
   * ``dvipng`` (for LaTeX math in html)
+  * [Perl](9_Perl)
 
 * [ERD](9_ERD) (in place of LibInt) [_docs_](http://psicode.org/psi4manual/master/erd.html)
 
