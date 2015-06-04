@@ -1,4 +1,4 @@
-$top-level-psi4-dir
+
 
 The new Python frontend to CMake is the `setup` script located in the root directory of Psi4:
     Configure Psi4 using CMake
@@ -15,43 +15,13 @@ make
 make install
 
 
-
+  >>> cd $top-level-psi4-dir
 
 II. Brief Summary of Configuration, Compilation, and Installation
 -----------------------------------------------------------------
 
 This section outlines the main steps of configuring, compiling, and
 installing PSI.  More detail is given below in :ref:`Section III <sec:install_III>`.
-
-A. Autoconf
-
-   1. For unusual architectures (or for developers working in the development
-      branch), one needs to first run autoconf to generate
-      the file "configure" in the top-level psi4 directory.  For most Linux
-      and Mac compilations, this should not be necessary because the configure
-      file provided with PSI4 should be sufficient.  To replace the general
-      configure file with one specific to your architecture, in the top-level
-      psi4 directory, run autoconf::
-
-         >>> autoconf
-
-   2. Distributed-parallel compilation.
-
-      Not recommended at this time except for developers.  Shared-memory
-      parallelization is already enabled by default in the standard
-      compilation.
-      
-      Distributed-parallel versions of PSI4 require madness. If you select
-      mpicxx as the compiler, the distributed-parallel version (including
-      madness) will compile. For distributed-parallel compilation, you must
-      run the following command in the madness directory, otherwise the PSI4
-      configure script will fail (autoreconf is provided by package autoconf,
-      but it calls another program provided by libtool, so that package must
-      also be installed)::
-
-         >>> cd madness
-         >>> autoreconf
-         >>> cd ..
 
 B. Configuration and Compilation
 
@@ -66,22 +36,22 @@ B. Configuration and Compilation
    * Either, use the line directly::
 
         >>> cd obj
-        >>> ../configure [your compilation configuration options here]
+        >>> ../setup [your compilation configuration options here]
 
    * or, save your configuration options for a future compilation.
      In the top-level psi4 directory, create a file like "do-configure" with 
      the configure command and options on one line. ::
 
         >>> vi do-configure
-        ../configure [your compilation configuration options here]
+        ../setup [your compilation configuration options here]
         >>> chmod u+x do-configure
         >>> cd obj
         >>> ../do-configure
 
    Compile the code, run the tests, and (if tests pass) install it. ::
 
-      >>> make
-      >>> make tests
+      >>> make -j`getconf _NPROCESSORS_ONLN`
+      >>> ctest -j`getconf _NPROCESSORS_ONLN`
       >>> make install
 
 That's it!  The details about final user configuration are given below in 
@@ -97,30 +67,27 @@ III. Detailed Installation Instructions
 This section provides a more detailed explanation of the procedure for
 compiling and installing the PSI4 package.
 
+
+How to choose ``$top-level-objdir``, the compilation directory
+
+* ``$top-level-psi4-dir/objdir`` is a good choice
+* in-source builds (``*.cc`` and ``*.o`` in same directory) are disallowed
+* builds _outside_ $top-level-psi4-dir are permitted
+
 * Step 1: Configuration
 
   A. General Information about Configuration
 
-     First, we recommend that you choose for the top-level psi4 source
-     directory something other than ``/usr/local/psi``; ``$HOME/psi4`` or
-     ``/usr/local/src/psi4`` are convenient choices.  Next, in the top-level psi4
-     source directory you've chosen, first run autoconf to generate the configure
-     script from configure.ac.  It is best to keep the source code separate
-     from the compilation area, so you must first choose a subdirectory for
-     compilation of the codes.  A simple option is ``psi4/objdir``, which should
-     work for most environments.  However, if you need executables for several
-     architectures, you should choose more meaningful subdirectory names.
-
-     .. note:: The compilation directory will be referred to as $objdir for the
+     Choose the compilation directory will be referred to as $objdir for the
         remainder of these instructions.
 
-     In $objdir, run the configure script found in the PSI4 top-level source
-     directory.  This script will scan your system to locate certain libraries,
-     header files, etc. needed for complete compilation.  The script accepts a
-     number of options, all of which are listed above.  The most important of
+     In $objdir, run the ``setup`` script found in the $top-level-psi4-dir source
+     directory. This script will scan your system to locate certain libraries,
+     header files, etc. needed for complete compilation. The script accepts a
+     number of options, all of which are listed with ``setup --help``.  The most important of
      these is the ``--prefix`` option, which selects the installation directory for
-     the executables, the libraries, header files, basis set data, and other
-     administrative files.  The default ``--prefix`` is ``/usr/local/psi``.
+     the executables, the driver, basis set data, and other
+     administrative files. The default ``--prefix`` is ``/usr/local/psi``.
 
      .. note:: The configure script's ``--prefix`` directory will be referred to as
         $prefix for the remainder of these instructions.
@@ -155,48 +122,27 @@ compiling and installing the PSI4 package.
        this, then at least make sure you have a threaded BLAS (see BLAS
        recommendations at :ref:`Section IV <sec:install_IV>` below)] ::
 
-          ../configure --prefix=/usr/local/psi4 --with-blas='-mkl' --with-cc=icc --with-cxx=icpc --with-fc=ifort  --with-opt='-O2 -static -no-prec-div' --with-incdirs=-mkl
-
-       .. note:: It's ``-mkl``, not ``-lmkl``.
-
-       .. warning:: A few users have reported errors with MKL 10.  Use at
-          least version 11.
-
-       .. warning:: There seems to be a problem with icpc 12.0.2 and possibly earlier
-          12.0 versions, giving an error like::
-
-             error: identifier "__is_trivial" is undefined.
-
-          Use at least version 12.0.4.
 
      * Gnu compiler with ACML math library (better than MKL for AMD processors) ::
 
-          ../configure --prefix=/usr/local/psi4 --with-cc=gcc --with-cxx=g++ --with-fc=gfortran --with-opt=-O2 --with-blas="-L/opt/acml5.2.0/gfortran64_mp/lib -lacml_mp" --with-lapack="-L/opt/acml5.2.0/gfortran64_mp/lib -lacml_mp"
-
      * g++, optimized ::
-
-         ../configure --prefix=/usr/local/psi4
       
      * g++, for debugging ::
-
-         ../configure --prefix=/usr/local/psi4 --without-opt --with-debug
 
 
      * Compiling for Mac
 
-       PSI4 has been compiled on OS X 10.7 (Lion) and 10.8 (Mountain Lion). 
-       To get the compilers needed, it's easiest to install Xcode.
-       However, Xcode does not provide a Fortran compiler. Although
-       Fortran compilers are not needed to compile Psi, a broken one can
-       prevent Psi from configuring properly. Do not download the latest
-       version of GFortran from the HPC website; this is unlikely to be
-       compatible with your version of GCC. Instead, you should run ``gcc
-       -v`` to find out what version of GCC you're using, and then
-       download the corresponding GFortran from
-       http://r.research.att.com/tools/.  If you configure Psi on a Mac
-       without any Fortran compiler it will set itself up correctly, so
-       this is only necessary if you want a Fortran compiler for other
-       purposes. You can configure Psi by adding something like ::
+* How to obtain C and C++ compilers for Mac without Fink, MacPorts, or Homebrew
+
+  The easiest compiler to get is ``clang`` which is a drop-in replacement for ``gcc`` and ``g++``. Just install XCode.
+
+* How to obtain a Fortran compiler for Mac without Fink, MacPorts, or Homebrew
+
+       * Xcode does not provide a Fortran compiler. Although a Fortran compiler is not required for Psi4, a broken one can prevent correct configuration. Do not download the latest version of GFortran from the HPC website; this is unlikely to be compatible with your version of GCC. Instead, you should run ``gcc -v`` to find out what version of GCC you're using, and then download the corresponding GFortran from <http://r.research.att.com/tools/>.  If you configure Psi on a Mac without any Fortran compiler it will set itself up correctly, so this is only necessary if you want a Fortran compiler for other purposes. 
+
+
+
+You can configure Psi by adding something like ::
 
           ../configure --with-plugins
 
