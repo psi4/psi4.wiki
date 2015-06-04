@@ -40,16 +40,16 @@ Available Add-Ons and their Dependencies
   * dvipng (for LaTeX math in html) <http://savannah.nongnu.org/projects/dvipng>
   * Perl (for some auto-documentation scripts) <http://perl.org>
 
-* [ERD](9_ERD) (in place of LibInt) [_docs_](http://psicode.org/psi4manual/master/erd.html)
+* [ERD](9_ERD) (in place of LibInt) [_what is this?_](http://psicode.org/psi4manual/master/erd.html)
 
   * [Fortran Compiler](9_Fortran)
 
-* [PCMSolver](9_PCMSolver) [_docs_](http://psicode.org/psi4manual/master/pcmsolver.html)
+* [PCMSolver](9_PCMSolver) [_what is this?_](http://psicode.org/psi4manual/master/pcmsolver.html)
 
   * [Fortran Compiler](9_Fortran)
   * [Zlib Library](9_ZLib)
 
-* [CheMPS2](9_CheMPS2) [_docs_](http://psicode.org/psi4manual/master/chemps2.html)
+* [CheMPS2](9_CheMPS2) [_what is this?_](http://psicode.org/psi4manual/master/chemps2.html)
 
   * [GSL Library](9_GSL)
   * [HDF5](9_HDF5)
