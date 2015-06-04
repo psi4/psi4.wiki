@@ -1,6 +1,24 @@
 
 
+#### How to configure code to use high angular momentum basis sets
 
+The LibInt integral code handles arbitrary order angular momentum, but compiling that is prohibitive. The default of ``5`` is generally good. ``6`` has met all of a research group's needs for years. ``4`` is handy for quickly testing other parts of the build.
+
+* ###### Examples
+
+    ```
+    --max-am-eri MAX_ANGULAR_MOMENTUM
+                          The maximum angular momentum level (1=p, 2=d, 3=f,
+                          etc.) for the libint and libderiv packages. Note: A
+                          value of N implies a maximum first derivative of N-1,
+                          and maximum second derivative of N-2. [default: 5]
+    -DLIBINT_OPT_AM={0}
+    ```
+
+
+#### How to fix ``RuntimeError: value for ERI`` error
+
+You will need to rebuild the code. Start with a fresh $objdir and adjust ``N`` in ``setup --max-am-eri`` according to 
 
     ```
 positional arguments:
@@ -8,11 +26,6 @@ positional arguments:
                         compile/psi4mangle/psi4/objdir]
 
   -h, --help            show this help message and exit
-  --max-am-eri MAX_ANGULAR_MOMENTUM
-                        The maximum angular momentum level (1=p, 2=d, 3=f,
-                        etc.) for the libint and libderiv packages. Note: A
-                        value of N implies a maximum first derivative of N-1,
-                        and maximum second derivative of N-2. [default: 5]
 
   --type [{release,debug,profile}]
                         set the CMake build type [default: release]
