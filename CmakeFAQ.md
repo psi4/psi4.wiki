@@ -1,14 +1,15 @@
 Frequently Encountered Problems for CMake Builds
 ================================================
 <a name="Top">
-####New (robertodr) CMake Table of Contents
+####Table of Contents
 (move any of the below up once they've been confirmed to happen with new build system)
 
-0. [How do I see the actual compiling commands (or errors) with ``cmake``?](#cmakeverbose)
-0. [How do I get ``vi`` to highlight git's merge conflict syntax?](#vigitmerge)
-0. [How do I see what ``setup`` and ``cmake`` commands are active for the object directory?](#setupobjdir)
+0. [How to see the actual compiling commands (or errors) with ``cmake``](#cmakeverbose)
+0. [How to get ``vi`` to highlight git's merge conflict syntax](#vigitmerge)
+0. [How to see what ``setup`` and ``cmake`` commands are active for the object directory](#setupobjdir)
+0. [How to change the scratch location for compiling LibInt and LibDeriv](#libintscratch)
 
-####Table of Contents
+####Table of Contents (old pre-robertodr cmake)
 1. [Subprocess Error](#subprocess)
 2. [CMake Command Not Found](#nocmake)
 3. [Problems Linking on OS Maverick](#MacProblems)
@@ -450,14 +451,14 @@ bin/psi4:
 
 ---
 
-### <a name="cmakeverbose"></a>How do I see the actual compiling commands (or errors) with ``cmake``?
+### <a name="cmakeverbose"></a>How to see the actual compiling commands (or errors) with ``cmake``?
 [Return to top](#Top)
 
 CMake by default hides a lot of useful debugging information to make the compilation cleaner. Issue ``make VERBOSE=1`` to display the full compilation commands and errors.
 
 ---
 
-### <a name="vigitmerge"></a>How do I get ``vi`` to highlight git's merge conflict syntax?
+### <a name="vigitmerge"></a>How to get ``vi`` to highlight git's merge conflict syntax?
 [Return to top](#Top)
 
 Edit your ``~/.vimrc`` file to include the lines below. Hitting the ``F7`` key will toggle highlighting of git's conflict markers.
@@ -468,7 +469,7 @@ Edit your ``~/.vimrc`` file to include the lines below. Hitting the ``F7`` key w
 
 ---
 
-### <a name="setupobjdir"></a>How do I see what ``setup`` and ``cmake`` commands are active for the object directory?
+### <a name="setupobjdir"></a>How to see what ``setup`` and ``cmake`` commands are active for the object directory?
 [Return to top](#Top)
 
 In your object directory, examine the contents of file ``setup_command``.
@@ -481,7 +482,14 @@ In your object directory, examine the contents of file ``setup_command``.
     #  cmake  -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++ -DENABLE_MPI=OFF -DENABLE_SGI_MPT=OFF -DENABLE_OMP=ON -DENABLE_VECTORIZATION=OFF -DENABLE_CSR=OFF -DENABLE_SCALAPACK=OFF -DENABLE_SCALASCA=OFF -DENABLE_UNIT_TESTS=OFF -DENABLE_STATIC_LINKING=OFF -DENABLE_PLUGINS=ON -DENABLE_LIBERD=OFF -DENABLE_JKFACTORY=OFF -DENABLE_GPU_DFCC=OFF -DENABLE_DUMMY_PLUGIN=OFF -DENABLE_PCMSOLVER=OFF -DENABLE_CXX11_SUPPORT=ON -DLIBINT_OPT_AM=5 -DEXECUTABLE_SUFFIX= -DCMAKE_INSTALL_PREFIX=/usr/local/psi4 -DCMAKE_BUILD_TYPE=debug /Users/johndoe/psi4
 
 ---
+### <a name="libintscratch"></a>How to change the scratch location for compiling LibInt and LibDeriv
+[Return to top](#Top)
 
+ATTN: the procedure described in the following paragraph existed with Makefile but seems to have gotten lost in CMake. need to revive?
+
+The libint integrals library creates rather large files (multiple GB) during compilation, especially if higher angular momentum functions are enabled. These are normally written to directory ``/tmp``, which on some computers may be too small. Alternatively, the user can specify a location for these files by setting the environmental variable ``$PSI_SCRATCH`` (if this is not set, ``$SCRATCH`` will also be checked). These files should be written to a local disk (not a network-mounted NFS share) if possible, otherwise the compilation may be very slow.
+
+---
 ### <a name="link"></a>Issue 
 [Return to top](#Top)
 
