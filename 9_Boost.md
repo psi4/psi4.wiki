@@ -95,4 +95,8 @@ These can be set using the `--boost-incdir` and `--boost-libdir` options of the 
 
 * Supply path to pre-built libraries.
 
+* How to get Boost libraries on a Mac with homebrew
+
+  * Install package ``boost-python`` not ``boost``.
+
 ---
