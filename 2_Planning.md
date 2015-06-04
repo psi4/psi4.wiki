@@ -180,10 +180,6 @@ positional arguments:
                         set the CMake build type [default: release]
     ```
 
-* #####Relevant ``setup`` Options:
-
-    ```
-    ```
 
 * #####Relevant ``setup`` Options:
 
@@ -193,11 +189,6 @@ positional arguments:
                           arguments) [default: None]
     ```
 
-* #####Relevant ``setup`` Options:
-
-    ```
-
-    ```
 
 ---
 ### How to configure code to install elsewhere than ``/usr/local/psi4``
@@ -224,31 +215,29 @@ Unless using the conda package, which is relocatable, the installation directory
     ```
 
 ---
-### How to configure code to use high angular momentum basis sets SKELETON
+### How to compile for debugging
 
-The LibIn
+Flags to turn optimizations off and debugging on can be set across the project and plugins with the ``--type`` configuration flag.
 
-* ######Build with Higher Angular Momentum
+* ######Build without optimization
 
     ```
-    setup --max-am-eri 6
+    setup --type debug
     ```
 
 * ###### Relevant ``setup`` Options:
 
     ```
-    --max-am-eri MAX_ANGULAR_MOMENTUM
-                                  The maximum angular momentum level (1=p, 2=d, 3=f,
-                                  etc.) for the libint and libderiv packages. Note: A
-                                  value of N implies a maximum first derivative of N-1,
-                                  and maximum second derivative of N-2. [default: 5]
+    --type [{release,debug,profile}]
+                                  set the CMake build type [default: release]
     ```
 
 * ###### Relevant ``cmake`` Options:
 
     ```
-    -DLIBINT_OPT_AM=MAX_ANGULAR_  -Maximum angular momentum level
+    -DCMAKE_BUILD_TYPE=debug      -set debug flags
     ```
+
 ---
 ### How to configure code to use high angular momentum basis sets SKELETON
 
