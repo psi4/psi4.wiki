@@ -8,20 +8,20 @@ Frequently Encountered Problems for CMake Builds
 0. [How to get ``vi`` to highlight git's merge conflict syntax](#vigitmerge)
 0. [How to see what ``setup`` and ``cmake`` commands are active for the object directory](#setupobjdir)
 0. [How to change the scratch location for compiling LibInt and LibDeriv](#libintscratch)
+0. [How to get ``cmake`` on a Mac](#getcmakemac)
 
 ####Table of Contents (old pre-robertodr cmake)
-1. [Subprocess Error](#subprocess)
-2. [CMake Command Not Found](#nocmake)
-3. [Problems Linking on OS Maverick](#MacProblems)
-4. [Boost Not Found on Parallel Builds](#BoostNotFound)
-5. [Failure Upon Rerunning configure.cmake](#CMakeFailsWhenRestarting)
-6. [Compilation Fails Quickly](#CompFailsOnFirstStep)
-7. [Linking psi4 to non-system python on mac](#pyonmac)
-8. [Thread Error on `import psi4`](#psi4sopylib)
-9. [CMake Test Suite Fails](#CTestFail)
-10. [How to Make a Plugin](#plugins)
-11. [How to Run Tests](#tests)
-12. [Python Thread Error with CSX](#babel1)
+<!--0. [Subprocess Error](#subprocess)-->
+0. [Problems Linking on OS Maverick](#MacProblems)
+0. [Boost Not Found on Parallel Builds](#BoostNotFound)
+0. [Failure Upon Rerunning configure.cmake](#CMakeFailsWhenRestarting)
+0. [Compilation Fails Quickly](#CompFailsOnFirstStep)
+0. [Linking psi4 to non-system python on mac](#pyonmac)
+0. [Thread Error on `import psi4`](#psi4sopylib)
+0. [CMake Test Suite Fails](#CTestFail)
+0. [How to Make a Plugin](#plugins)
+0. [How to Run Tests](#tests)
+0. [Python Thread Error with CSX](#babel1)
 
 *********************************
 
@@ -45,7 +45,7 @@ _Solution_: The ``cmake`` executable is not in your path. See [here](#nocmake)
 
 ---
 
-### <a name="nocmake"></a>Obtaining cmake
+### <a name="getcmakemac"></a>How to get ``cmake`` on a Mac
 [Return to top](#Top)
 
 _Problem_: There is no `cmake` in my path:
@@ -53,16 +53,14 @@ _Problem_: There is no `cmake` in my path:
     >>> which cmake
     >>>
 
-_Solution_: On Linux, download, build, and install cmake. You may be able to use a package repository, but you'll need at least cmake 2.8.
-
-On Mac, obtain a `dmg` from <http://www.cmake.org/download/>. After the usual Mac installation process, it will install to your `/Applications` folder. `echo $PATH` to see what directories are already in your path. Open CMake.app and then go to "Tools -> Install for Command Line Use". In the latest version you cannot install these links into a protected folder, you must first install them into another folder and then move them to the protected folder using "sudo mv".
+_Solution_: On Mac, obtain a `dmg` from <http://www.cmake.org/download/>. After the usual Mac installation process, it will install to your `/Applications` folder. `echo $PATH` to see what directories are already in your path. Open CMake.app and then go to ``Tools -> Install for Command Line Use``. In the latest version you cannot install these links into a protected folder, you must first install them into another folder and then move them to the protected folder using ``sudo mv``.
 
 Now `cmake` should be available.
 
     >>>which cmake
     /Users/johndoe/bin/cmake
 
-Note: if you do not have root access, do not want to modify your path, or simply want to specify the exact version of cmake for `configure.cmake` to use, pass the flag: `--with-cmake="/path/to/cmake` to `configure.cmake`.
+If you do not have root access, do not want to modify your path, or simply want to specify the exact version of CMake, use ``setup --cmake /path/to/cmake/executable``.
 
 ---
 
