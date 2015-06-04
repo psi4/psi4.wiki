@@ -7,13 +7,17 @@ The new Python frontend to CMake is the `setup` script located in the root direc
 
 The major difference with the previous `configure.cmake` script is that it accepts `-D` options and forwards them to CMake call directly. The script uses `argparse.py`, I put a copy of it in the `cmake` directory.
 
+Quick Summary
+-------------
 
-mkdir build
-cd build
-../configure.cmake 
-make
-make install
+    cd $top-level-psi4-dir
+    ./setup objdir
+    cd objdir
+    make -j`getconf _NPROCESSORS_ONLN`
+    make install
 
+Detailed Instructions
+---------------------
 
   >>> cd $top-level-psi4-dir
 
@@ -38,15 +42,16 @@ B. Configuration and Compilation
         >>> cd obj
         >>> ../setup [your compilation configuration options here]
 
-   * or, save your configuration options for a future compilation.
-     In the top-level psi4 directory, create a file like "do-configure" with 
-     the configure command and options on one line. ::
+#####How to save configuration settings for a future compilation
 
-        >>> vi do-configure
-        ../setup [your compilation configuration options here]
-        >>> chmod u+x do-configure
-        >>> cd obj
-        >>> ../do-configure
+Create a file like ``do-configure`` with the ``setup`` command and options _on one line_.
+
+    >>> cd $top-level-psi4-dir
+    >>> vi do-configure
+    ../setup [your compilation configuration options here]
+    >>> chmod u+x do-configure
+    >>> cd $objdir
+    >>> ../do-configure
 
    Compile the code, run the tests, and (if tests pass) install it. ::
 
@@ -59,20 +64,12 @@ That's it!  The details about final user configuration are given below in
 check :ref:`Section VI <sec:install_VI>` about common compilation problems.
 
 
-.. _`sec:install_III`:
 
-III. Detailed Installation Instructions
----------------------------------------
+######0. How to choose the compilation directory, ``$objdir``
 
-This section provides a more detailed explanation of the procedure for
-compiling and installing the PSI4 package.
-
-
-How to choose ``$top-level-objdir``, the compilation directory
-
-* ``$top-level-psi4-dir/objdir`` is a good choice
-* in-source builds (``*.cc`` and ``*.o`` in same directory) are disallowed
-* builds _outside_ $top-level-psi4-dir are permitted
+  * ``$top-level-psi4-dir/objdir`` is a good choice
+  * in-source builds (``*.cc`` and ``*.o`` in same directory) are disallowed
+  * builds _outside_ $top-level-psi4-dir are permitted
 
 * Step 1: Configuration
 
@@ -132,13 +129,13 @@ How to choose ``$top-level-objdir``, the compilation directory
 
      * Compiling for Mac
 
-* How to obtain C and C++ compilers for Mac without Fink, MacPorts, or Homebrew
+##### How to obtain C and C++ compilers for Mac without Fink, MacPorts, or Homebrew
 
   The easiest compiler to get is ``clang`` which is a drop-in replacement for ``gcc`` and ``g++``. Just install XCode.
 
-* How to obtain a Fortran compiler for Mac without Fink, MacPorts, or Homebrew
+##### How to obtain a Fortran compiler for Mac without Fink, MacPorts, or Homebrew
 
-       * Xcode does not provide a Fortran compiler. Although a Fortran compiler is not required for Psi4, a broken one can prevent correct configuration. Do not download the latest version of GFortran from the HPC website; this is unlikely to be compatible with your version of GCC. Instead, you should run ``gcc -v`` to find out what version of GCC you're using, and then download the corresponding GFortran from <http://r.research.att.com/tools/>.  If you configure Psi on a Mac without any Fortran compiler it will set itself up correctly, so this is only necessary if you want a Fortran compiler for other purposes. 
+  Xcode does not provide a Fortran compiler. Although a Fortran compiler is not required for Psi4, a broken one can prevent correct configuration. Do not download the latest version of GFortran from the HPC website; this is unlikely to be compatible with your version of GCC. Instead, you should run ``gcc -v`` to find out what version of GCC you're using, and then download the corresponding GFortran from <http://r.research.att.com/tools/>.  If you configure Psi on a Mac without any Fortran compiler it will set itself up correctly, so this is only necessary if you want a Fortran compiler for other purposes. 
 
 
 
