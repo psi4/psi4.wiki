@@ -14,7 +14,7 @@ In Psi4, [CMake](www.cmake.org) controls the compilation process, including depe
 * #####Build with Specific CMake
 
     ```
-    setup --python=/path/to/python/executable
+    setup --cmake /name/of/or/path/to/cmake/executable
     ```
 
 * #####Build with CMake from [Conda Psi4dependencies Package](zArchive_Conda#getting-and-using-the-psi4dependencies-package)
