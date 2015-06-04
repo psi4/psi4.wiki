@@ -99,6 +99,37 @@ The LibInt integral code handles arbitrary order angular momentum, but compiling
     ```
     -DLIBINT_OPT_AM=MAX_ANGULAR_MOMENTUM    -Maximum angular momentum level
     ```
+
+---
+### How to see what build configuration options are available
+
+Run ``./setup --help`` to get the summary below (ca. June 2015) and more.
+
+    >>> cd $top-level-psi4-dir
+    >>> ./setup --help
+    usage: setup [-h] [--cc STRING] [--cxx STRING] [--fc STRING]
+             [--max-am-eri MAX_ANGULAR_MOMENTUM]
+             [--type [{release,debug,profile}]] [--prefix PATH] [--show]
+             [--cmake STRING] [--boost-incdir PATH] [--boost-libdir PATH]
+             [--python PYTHON] [--mpi] [--sgi-mpt] [--omp]
+             [--mkl [{sequential,parallel,cluster}]]
+             [--blas [{auto,builtin,none,/full/path/lib.a}]]
+             [--lapack [{auto,builtin,none,/full/path/lib.a}]] [--accelerate]
+             [--cray] [--csr] [--scalapack] [--scalasca] [--cxx11 [{on,off}]]
+             [--plugins [{on,off}]] [--suffix STRING] [--check] [--memcheck]
+             [--coverage] [--static] [--unit-tests] [--vectorization]
+             [-D STRING] [--host STRING] [--generator STRING] [--timings]
+             [--asan | --msan | --tsan | --ubsan] [--erd] [--jkfactory]
+             [--gpu-dfcc] [--dummy-plugin] [--pcmsolver] [--chemps2]
+             [--chemps2-dir PATH] [--zlib-dir PATH] [--gsl-dir PATH]
+             [--hdf5-dir PATH] [--extra-cc-flags STRING]
+             [--extra-cxx-flags STRING] [--extra-fc-flags STRING]
+             [--extra-ld-flags STRING] [--custom-cc-flags STRING]
+             [--custom-cxx-flags STRING] [--custom-fc-flags STRING]
+             [build path]
+             ...
+
+
 ---
 
 ### How to configure code to use high angular momentum basis sets SKELETON
@@ -138,12 +169,6 @@ positional arguments:
                         compile/psi4mangle/psi4/objdir]
     ```
 
-* #####Relevant ``setup`` Options:
-
-    ```
-  -h, --help            show this help message and exit
-
-    ```
 
 * #####Relevant ``setup`` Options:
 
@@ -203,7 +228,9 @@ The LibIn
     ```
     -DLIBINT_OPT_AM=MAX_ANGULAR_  -Maximum angular momentum level
     ```
+
 ---
+
 ### How to configure code to use high angular momentum basis sets SKELETON
 
 The LibIn
