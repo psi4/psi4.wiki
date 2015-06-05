@@ -213,13 +213,14 @@ BLAS and LAPACK recommendations when building Psi4:
   (a standard location like /usr/local/lib is easier for PSI to find).
   It is probably helpful to rename the file liblapack.a.
      
-* What are known contraindicated Intel MKL versions?
+* #####<a name="badmkl"></a> What are known contraindicated Intel MKL versions
 
   * Errors have been reported with 10 that are fixed by 11
 
-* What are known contraindicated ``icpc`` versions?
+* Rollin ACML
 
-  * An error ``identifier "__is_trivial" is undefined`` has been reported with 12.0.2 that is fixed by 12.0.4
+./setup --cmake cmake32 --cc /opt/gcc480/bin/gcc --cxx /opt/gcc480/bin/g++ --fc /opt/gcc480/bin/gfortran --prefix /usr/local/psi4 --python /usr/local/bin/python2.7 -DENABLE_CHEMPS2=OFF --blas=/opt/acml5.1.0/gfortran64_fma4_mp/lib/libacml_mp.a --lapack=/opt/acml5.1.0/gfortran64_fma4_mp/lib/libacml_mp.a --explicit-libs=-lgfortran
+
 
 ---
 
