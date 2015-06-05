@@ -15,11 +15,11 @@ Acquiring, Configuring, Compiling, Testing, and Installing Psi4
 
 ---
 
-0. [How to see the actual compiling commands (or errors) with ``cmake``](#cmakeverbose)
-0. [How to get ``vi`` to highlight git's merge conflict syntax](#vigitmerge)
-0. [How to see what ``setup`` and ``cmake`` commands are active for the object directory](#setupobjdir)
-0. [How to change the scratch location for compiling LibInt and LibDeriv](#libintscratch)
-0. [How to get ``cmake`` on a Mac](#getcmakemac)
+0. [How to see the actual compiling commands (or errors) with ``cmake``](0_FAQ#cmakeverbose)
+0. [How to get ``vi`` to highlight git's merge conflict syntax](0_FAQ#vigitmerge)
+0. [How to see what ``setup`` and ``cmake`` commands are active for the object directory](0_FAQ#setupobjdir)
+0. [How to change the scratch location for compiling LibInt and LibDeriv](0_FAQ#libintscratch)
+0. [How to get ``cmake`` on a Mac](0_FAQ#getcmakemac)
 0. [How to install elsewhere than ``/usr/local/psi4``]
    (2_Planning#how-to-install-elsewhere-than-usrlocalpsi4)
 0. [How to configure code to use high angular momentum basis sets]
