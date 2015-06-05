@@ -13,6 +13,7 @@ Acquiring, Configuring, Compiling, Testing, and Installing Psi4
    0. [How to interact with a private source fork](1_Obtaining#forkpsi4private)
    0. [How to interact with Psi3](1_Obtaining#psi3sourceforge)
 
+---
 0. [How to obtain Psi4: start with find-the-code quiz, end in ``$top-level-psi4-dir``](1_Obtaining#obtainpsi4)
 0. [How to use ``setup`` to configure Psi4 and invoke CMake](2_Planning#cmakeviasetup)
 0. [What are the tools and dependencies strictly required for building Psi4](2_Planning#coredepend)
@@ -20,9 +21,6 @@ Acquiring, Configuring, Compiling, Testing, and Installing Psi4
 0. [How to set ``$PSIDATADIR`` and why](2_Planning#psidatadir)
 0. [How to run installed Psi4](2_Planning#runfromprefix)
 0. [How to run Psi4 from the compilation directory](2_Planning#runfromobjdir)
-
-
----
 0. [How to get and use the conda ``Psi4dependencies`` package](zArchive_Conda#getting-and-using-the-psi4dependencies-package)
 0. [How to obtain a Fortran compiler for Mac without Fink, MacPorts, or Homebrew](9_Fortran#macgfortran)
 0. [How to obtain C and C++ compilers for Mac without Fink, MacPorts, or Homebrew](9_CXX#macxcode)
