@@ -35,6 +35,18 @@ sldkjsklfjdl
 
 0. [sldkjsklfjdl][]
 
+Or leave it empty and use the [link text itself]
+
+Some text to show that the reference links can follow later.
+
+[arbitrary case-insensitive reference text]: https://www.mozilla.org
+[1]: http://slashdot.org
+[link text itself]: http://www.reddit.com
+
+[How to switch ``origin`` between git remotes (ordinary git info)]: zArchive_GitObtaining#obtaining-psi4-from-github
+
+0. sldkfjls [How to switch ``origin`` between git remotes (ordinary git info)] sldkjls
+
 ---
 Maintaining the Repository
 --------------------------
