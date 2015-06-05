@@ -20,40 +20,21 @@ Acquiring, Configuring, Compiling, Testing, and Installing Psi4
 0. [How to see what ``setup`` and ``cmake`` commands are active for the object directory](#setupobjdir)
 0. [How to change the scratch location for compiling LibInt and LibDeriv](#libintscratch)
 0. [How to get ``cmake`` on a Mac](#getcmakemac)
-0. [How to install elsewhere than ``/usr/local/psi4``](2_Planning#how-to-install-elsewhere-than-usrlocalpsi4)
-0. [How to configure code to use high angular momentum basis sets](2_Planning#how-to-configure-code-to-use-high-angular-momentum-basis-sets)
-0. [How to see what build configuration options are available](2_Planning#how-to-see-what-build-configuration-options-are-available)
-0. [How to set CMake and Preprocessor options through the ``setup`` script](2_Planning#how-to-set-cmake-and-preprocessor-options-through-the-setup-script)
-0. [How to compile for debugging](2_Planning#how-to-compile-for-debugging)
-0. [How to compile elsewhere than ``$top-level-psi4-dir/objdir``](2_Planning#how-to-compile-elsewhere-than-top-level-psi4-dirobjdir)
-0. [How to fix error ``RuntimeError: value for ERI``](2_Planning#how-to-fix-error-runtimeerror-value-for-eri)
-
 0. [How to install elsewhere than ``/usr/local/psi4``]
+   (2_Planning#how-to-install-elsewhere-than-usrlocalpsi4)
 0. [How to configure code to use high angular momentum basis sets]
+   (2_Planning#how-to-configure-code-to-use-high-angular-momentum-basis-sets)
 0. [How to see what build configuration options are available]
+   (2_Planning#how-to-see-what-build-configuration-options-are-available)
 0. [How to set CMake and Preprocessor options through the ``setup`` script]
+   (2_Planning#how-to-set-cmake-and-preprocessor-options-through-the-setup-script)
 0. [How to compile for debugging]
+   (2_Planning#how-to-compile-for-debugging)
 0. [How to compile elsewhere than ``$top-level-psi4-dir/objdir``]
+   (2_Planning#how-to-compile-elsewhere-than-top-level-psi4-dirobjdir)
 0. [How to fix error ``RuntimeError: value for ERI``]
+   (2_Planning#how-to-fix-error-runtimeerror-value-for-eri)
 
-sldkjsklfjdl
-------------
-
-
-
-0. [sldkjsklfjdl][]
-
-Or leave it empty and use the [link text itself]
-
-Some text to show that the reference links can follow later.
-
-[arbitrary case-insensitive reference text]: https://www.mozilla.org
-[1]: http://slashdot.org
-[link text itself]: http://www.reddit.com
-
-[How to switch ``origin`` between git remotes (ordinary git info)]: zArchive_GitObtaining#obtaining-psi4-from-github
-
-0. sldkfjls [How to switch ``origin`` between git remotes (ordinary git info)] sldkjls
 
 ---
 Maintaining the Repository
