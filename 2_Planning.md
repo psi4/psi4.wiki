@@ -1,10 +1,8 @@
 
 
-0. [[sdfs|2_Planning#how-to-configure-code-to-use-high-angular-momentum-basis-sets]]
 0. [setup-help][]
-
-sdlkfjls [Google][] slkjls
-[Google]: http://google.com/
+0. [setup-cmake-d][]
+0. [setup-prefix][]
 
 Dependencies for Building Core Psi4
 -----------------------------------
@@ -69,13 +67,13 @@ Available Add-Ons and their Dependencies
 For Ubuntu users, you will need the following packages installed:
 gfortran [for linking to BLAS/LAPACK], g++, autoconf, python-dev 
 
-
-
 ---
 
 Notes and FAQ
 -------------
 
+
+[]: 
 ### How to configure code to use high angular momentum basis sets
 
 The LibInt integral code handles arbitrary order angular momentum, but compiling that is prohibitive. The default of ``5`` is generally good. ``6`` has met all of a research group's needs for years. ``4`` is handy for quickly testing other parts of the build.
@@ -101,6 +99,7 @@ The LibInt integral code handles arbitrary order angular momentum, but compiling
     ```
     -DLIBINT_OPT_AM=MAX_ANGULAR_MOMENTUM    -Maximum angular momentum level
     ```
+
 
 ---
 [setup-help]: 2_Planning#how-to-see-what-build-configuration-options-are-available
@@ -134,6 +133,7 @@ Run ``./setup --help`` to get the summary below (ca. June 2015) and more.
 
 
 ---
+[setup-cmake-d]: 2_Planning#how-to-set-cmake-and-preprocessor-options-through-the-setup-script
 ### How to set CMake and Preprocessor options through the ``setup`` script
 
 CMake can always be invoked directly to build Psi4 [](see active cmake). But more often you have a working ``setup`` configuration and just need to convey a couple CMake or Preprocessor variables.
@@ -160,17 +160,10 @@ CMake can always be invoked directly to build Psi4 [](see active cmake). But mor
     ```
     -DSTRING              -express to cmake
     ```
----
-
-
-
-
-
-
-
 
 
 ---
+[setup-prefix]: 2_Planning#how-to-install-elsewhere-than-usrlocalpsi4
 ### How to install elsewhere than ``/usr/local/psi4``
 
 Unless using the conda package, which is relocatable, the installation directory must be specified with configuration flag ``--prefix`` before compiling.
@@ -194,7 +187,9 @@ Unless using the conda package, which is relocatable, the installation directory
     -DCMAKE_INSTALL_PREFIX=PATH   -preferred install location
     ```
 
+
 ---
+[]: 
 ### How to compile for debugging
 
 Flags to turn optimizations off and debugging on can be set across the project and plugins with configuration flag ``--type`` before compiling.
@@ -218,7 +213,9 @@ Flags to turn optimizations off and debugging on can be set across the project a
     -DCMAKE_BUILD_TYPE=debug      -set debug flags
     ```
 
+
 ---
+[]: 
 ### How to compile elsewhere than ``$top-level-psi4-dir/objdir``
 
 Consider [your options]().
@@ -236,7 +233,9 @@ positional arguments (last):
     OBJDIR              build directory [default: /Users/johndoe/psi4/objdir]
     ```
 
+
 ---
+[]: 
 ### How to fix error ``RuntimeError: value for ERI``
 
 You will need to rebuild the code. Start with a fresh $objdir and adjust ``N`` in ``setup --max-am-eri`` according to [here](2_Planning#how-to-configure-code-to-use-high-angular-momentum-basis-sets)
