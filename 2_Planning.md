@@ -151,7 +151,7 @@ CMake can always be invoked directly to build Psi4 [](see active cmake). But mor
 ---
 ###<a name="setupprefix"></a> How to install elsewhere than ``/usr/local/psi4``
 
-Unless using the conda package, which is relocatable, the installation directory must be specified with configuration flag ``--prefix`` before compiling.
+The installation directory is the filesystem location for the executable, the driver, basis set data, and other administrative files. Unless using the conda package, which is relocatable, the installation directory must be specified with configuration flag ``--prefix`` before compiling.
 
 * ###### Build with Specific Install Directory
 
