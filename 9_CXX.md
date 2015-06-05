@@ -64,6 +64,11 @@ In Psi4, a C++ compiler is vital for building the code.
   * On Linux, ``gcc``/``g++`` (GNU; default) and ``icc``/``icpc`` (Intel) work nicely.
   * On Mac, ``clang`` (Apple; default) and ``icc``/``icpc`` (Intel) work nicely.
 
+* #####<a name="badicpc"></a> What are known contraindicated Intel ``icpc`` versions
+
+  * An error ``identifier "__is_trivial" is undefined`` has been reported with 12.0.2 that is fixed by 12.0.4
+  * C++11 errors have been reported with 13.0.1
+
 * #####<a name="cxxflags"></a> How to set C and C++ compiler flags for the whole project and plugins
 
   0. specifying the build type via `setup --type=[{release,debug,profile}]` sets some sensible defaults from [``CXXFlags.cmake``](../blob/master/cmake/compilers/CXXFlags.cmake) and [``CFlags.cmake``](../blob/master/cmake/compilers/CFlags.cmake) for the three cases.
