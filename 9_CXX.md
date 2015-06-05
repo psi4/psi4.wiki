@@ -52,15 +52,18 @@ In Psi4, a C++ compiler is vital for building the code.
 ---
 ### <a name="notes"></a>Notes and FAQ
 
-* Default compilers: ``gcc``/``g++`` (C/C++)
-
-* Approved compilers: ``gcc``/``g++`` (GNU), ``clang`` (Apple), ``icc``/``icpc`` (Intel)
-
-* When the value of ``--extra-cc-flags`` or ``--extra-cxx-flags`` is appended to the default flags, no checks are performed for compatibility with the defaults.
-
-* When the value of ``--custom-cc-flags`` or ``--custom-cxx-flags`` replaces the default flags, no checks are performed for suitability.
-
 * Dependency Status: Required
+
+* #####<a name="approvedcxx"></a> What C and C++ compilers are approved
+
+  * On Linux, ``gcc``/``g++`` (GNU; default) and ``icc``/``icpc`` (Intel) work nicely.
+  * On Mac, ``clang`` (Apple; default) and ``icc``/``icpc`` (Intel) work nicely.
+
+* #####<a name="cxxflags"></a> How to set C and C++ compiler flags for the whole project and plugins
+
+  0. specifying the build type via `setup --type=[{release,debug,profile}]` sets some sensible defaults from [``CXXFlags.cmake``](../blob/master/cmake/compilers/CXXFlags.cmake) and [``CFlags.cmake``](../blob/master/cmake/compilers/CFlags.cmake) for the three cases.
+  0. _OR_ by specifying the build type and some ``--extra-cc-flags`` and/or ``--extra-cxx-flags`` to be appended to the default flags. No checks are performed for compatibility with the defaults.
+  0. _OR_ by specifying ``--custom-cc-flags`` and/or ``--custom-cxx-flags`` to replace the default flags. No checks are performed for suitability.
 
 * Minimum action to build: None. By default, the Boost source bundled with the Psi4 distribution will be built.
 
