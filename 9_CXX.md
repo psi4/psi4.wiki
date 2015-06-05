@@ -17,6 +17,11 @@ In Psi4, a C++ compiler is vital for building the code.
     setup --cc icc --cxx icpc
     ```
 
+* #####Build with Specific (GNU) Compilers not in $PATH
+
+    ```
+    setup --cc /opt/gcc480/bin/gcc --cxx /opt/gcc480/bin/g++
+    ```
 ---
 
 ### <a name="setup"></a>Imposing your will upon CMake
@@ -24,18 +29,18 @@ In Psi4, a C++ compiler is vital for building the code.
 * #####Relevant ``setup`` Options:
 
     ```
-    --cc STRING           set the C compiler [default: pick automatically or
-                          based on CC=...] (default: None)
-    --cxx STRING          set the C++ compiler [default: pick automatically or
-                          based on CXX=...] (default: None)
+    --cc STRING                    set the C compiler [default: pick automatically or
+                                   based on CC=...] (default: None)
+    --cxx STRING                   set the C++ compiler [default: pick automatically or
+                                   based on CXX=...] (default: None)
     --extra-cc-flags STRING
-                        additional C flags [default: None]
+                                   additional C flags [default: None]
     --extra-cxx-flags STRING
-                        additional C++ flags [default: None]
+                                   additional C++ flags [default: None]
     --custom-cc-flags STRING
-                        replacement [default: None]
+                                   replacement [default: None]
     --custom-cxx-flags STRING
-                        replacement [default: None]
+                                   replacement [default: None]
     ```
 
 * #####Relevant ``cmake`` Options:
@@ -65,17 +70,12 @@ In Psi4, a C++ compiler is vital for building the code.
   0. _OR_ by specifying the build type and some ``--extra-cc-flags`` and/or ``--extra-cxx-flags`` to be appended to the default flags. No checks are performed for compatibility with the defaults.
   0. _OR_ by specifying ``--custom-cc-flags`` and/or ``--custom-cxx-flags`` to replace the default flags. No checks are performed for suitability.
 
-* Minimum action to build: None. By default, the Boost source bundled with the Psi4 distribution will be built.
-
- * For Mac, the necessary ``clang`` compilers can be obtained by installing [XCode](https://itunes.apple.com/us/app/xcode/id497799835). OS X Mavericks and Yosemite are approved; XCode on older versions can't handle some of the advanced C++ language features. Note that this is a _software_ not _hardware_ limitation. As of June 2015, Psi4 can be compiled on a ca. 2009 Mac with approved OS.
-
 * Packages to install for specific OS or package managers:
 
   * Ubuntu ``g++``
 
 * #####<a name="macxcode"></a> How to obtain C and C++ compilers for Mac without Fink, MacPorts, or Homebrew
 
-  The easiest compiler to get is ``clang`` which is a drop-in replacement for ``gcc`` and ``g++``. Just install XCode.
-
+  The easiest compiler to obtain is ``clang`` which is a drop-in replacement for ``gcc`` and ``g++``. Just install [XCode](https://itunes.apple.com/us/app/xcode/id497799835). OS X Mavericks and Yosemite are approved; XCode on older versions can't handle some of the advanced C++ language features. Note that this is a _software_ not _hardware_ limitation. As of June 2015, Psi4 can be compiled on a ca. 2009 Mac with approved OS.
 
 ---
