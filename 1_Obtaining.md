@@ -1,4 +1,4 @@
-###<a name="obtainpsi4"></a>How to obtain Psi4: start with a find-the-code quiz, end with ``$top-level-psi4-dir``
+###<a name="obtainpsi4"></a>How to obtain Psi4: start with find-the-code quiz, end in ``$top-level-psi4-dir``
 
 Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for your needs, be it binary, tarball, or version-controlled repository. Or, select outright among:
 
