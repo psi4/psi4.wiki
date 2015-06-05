@@ -14,6 +14,10 @@ Acquiring, Configuring, Compiling, Testing, and Installing Psi4
    0. [How to interact with Psi3](1_Obtaining#psi3sourceforge)
 
 ---
+0. [How to obtain a Fortran compiler for Mac without Fink, MacPorts, or Homebrew](9_Fortran#macgfortran)
+0. [How to obtain C and C++ compilers for Mac without Fink, MacPorts, or Homebrew](9_CXX#macxcode)
+0. [How to choose the compilation directory, ``$objdir``](2_Planning#chooseobjdir)
+0. [How to save configuration settings for a future compilation](2_Planning#doconfigure)
 
 0. [How to see the actual compiling commands (or errors) with ``cmake``](0_FAQ#cmakeverbose)
 0. [How to get ``vi`` to highlight git's merge conflict syntax](0_FAQ#vigitmerge)
