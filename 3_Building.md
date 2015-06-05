@@ -9,63 +9,89 @@
 0. [How to change the scratch location for compiling LibInt and LibDeriv](0_FAQ#libintscratch)
 0. [How to get ``cmake`` on a Mac](0_FAQ#getcmakemac)
 0. [How to configure code to use high angular momentum basis sets](2_Planning#setupmaxameri)
-0. [How to see what build configuration options are available](2_Planning#setuphelp)
 0. [How to set CMake and Preprocessor options through the ``setup`` script](2_Planning#setupd)
 0. [How to compile for debugging](2_Planning#setuptype)
 0. [How to fix error ``RuntimeError: value for ERI``](2_Planning#erroreriam)
 -->
 
-#####Configure the compilation
-
-The frontend to CMake is the Python `setup` script located in ``$top-level-psi4-dir``. This script defines many argparse-style arguments (``setup --help`` for details) and also accepts ``-D`` arguments to forward directly to the CMake call.
-
-
-
+<a name="buildquick"></a>
 Quick Summary
 -------------
 
 This section outlines the main steps of configuring, compiling, and
-installing PSI.  More detail is given below in :ref:`Section III <sec:install_III>`.
+installing PSI. More detail is given [here](3_Building#builddetailed).
 
     >>> cd $top-level-psi4-dir
-    >>> ./setup [your compilation configuration options here] objdir
+    >>> ./setup --help
+    >>> ./setup [your compilation configuration options] objdir
     >>> cd objdir
     >>> make -j`getconf _NPROCESSORS_ONLN`
     >>> make install
 
+---
+<a name="builddetailed"></a>
 Detailed Instructions
 ---------------------
 
-0. Get ahold of the Psi4 codebase and navigate to the top level source directory, ``$top-level-psi4-dir``.
+0. ##### Plan Directories
+
+   Get ahold of the Psi4 codebase, and navigate to the top level source directory, ``$top-level-psi4-dir``.
     * [How to obtain Psi4: start with find-the-code quiz, end in ``$top-level-psi4-dir``](1_Obtaining#obtainpsi4)
+
+    ```
+    >>> cd $top-level-psi4-dir
+    ```
 
    Choose a compilation directory, hereafter ``$objdir``
     * [How to compile elsewhere than ``$top-level-psi4-dir/objdir``](2_Planning#setupobjdir)
-    * [How to install elsewhere than ``/usr/local/psi4``](2_Planning#setupprefix)
     * [How to choose the compilation directory, ``$objdir``](2_Planning#chooseobjdir)
 
+   Choose an installation directory, hereafter ``$prefix``
+    * [How to install elsewhere than ``/usr/local/psi4``](2_Planning#setupprefix)
+
+0. ##### Plan Configuration
+
+   Examine the strict and optional software requirements to make sure the target computer has all the necessary dependencies installed.
+    * [What are the tools and dependencies strictly required for building Psi4](2_Planning#coredepend)
+    * [What are the add-on capabilities for Psi4 and what are their dependencies](2_Planning#addondepend)
+
+   Prepare any necessary or desired configuration options for ``setup``, hereafter ``[your compilation configuration options]``
+    * [How to see what build configuration options are available](2_Planning#setuphelp)
+    * [How to use ``setup`` to configure Psi4 and invoke CMake](2_Planning#cmakeviasetup)
+
+0. ##### Configure
+
+   Run the configuration script with planned options and directories, as below. It, in turn, invokes CMake which reports on software found or unfound as it scans the computer, then (upon success) creates ``$objdir`` ready for compilation.
+
     ```
-    >>> cd $top-level-psi4-dir
+    >>> ./setup [your compilation configuration options] --prefix $prefix $objdir
     ```
 
-0. sdfs
-    >>> cd $top-level-psi4-dir
-    ```
-    >>> ./setup [your compilation configuration options here] objdir
-    ```
+0. ##### Compile
+
+   Compile the code (optional `-j` triggers parallel compilation).
 
     ```
-    >>> cd objdir
+    >>> cd $objdir
     >>> make -j`getconf _NPROCESSORS_ONLN`
     ```
 
-    ```
-    >>> make install
-    ```
+0. ##### Test
 
     ```
     >>> ctest -R
     ```
+
+0. ##### Install
+
+   If tests pass, install the code.
+    * [How to run installed Psi4](2_Planning#runfromprefix)
+    * [How to run Psi4 from the compilation directory](2_Planning#runfromobjdir)
+
+    ```
+    >>> make install
+    ```
+
 
 
 B. Configuration and Compilation
@@ -100,19 +126,12 @@ check :ref:`Section VI <sec:install_VI>` about common compilation problems.
 
   A. General Information about Configuration
 
-     Choose the compilation directory will be referred to as $objdir for the
-        remainder of these instructions.
 
      In $objdir, run the ``setup`` script found in the $top-level-psi4-dir source
      directory. This script will scan your system to locate certain libraries,
      header files, etc. needed for complete compilation. The script accepts a
-     number of options, all of which are listed with ``setup --help``.  The most important of
-     these is the ``--prefix`` option, which selects the installation directory for
-     the executables, the driver, basis set data, and other
-     administrative files. The default ``--prefix`` is ``/usr/local/psi``.
+     number of options, all of which are listed with ``setup --help``.  
 
-     .. note:: The configure script's ``--prefix`` directory will be referred to as
-        $prefix for the remainder of these instructions.
 
      .. _`sec:install_III_1_A`:
 
@@ -138,20 +157,12 @@ check :ref:`Section VI <sec:install_VI>` about common compilation problems.
      text after prefix with whatever directory you want to use for your
      installation directory.
 
-     .. _`sec:install_III_1_configurelines`:
-
      * Intel compiler with MKL math library [highly recommended; if you don't use
        this, then at least make sure you have a threaded BLAS (see BLAS
        recommendations at :ref:`Section IV <sec:install_IV>` below)] ::
-
-
      * Gnu compiler with ACML math library (better than MKL for AMD processors) ::
-
      * g++, optimized ::
-      
      * g++, for debugging ::
-
-
      * Compiling for Mac
 
 
@@ -182,3 +193,7 @@ You can configure Psi by adding something like ::
              "_omp_get_num_threads", referenced from:
                  __ZN3psi5dfmp26UDFMP28form_AiaEv.omp_fn.4 in libPSI_dfmp2.a(mp2.o)
                  ...
+
+---
+### <a name="recompile"></a> How to update and rebuild Psi4
+
