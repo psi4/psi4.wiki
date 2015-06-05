@@ -255,3 +255,64 @@ Create a file like ``do-configure`` with the ``setup`` command and options _on o
     >>> chmod u+x do-configure
     >>> cd $objdir
     >>> ../do-configure
+
+---
+###<a name="runfromobjdir"></a> How to run Psi4 from the compilation directory
+
+Substituting the source directory ``$top-level-psi4-dir``, compilation directory ``$objdir``, and a suitable scratch directory, issue the following commands directly in your terminal or place them into your "rc" file and open a new terminal.
+
+* ``csh``/``tcsh`` shell or ``~/.tcshrc``
+
+    ```
+    setenv PATH $objdir/bin:$PATH
+    setenv PSIDATADIR $top-level-psi4-dir/lib
+    setenv PSI_SCRATCH /path/to/existing/writable/local-not-network/directory/for/scratch/files
+    ```
+
+* ``sh``/``bash`` shell or ``~/.bashrc``
+
+    ```
+    export PATH=$objdir/bin:$PATH
+    export PSIDATADIR=$top-level-psi4-dir/lib
+    export PSI_SCRATCH=/path/to/existing/writable/local-not-network/directory/for/scratch/files
+    ```
+
+[How to set ``$PSIDATADIR`` and why](2_Planning#psidatadir)
+
+Run Psi4.
+
+    psi4 sample.in sample.out
+
+---
+###<a name="runfromprefix"></a> How to run installed Psi4 
+
+Substituting the installation directory ``$prefix`` and a suitable scratch directory, issue the following commands directly in your terminal or place them into your "rc" file and open a new terminal.
+
+* ``csh``/``tcsh`` shell or ``~/.tcshrc``
+
+    ```
+    setenv PATH $prefix/bin:$PATH
+    setenv PSI_SCRATCH /path/to/existing/writable/local-not-network/directory/for/scratch/files
+    ```
+
+* ``sh``/``bash`` shell or ``~/.bashrc``
+
+    ```
+    export PATH=$prefix/bin:$PATH
+    export PSI_SCRATCH=/path/to/existing/writable/local-not-network/directory/for/scratch/files
+    ```
+
+Run Psi4.
+
+    psi4 sample.in sample.out
+
+---
+###<a name="psidatadir"></a>How to set ``$PSIDATADIR`` and why
+
+``$PSIDATADIR`` is an environment variable containing the location of the non-compiled parts of the Psi4 codebase (e.g., Python driver, basis sets, databases, EFP fragments). When Psi4 is _installed_, the location of these components is known relative to the executable, so the location is set internally. When Psi4 is run from the _compilation directory_, the relative location is not known, so the value must be explicitly set:
+
+  * in the shell
+    * ``csh``/``tcsh``: ``setenv PSIDATADIR $top-level-psi4-dir/lib``
+    * ``sh``/``bash``: ``export PSIDATADIR=$top-level-psi4-dir/lib``
+  * or at runtime: ``psi4 -p $top-level-psi4-dir/lib``
+
