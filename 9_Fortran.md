@@ -69,7 +69,7 @@ In Psi4, a Fortran compiler is only a formality for core features but may be req
 
 * Allowed versions: ``2.6``, ``2.7``, ``3.3``, ``3.4`` (test with ``python --version``)
 
-* _Python3_: The code has been adapted for compatibility with both Python 2 and 3, but the latter isn't tested much. Python 3 may well be broken at any given time. Let the developers know, and we'll fix it.
+* Python3: The code has been adapted for compatibility with both Python 2 and 3, but the latter isn't tested much. Python 3 may well be broken at any given time. Let the developers know, and we'll fix it.
 
 * CMake Python detection is shaky on the key point of finding a **matching** Python interpreter and library. Due to particular problems with this in CMake 2.8, we require CMake 3.0 as minimum version. Even the latest CMake 3.1.0 release candidate can lead to unmatching interpreter/libraries found. So the `FindPythonLibs.cmake` module in Psi4 includes some macros that explicitly force searches for libraries and headers in directories suggested by the interpreter.
 
@@ -77,9 +77,8 @@ In Psi4, a Fortran compiler is only a formality for core features but may be req
 
 * Errors can occur at runtime if the active python interpreter in your shell does not correspond with the python library Psi4 is compiled against. Compare the interpreter (``which python``) and the runtime library (``ldd psi4``), and adjust your shell if they don't look to match.
 
-* In addition to the Python interpreter (e.g., ``python``), Psi4 requires the Python developer libraries (e.g., ``libpython.so``). ``cmake`` will fail if these aren't present, or look for the ``python-config`` corresponding to your interpreter (e.g., ``python2.6-config`` if your interpreter is ``python2.6``). If not found, you may need to install additional OS packages:
+* Packages to install for specific OS or package managers:
 
-  * Fedora ``python-devel``
-  * Ubuntu ``python-dev``
+  * Ubuntu ``gfortran``
 
 ---
