@@ -20,20 +20,13 @@ Acquiring, Configuring, Compiling, Testing, and Installing Psi4
 0. [How to see what ``setup`` and ``cmake`` commands are active for the object directory](0_FAQ#setupobjdir)
 0. [How to change the scratch location for compiling LibInt and LibDeriv](0_FAQ#libintscratch)
 0. [How to get ``cmake`` on a Mac](0_FAQ#getcmakemac)
-0. [How to install elsewhere than ``/usr/local/psi4``]
-   (2_Planning#how-to-install-elsewhere-than-usrlocalpsi4)
-0. [How to configure code to use high angular momentum basis sets]
-   (2_Planning#how-to-configure-code-to-use-high-angular-momentum-basis-sets)
-0. [How to see what build configuration options are available]
-   (2_Planning#how-to-see-what-build-configuration-options-are-available)
-0. [How to set CMake and Preprocessor options through the ``setup`` script]
-   (2_Planning#how-to-set-cmake-and-preprocessor-options-through-the-setup-script)
-0. [How to compile for debugging]
-   (2_Planning#how-to-compile-for-debugging)
-0. [How to compile elsewhere than ``$top-level-psi4-dir/objdir``]
-   (2_Planning#how-to-compile-elsewhere-than-top-level-psi4-dirobjdir)
-0. [How to fix error ``RuntimeError: value for ERI``]
-   (2_Planning#how-to-fix-error-runtimeerror-value-for-eri)
+0. [How to install elsewhere than ``/usr/local/psi4``](2_Planning#setupprefix)
+0. [How to configure code to use high angular momentum basis sets](2_Planning#setupmaxameri)
+0. [How to see what build configuration options are available](2_Planning#setuphelp)
+0. [How to set CMake and Preprocessor options through the ``setup`` script](2_Planning#setupd)
+0. [How to compile for debugging](2_Planning#setuptype)
+0. [How to compile elsewhere than ``$top-level-psi4-dir/objdir``](2_Planning#setupobjdir)
+0. [How to fix error ``RuntimeError: value for ERI``](2_Planning#erroreriam)
 
 
 ---
