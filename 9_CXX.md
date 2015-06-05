@@ -50,7 +50,7 @@ In Psi4, a C++ compiler is vital for building the code.
     ```
 
 ---
-### <a name="notes"></a>Notes
+### <a name="notes"></a>Notes and FAQ
 
 * Default compilers: ``gcc``/``g++`` (C/C++)
 
@@ -70,7 +70,7 @@ In Psi4, a C++ compiler is vital for building the code.
 
   * Ubuntu ``g++``
 
-###<a name="macxcode"></a> How to obtain C and C++ compilers for Mac without Fink, MacPorts, or Homebrew
+* #####<a name="macxcode"></a> How to obtain C and C++ compilers for Mac without Fink, MacPorts, or Homebrew
 
   The easiest compiler to get is ``clang`` which is a drop-in replacement for ``gcc`` and ``g++``. Just install XCode.
 
