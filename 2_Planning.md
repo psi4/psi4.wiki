@@ -65,14 +65,6 @@ Available Add-Ons and their Dependencies
   * [HDF5](9_HDF5)
 
 ---
-
-
-
-For Ubuntu users, you will need the following packages installed:
-gfortran [for linking to BLAS/LAPACK], g++, autoconf, python-dev 
-
----
-
 Notes and FAQ
 -------------
 
