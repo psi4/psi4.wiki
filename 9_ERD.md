@@ -47,5 +47,6 @@ In Psi4, [ERD](http://onlinelibrary.wiley.com/doi/10.1002/jcc.21018/abstract) is
 
 * Bullet point here about whether ERD is a full replacement for LibInt or if it's missing some functionality.
 
-A Fortran compiler must be specified to enable ERD
+* A Fortran compiler must be specified to enable ERD
+
 ---
