@@ -1,8 +1,10 @@
 Obtaining Psi4
 ==============
-<a name="Top">
-####Table of Contents
-0. [Quiz](#quiz)
+
+###<a name="obtainpsi4"></a>How to obtain Psi4: start with a find-the-code quiz, end with ``$top-level-psi4-dir``
+
+Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for your needs, be it binary, tarball, or version-controlled repository. Or, select outright among:
+
 0. [Conda Binary](#condabinary)
 0. [Tarball from Public GitHub Repository](#tarballpsi4public)
 0. [Clone from Public GitHub Repository](#clonepsi4public)
@@ -10,8 +12,7 @@ Obtaining Psi4
 0. [Fork from Private Mirror GitHub Repository](#forkpsi4private)
 0. [Psi3 from SourceForge](#psi3sourceforge)
 
-*********************************
-
+---
 ### <a name="quiz"></a>Find-the-code Quiz
 [Return to top](#Top)
 
@@ -37,7 +38,7 @@ Obtaining Psi4
 
   * *something about plugins*
 
-* I really like curly braces and/or DBOC, so I want Psi3. [Goto Psi3-from-SourceForge](#psi3sourceforge).
+* I really like parentheses and/or DBOC, so I want Psi3. [Goto Psi3-from-SourceForge](#psi3sourceforge).
 
 plugin system
 version control status
