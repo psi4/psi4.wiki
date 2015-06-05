@@ -4,6 +4,11 @@ This page summarizes the latest infrastructure updates for CMake support in Psi4
 
 In general, if you have a library in an esoteric location on your machine, you have to help CMake by passing the appropriate hint variables. This can be done either by using the appropriate `setup` script options, by exporting environment variables or by appending `-DPATH_TO_THIS=/path/to/this -DPATH_TO_THAT=/path/to/that` options to the `setup` script invocation.
 
+## LAB-added
+
+Based on <https://gcc.gnu.org/projects/cxx0x.html> and talking with Ryan, gcc-4.8 is safe, 4.7 is probably safe, and 4.6 should be, too, though we've heard a couple reports of problems in which 4.6 was blamed, fairly or not.
+
+
 ## C++11
 
 If the project is set up using `--cxx11=on` (or `-DENABLE_CXX11_SUPPORT=ON`), CMake will probe the compiler for C++11 support. The C++11 support macros will check if the compiler has a keyword to enable the new standard in the form `-std=c++11` or `-std=c++0x`. If that is the case the macro `-DHAS_CXX11` is defined. This can be used to enable/disable code that depends on the new standard.
