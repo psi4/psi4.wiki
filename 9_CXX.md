@@ -66,4 +66,8 @@ In Psi4, a C++ compiler is vital for building the code.
 
  * For Mac, the necessary ``clang`` compilers can be obtained by installing [XCode](https://itunes.apple.com/us/app/xcode/id497799835). OS X Mavericks and Yosemite are approved; XCode on older versions can't handle some of the advanced C++ language features. Note that this is a _software_ not _hardware_ limitation. As of June 2015, Psi4 can be compiled on a ca. 2009 Mac with approved OS.
 
+* Packages to install for specific OS or package managers:
+
+  * Ubuntu ``g++``
+
 ---
