@@ -13,6 +13,9 @@ Acquiring, Configuring, Compiling, Testing, and Installing Psi4
    0. [How to interact with a private source fork](1_Obtaining#forkpsi4private)
    0. [How to interact with Psi3](1_Obtaining#psi3sourceforge)
 
+0. [How to obtain Psi4: start with find-the-code quiz, end in ``$top-level-psi4-dir``](1_Obtaining#obtainpsi4)
+
+
 ---
 0. [How to get and use the conda ``Psi4dependencies`` package](zArchive_Conda#getting-and-using-the-psi4dependencies-package)
 0. [How to obtain a Fortran compiler for Mac without Fink, MacPorts, or Homebrew](9_Fortran#macgfortran)
