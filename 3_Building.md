@@ -1,4 +1,19 @@
-
+<!--
+0. [How to get and use the conda ``Psi4dependencies`` package](zArchive_Conda#getting-and-using-the-psi4dependencies-package)
+0. [How to obtain a Fortran compiler for Mac without Fink, MacPorts, or Homebrew](9_Fortran#macgfortran)
+0. [How to obtain C and C++ compilers for Mac without Fink, MacPorts, or Homebrew](9_CXX#macxcode)
+0. [How to save configuration settings for a future compilation](2_Planning#doconfigure)
+0. [How to see the actual compiling commands (or errors) with ``cmake``](0_FAQ#cmakeverbose)
+0. [How to get ``vi`` to highlight git's merge conflict syntax](0_FAQ#vigitmerge)
+0. [How to see what ``setup`` and ``cmake`` commands are active for the object directory](0_FAQ#setupobjdir)
+0. [How to change the scratch location for compiling LibInt and LibDeriv](0_FAQ#libintscratch)
+0. [How to get ``cmake`` on a Mac](0_FAQ#getcmakemac)
+0. [How to configure code to use high angular momentum basis sets](2_Planning#setupmaxameri)
+0. [How to see what build configuration options are available](2_Planning#setuphelp)
+0. [How to set CMake and Preprocessor options through the ``setup`` script](2_Planning#setupd)
+0. [How to compile for debugging](2_Planning#setuptype)
+0. [How to fix error ``RuntimeError: value for ERI``](2_Planning#erroreriam)
+-->
 
 #####Configure the compilation
 
@@ -9,6 +24,9 @@ The frontend to CMake is the Python `setup` script located in ``$top-level-psi4-
 Quick Summary
 -------------
 
+This section outlines the main steps of configuring, compiling, and
+installing PSI.  More detail is given below in :ref:`Section III <sec:install_III>`.
+
     >>> cd $top-level-psi4-dir
     >>> ./setup [your compilation configuration options here] objdir
     >>> cd objdir
@@ -18,14 +36,37 @@ Quick Summary
 Detailed Instructions
 ---------------------
 
+0. Get ahold of the Psi4 codebase and navigate to the top level source directory, ``$top-level-psi4-dir``.
+    * [How to obtain Psi4: start with find-the-code quiz, end in ``$top-level-psi4-dir``](1_Obtaining#obtainpsi4)
 
-  >>> cd $top-level-psi4-dir
+   Choose a compilation directory, hereafter ``$objdir``
+    * [How to compile elsewhere than ``$top-level-psi4-dir/objdir``](2_Planning#setupobjdir)
+    * [How to install elsewhere than ``/usr/local/psi4``](2_Planning#setupprefix)
+    * [How to choose the compilation directory, ``$objdir``](2_Planning#chooseobjdir)
 
-II. Brief Summary of Configuration, Compilation, and Installation
------------------------------------------------------------------
+    ```
+    >>> cd $top-level-psi4-dir
+    ```
 
-This section outlines the main steps of configuring, compiling, and
-installing PSI.  More detail is given below in :ref:`Section III <sec:install_III>`.
+0. sdfs
+    >>> cd $top-level-psi4-dir
+    ```
+    >>> ./setup [your compilation configuration options here] objdir
+    ```
+
+    ```
+    >>> cd objdir
+    >>> make -j`getconf _NPROCESSORS_ONLN`
+    ```
+
+    ```
+    >>> make install
+    ```
+
+    ```
+    >>> ctest -R
+    ```
+
 
 B. Configuration and Compilation
 
