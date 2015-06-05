@@ -28,6 +28,14 @@ Acquiring, Configuring, Compiling, Testing, and Installing Psi4
 0. [How to compile elsewhere than ``$top-level-psi4-dir/objdir``](2_Planning#how-to-compile-elsewhere-than-top-level-psi4-dirobjdir)
 0. [How to fix error ``RuntimeError: value for ERI``](2_Planning#how-to-fix-error-runtimeerror-value-for-eri)
 
+0. [How to install elsewhere than ``/usr/local/psi4``]
+0. [How to configure code to use high angular momentum basis sets]
+0. [How to see what build configuration options are available]
+0. [How to set CMake and Preprocessor options through the ``setup`` script]
+0. [How to compile for debugging]
+0. [How to compile elsewhere than ``$top-level-psi4-dir/objdir``]
+0. [How to fix error ``RuntimeError: value for ERI``]
+
 sldkjsklfjdl
 ------------
 
