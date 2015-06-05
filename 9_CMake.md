@@ -38,7 +38,7 @@ In Psi4, [CMake](www.cmake.org) controls the compilation process, including depe
 ---
 ### <a name="notes"></a>Notes
 
-* Dependency Status: Required
+* Dependency Status: CMake Required, CTest Optional
 
 * Minimum allowed version: ``3.0``
 
