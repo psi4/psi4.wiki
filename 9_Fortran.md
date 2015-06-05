@@ -55,24 +55,11 @@ In Psi4, a Fortran compiler is only a formality for core features but may be req
 
   On Linux and Mac, ``gfortran`` (GNU, with gcc-4.X) and  ``ifort`` (Intel) work nicely.
 
-* #####<a name="profiling"></a> How to set up a profiling build
-
-  0. specifying the build type `--type=[{release,debug,profile}]` sets some sensible defaults for the three cases. Only profiling with `gprof` is currently supported. A profiling build type is just a release build type with the addition of the flags for linking against `gprof`. The default flags are defined in the files `CXXFlags.cmake`, `CFlags.cmake` and `FortranFlags.cmake` in `cmake/compilers`
-
 * #####<a name="fortranflags"></a> How to set Fortran compiler flags for the whole project and plugins
 
-  0. specifying the build type `--type=[{release,debug,profile}]` sets some sensible defaults (defined in [``$top-level-psi4-dir/cmake/compilers/FortranFlags.cmake`](../blob/master/cmake/compilers/FortranFlags.cmake)) for the three cases.  The default flags are defined in the files `CXXFlags.cmake`, `CFlags.cmake` and `FortranFlags.cmake` in `cmake/compilers`
-
-  0. by specifying the build type and some extra flags using `--extra-cc-flags`, ...
-  0. completely bypass defaults and define your own compiler flags. Use the options `--custom-cc-flags`, ...
-
-* #####<a name="cxxflags"></a> How to set C and C++ compiler flags for the whole project and plugins
-
-  0. by specifying the build type `--type=[{release,debug,profile}]` or `-DCMAKE_BUILD_TYPE={Release,Debug,Profile}`. This sets some sensible defaults for the three cases. Only profiling with `gprof` is currently supported. A profiling build type is just a release build type with the addition of the flags for linking against `gprof`. The default flags are defined in the files `CXXFlags.cmake`, `CFlags.cmake` and `FortranFlags.cmake` in `cmake/compilers`
-
-* When the value of ``--extra-fc-flags`` is appended to the default flags, no checks are performed for compatibility with the defaults.
-
-* When the value of ``--custom-fc-flags`` replaces the default flags, no checks are performed for suitability.
+  0. specifying the build type via `setup --type=[{release,debug,profile}]` sets some sensible defaults from [``FortranFlags.cmake``](../blob/master/cmake/compilers/FortranFlags.cmake) for the three cases.
+  0. _OR_ by specifying the build type and some ``--extra-fc-flags`` to be appended to the default flags. No checks are performed for compatibility with the defaults.
+  0. _OR_ by specifying ``--custom-fc-flags`` to replace the default flags. No checks are performed for suitability.
 
 * Packages to install for specific OS or package managers:
 
