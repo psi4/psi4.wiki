@@ -226,7 +226,7 @@ You will need to rebuild the code. Start with a fresh $objdir and adjust ``N`` i
 ---
 ###<a name="chooseobjdir"></a> How to choose the compilation directory, ``$objdir``
 
-  * ``$top-level-psi4-dir/objdir`` is a good choice
+  * the default of ``$top-level-psi4-dir/objdir`` is a good choice
   * in-source builds (``*.cc`` and ``*.o`` in same directory) are disallowed
   * builds _outside_ $top-level-psi4-dir are permitted
 
