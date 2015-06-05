@@ -17,7 +17,7 @@ Should this happy scenario not come to pass, or if the default build options are
 ---
 ### <a name="coredepend"></a> What are the tools and dependencies strictly required for building Psi4
 
-The core Psi4 build requires the software below. Note that CMake and Python can be satisfied through [Conda Psi4dependencies Package](zArchive_Conda#getting-and-using-the-psi4dependencies-package). The configuration script ``setup`` does a good job scanning your computer to locate the libraries, header files, and executables needed 
+The core Psi4 build requires the software below. Note that CMake and Python can be satisfied through the [Conda Psi4dependencies Package](zArchive_Conda#getting-and-using-the-psi4dependencies-package). The links below give examples of how to configure that software for Psi4 and any notes and warnings pertaining to it.
 
 * [C++ Compiler](9_CXX)
 
@@ -41,11 +41,11 @@ The core Psi4 build requires the software below. Note that CMake and Python can 
   * GNU install
   * POSIX threads (Pthreads) library
 
----
 
-### <a name="addonddpend"></a> 
-Available Add-Ons and their Dependencies
-----------------------------------------
+---
+### <a name="addondepend"></a> What are the add-on capabilities for Psi4 and what are their dependencies
+
+Each of the items below is an independent additional capability that can be built with Psi4. Sub-items below are the respective additional dependencies of the add-on. Select which, if any, you want, and examine the links for appropriate enable/disable arguments to ``setup``. Note that the default for each may be enabled, disabled, or enabled if dependencies already satisfied, so you may need to explicitly disable add-ons in to tailor your build.
 
 * Psi4 Testing
 
@@ -73,11 +73,8 @@ Available Add-Ons and their Dependencies
   * [GSL Library](9_GSL)
   * [HDF5](9_HDF5)
 
+
 ---
-Notes and FAQ
--------------
-
-
 ###<a name="setupmaxameri"></a> How to configure code to use high angular momentum basis sets
 
 The LibInt integral code handles arbitrary order angular momentum, but compiling that is prohibitive. The default of ``5`` is generally good. ``6`` has met all of a research group's needs for years. ``4`` is handy for quickly testing other parts of the build.
