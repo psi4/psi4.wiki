@@ -187,6 +187,12 @@ The installation directory is the filesystem location for the executable, the dr
 
 
 ---
+* #####<a name="profiling"></a> How to set up a profiling build
+
+Specifying build type ``setup --type profile`` prepares a release build type with the addition of extra flags for linking against the profiler `gprof`.
+
+
+---
 ###<a name="setuptype"></a> How to compile for debugging
 
 Flags to turn optimizations off and debugging on can be set across the project and plugins with configuration flag ``--type`` before compiling.
