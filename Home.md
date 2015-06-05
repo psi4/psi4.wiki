@@ -17,6 +17,10 @@ Acquiring, Configuring, Compiling, Testing, and Installing Psi4
 0. [How to use ``setup`` to configure Psi4 and invoke CMake](2_Planning#cmakeviasetup)
 0. [What are the tools and dependencies strictly required for building Psi4](2_Planning#coredepend)
 0. [What are the add-on capabilities for Psi4 and what are their dependencies](2_Planning#addondepend)
+0. [How to set ``$PSIDATADIR`` and why](2_Planning#psidatadir)
+0. [How to run installed Psi4](2_Planning#runfromprefix)
+0. [How to run Psi4 from the compilation directory](2_Planning#runfromobjdir)
+
 
 ---
 0. [How to get and use the conda ``Psi4dependencies`` package](zArchive_Conda#getting-and-using-the-psi4dependencies-package)
