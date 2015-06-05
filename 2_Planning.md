@@ -120,6 +120,7 @@ Run ``./setup --help`` to get the summary below (ca. June 2015) and more.
 
 
 ---
+[How to set CMake and Preprocessor options through the ``setup`` script]: 2_Planning#how-to-set-cmake-and-preprocessor-options-through-the-setup-script
 ### How to set CMake and Preprocessor options through the ``setup`` script
 
 CMake can always be invoked directly to build Psi4 [](see active cmake). But more often you have a working ``setup`` configuration and just need to convey a couple CMake or Preprocessor variables.
@@ -149,6 +150,7 @@ CMake can always be invoked directly to build Psi4 [](see active cmake). But mor
 
 
 ---
+[How to install elsewhere than ``/usr/local/psi4``]: 2_Planning#how-to-install-elsewhere-than-usrlocalpsi4
 ### How to install elsewhere than ``/usr/local/psi4``
 
 Unless using the conda package, which is relocatable, the installation directory must be specified with configuration flag ``--prefix`` before compiling.
@@ -174,6 +176,7 @@ Unless using the conda package, which is relocatable, the installation directory
 
 
 ---
+[How to compile for debugging]: 2_Planning#how-to-compile-for-debugging
 ### How to compile for debugging
 
 Flags to turn optimizations off and debugging on can be set across the project and plugins with configuration flag ``--type`` before compiling.
@@ -199,6 +202,7 @@ Flags to turn optimizations off and debugging on can be set across the project a
 
 
 ---
+[How to compile elsewhere than ``$top-level-psi4-dir/objdir``]: 2_Planning#how-to-compile-elsewhere-than-top-level-psi4-dirobjdir
 ### How to compile elsewhere than ``$top-level-psi4-dir/objdir``
 
 Consider [your options]().
@@ -218,6 +222,7 @@ positional arguments (last):
 
 
 ---
+[How to fix error ``RuntimeError: value for ERI``]: 2_Planning#how-to-fix-error-runtimeerror-value-for-eri
 ### How to fix error ``RuntimeError: value for ERI``
 
 You will need to rebuild the code. Start with a fresh $objdir and adjust ``N`` in ``setup --max-am-eri`` according to [here](2_Planning#how-to-configure-code-to-use-high-angular-momentum-basis-sets)
