@@ -221,3 +221,24 @@ positional arguments (last):
 ###<a name="erroreriam"></a> How to fix error ``RuntimeError: value for ERI``
 
 You will need to rebuild the code. Start with a fresh $objdir and adjust ``N`` in ``setup --max-am-eri`` according to [here](2_Planning#how-to-configure-code-to-use-high-angular-momentum-basis-sets)
+
+
+---
+###<a name="chooseobjdir"></a> How to choose the compilation directory, ``$objdir``
+
+  * ``$top-level-psi4-dir/objdir`` is a good choice
+  * in-source builds (``*.cc`` and ``*.o`` in same directory) are disallowed
+  * builds _outside_ $top-level-psi4-dir are permitted
+
+
+---
+###<a name="doconfigure"></a>How to save configuration settings for a future compilation
+
+Create a file like ``do-configure`` with the ``setup`` command and options _on one line_.
+
+    >>> cd $top-level-psi4-dir
+    >>> vi do-configure
+    ../setup [your compilation configuration options here]
+    >>> chmod u+x do-configure
+    >>> cd $objdir
+    >>> ../do-configure
