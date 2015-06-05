@@ -1,8 +1,23 @@
 
+### <a name="cmakeviasetup"></a> How to use ``setup`` to configure Psi4 and invoke CMake
 
+The frontend to CMake is the Python `setup` script located in ``$top-level-psi4-dir``. This script defines many argparse-style arguments (``setup --help`` for details) and also accepts ``-D`` arguments to forward directly to the CMake call.
 
-Dependencies for Building Core Psi4
------------------------------------
+CMake does a good job scanning your computer to locate libraries, header files, and executables needed for compilation. So it's very possible that from ``$top-level-psi4-dir`` source directory, you can call ``./setup`` without any arguments, and it will generate some appropriate defaults, pass these to CMake, invoke ``cmake``, configure the build, create a build directory, and complete, leaving you to only invoke ``make`` in the new build directory.
+
+Should this happy scenario not come to pass, or if the default build options are not to your taste, use the links within [core dependencies](2_Planning#coredepend) and [add-on dependencies](2_Planning#addondepend) to plan a set of arguments to ``setup`` tailored to your computer. The following topics may also be helpful.
+
+* [How to see what build configuration options are available](2_Planning#setuphelp)
+* [How to compile elsewhere than ``$top-level-psi4-dir/objdir``](2_Planning#setupobjdir)
+* [How to install elsewhere than ``/usr/local/psi4``](2_Planning#setupprefix)
+* [How to compile for debugging](2_Planning#setuptype)
+* [How to configure code to use high angular momentum basis sets](2_Planning#setupmaxameri)
+* [How to set CMake and Preprocessor options through the ``setup`` script](2_Planning#setupd)
+
+---
+### <a name="coredepend"></a> What are the tools and dependencies strictly required for building Psi4
+
+The core Psi4 build requires the software below. Note that CMake and Python can be satisfied through [Conda Psi4dependencies Package](zArchive_Conda#getting-and-using-the-psi4dependencies-package). The configuration script ``setup`` does a good job scanning your computer to locate the libraries, header files, and executables needed 
 
 * [C++ Compiler](9_CXX)
 
@@ -28,6 +43,7 @@ Dependencies for Building Core Psi4
 
 ---
 
+### <a name="addonddpend"></a> 
 Available Add-Ons and their Dependencies
 ----------------------------------------
 
