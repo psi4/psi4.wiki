@@ -475,7 +475,7 @@ In your object directory, examine the contents of file ``setup_command``.
     #  cmake  -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++ -DENABLE_MPI=OFF -DENABLE_SGI_MPT=OFF -DENABLE_OMP=ON -DENABLE_VECTORIZATION=OFF -DENABLE_CSR=OFF -DENABLE_SCALAPACK=OFF -DENABLE_SCALASCA=OFF -DENABLE_UNIT_TESTS=OFF -DENABLE_STATIC_LINKING=OFF -DENABLE_PLUGINS=ON -DENABLE_LIBERD=OFF -DENABLE_JKFACTORY=OFF -DENABLE_GPU_DFCC=OFF -DENABLE_DUMMY_PLUGIN=OFF -DENABLE_PCMSOLVER=OFF -DENABLE_CXX11_SUPPORT=ON -DLIBINT_OPT_AM=5 -DEXECUTABLE_SUFFIX= -DCMAKE_INSTALL_PREFIX=/usr/local/psi4 -DCMAKE_BUILD_TYPE=debug /Users/johndoe/psi4
 
 ---
-### <a name="libintscratch">How to change the scratch location for compiling LibInt and LibDeriv</a>
+### <a name="libintscratch"></a>How to change the scratch location for compiling LibInt and LibDeriv
 [Return to top](#Top)
 
 ATTN: the procedure described in the following paragraph existed with Makefile but seems to have gotten lost in CMake. need to revive?
