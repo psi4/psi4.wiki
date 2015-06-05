@@ -85,55 +85,17 @@ Detailed Instructions
 0. ##### Install
 
    If tests pass, install the code.
-    * [How to run installed Psi4](2_Planning#runfromprefix)
-    * [How to run Psi4 from the compilation directory](2_Planning#runfromobjdir)
 
     ```
     >>> make install
     ```
+    * [How to run installed Psi4](2_Planning#runfromprefix)
+    * [How to run Psi4 from the compilation directory](2_Planning#runfromobjdir)
+
+---
 
 
 
-B. Configuration and Compilation
-
-   Make an object directory in which you can compile the code ::
-
-      >>> mkdir obj
-
-   Next you need to configure the code. Find a configuration
-   :ref:`option line <sec:install_III_1_configurelines>` or combination of
-   configuration options at :ref:`Section III(1)A <sec:install_III_1_A>`.
-
-   * Either, use the line directly::
-
-        >>> cd obj
-        >>> ../setup [your compilation configuration options here]
-
-
-   Compile the code, run the tests, and (if tests pass) install it. ::
-
-      >>> make -j`getconf _NPROCESSORS_ONLN`
-      >>> ctest -j`getconf _NPROCESSORS_ONLN`
-      >>> make install
-
-That's it!  The details about final user configuration are given below in 
-:ref:`Section III(7) <sec:install_III_7>`.  If something goes wrong, 
-check :ref:`Section VI <sec:install_VI>` about common compilation problems.
-
-
-
-* Step 1: Configuration
-
-  A. General Information about Configuration
-
-
-     In $objdir, run the ``setup`` script found in the $top-level-psi4-dir source
-     directory. This script will scan your system to locate certain libraries,
-     header files, etc. needed for complete compilation. The script accepts a
-     number of options, all of which are listed with ``setup --help``.  
-
-
-     .. _`sec:install_III_1_A`:
 
      Besides ``--prefix``, PSI often needs a few additional options for the
      configure script.  To make it easy to recompile later (especially if
