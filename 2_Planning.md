@@ -1,12 +1,10 @@
 
 
+0. [[sdfs|2_Planning#how-to-configure-code-to-use-high-angular-momentum-basis-sets]]
+0. [setup-help][]
 
-
-#### How to fix ``RuntimeError: value for ERI`` error
-
-You will need to rebuild the code. Start with a fresh $objdir and adjust ``N`` in ``setup --max-am-eri`` according to [here](2_Planning#how-to-configure-code-to-use-high-angular-momentum-basis-sets)
-
-
+sdlkfjls [Google][] slkjls
+[Google]: http://google.com/
 
 Dependencies for Building Core Psi4
 -----------------------------------
@@ -105,6 +103,7 @@ The LibInt integral code handles arbitrary order angular momentum, but compiling
     ```
 
 ---
+[setup-help]: 2_Planning#how-to-see-what-build-configuration-options-are-available
 ### How to see what build configuration options are available
 
 Run ``./setup --help`` to get the summary below (ca. June 2015) and more.
@@ -236,3 +235,8 @@ Consider [your options]().
 positional arguments (last):
     OBJDIR              build directory [default: /Users/johndoe/psi4/objdir]
     ```
+
+---
+### How to fix error ``RuntimeError: value for ERI``
+
+You will need to rebuild the code. Start with a fresh $objdir and adjust ``N`` in ``setup --max-am-eri`` according to [here](2_Planning#how-to-configure-code-to-use-high-angular-momentum-basis-sets)
