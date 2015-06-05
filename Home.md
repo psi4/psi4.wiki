@@ -14,6 +14,7 @@ Acquiring, Configuring, Compiling, Testing, and Installing Psi4
    0. [How to interact with Psi3](1_Obtaining#psi3sourceforge)
 
 ---
+0. [How to get and use the conda ``Psi4dependencies`` package](zArchive_Conda#getting-and-using-the-psi4dependencies-package)
 0. [How to obtain a Fortran compiler for Mac without Fink, MacPorts, or Homebrew](9_Fortran#macgfortran)
 0. [How to obtain C and C++ compilers for Mac without Fink, MacPorts, or Homebrew](9_CXX#macxcode)
 0. [How to choose the compilation directory, ``$objdir``](2_Planning#chooseobjdir)
@@ -37,7 +38,6 @@ Maintaining the Repository
 --------------------------
 
 0. [How to switch ``origin`` between git remotes (ordinary git info)](zArchive_GitObtaining#obtaining-psi4-from-github)
-* [How to get and use the conda ``Psi4dependencies`` package](zArchive_Conda#getting-and-using-the-psi4dependencies-package)
 * [Long one-page introduction to ``git``(ordinary git info)](zArchive_GitTutorialLong)
 * [How to set up ``conda`` to build a Psi4 binary](zArchive_Conda#building-the-binary)
 * [How to ``cherry-pick`` a commit from master into a branch (ordinary git info)](zArchive_GitBranches#remote-branches)
