@@ -61,7 +61,7 @@ In Psi4, a Fortran compiler is only a formality for core features but may be req
 
 * #####<a name="fortranflags"></a> How to set Fortran compiler flags for the whole project and plugins
 
-  0. specifying the build type `--type=[{release,debug,profile}]` sets some sensible defaults (defined in [``$top-level-psi4-dir/cmake/compilers/FortranFlags.cmake`](../../blob/master/setup)) for the three cases.  The default flags are defined in the files `CXXFlags.cmake`, `CFlags.cmake` and `FortranFlags.cmake` in `cmake/compilers`
+  0. specifying the build type `--type=[{release,debug,profile}]` sets some sensible defaults (defined in [``$top-level-psi4-dir/cmake/compilers/FortranFlags.cmake`](../blob/master/cmake/compilers/FortranFlags.cmake)) for the three cases.  The default flags are defined in the files `CXXFlags.cmake`, `CFlags.cmake` and `FortranFlags.cmake` in `cmake/compilers`
 
   0. by specifying the build type and some extra flags using `--extra-cc-flags`, ...
   0. completely bypass defaults and define your own compiler flags. Use the options `--custom-cc-flags`, ...
