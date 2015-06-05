@@ -51,18 +51,13 @@ In Psi4, a Fortran compiler is only a formality for core features but may be req
 
 * Dependency Status: Required (except for Mac OS X)
 
-* Approved compilers: ``gfortran`` (GNU), ``ifort`` (Intel)
-
-* (the F95 compiler ``gfortran`` with gcc-4.X will work)
-
 * When the value of ``--extra-fc-flags`` is appended to the default flags, no checks are performed for compatibility with the defaults.
 
 * When the value of ``--custom-fc-flags`` replaces the default flags, no checks are performed for suitability.
 
+* #####<a name="approvedfc"></a> What Fortran compilers are approved
 
-
-
-
+  On Linux and Mac, ``gfortran`` (GNU, with gcc-4.X) and  ``ifort`` (Intel) work nicely.
 
 * Packages to install for specific OS or package managers:
 
