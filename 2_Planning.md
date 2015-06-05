@@ -13,6 +13,7 @@ Should this happy scenario not come to pass, or if the default build options are
 * [How to compile for debugging](2_Planning#setuptype)
 * [How to configure code to use high angular momentum basis sets](2_Planning#setupmaxameri)
 * [How to set CMake and Preprocessor options through the ``setup`` script](2_Planning#setupd)
+* [How to set up a profiling build](2_Planning#profiling)
 
 ---
 ### <a name="coredepend"></a> What are the tools and dependencies strictly required for building Psi4
