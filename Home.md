@@ -14,7 +14,9 @@ Acquiring, Configuring, Compiling, Testing, and Installing Psi4
    0. [How to interact with Psi3](1_Obtaining#psi3sourceforge)
 
 0. [How to obtain Psi4: start with find-the-code quiz, end in ``$top-level-psi4-dir``](1_Obtaining#obtainpsi4)
-
+0. [How to use ``setup`` to configure Psi4 and invoke CMake](2_Planning#cmakeviasetup)
+0. [What are the tools and dependencies strictly required for building Psi4](2_Planning#coredepend)
+0. [What are the add-on capabilities for Psi4 and what are their dependencies](2_Planning#addondepend)
 
 ---
 0. [How to get and use the conda ``Psi4dependencies`` package](zArchive_Conda#getting-and-using-the-psi4dependencies-package)
