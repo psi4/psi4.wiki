@@ -62,7 +62,7 @@ Notes and FAQ
 -------------
 
 
-###<a name="link">setupmaxameri</a> How to configure code to use high angular momentum basis sets
+###<a name="setupmaxameri"></a> How to configure code to use high angular momentum basis sets
 
 The LibInt integral code handles arbitrary order angular momentum, but compiling that is prohibitive. The default of ``5`` is generally good. ``6`` has met all of a research group's needs for years. ``4`` is handy for quickly testing other parts of the build.
 
@@ -90,7 +90,7 @@ The LibInt integral code handles arbitrary order angular momentum, but compiling
 
 
 ---
-###<a name="link">setuphelp</a> How to see what build configuration options are available
+###<a name="setuphelp"></a> How to see what build configuration options are available
 
 Run ``./setup --help`` to get the summary below (ca. June 2015) and more.
 
@@ -120,7 +120,7 @@ Run ``./setup --help`` to get the summary below (ca. June 2015) and more.
 
 
 ---
-###<a name="link">setupd</a> How to set CMake and Preprocessor options through the ``setup`` script
+###<a name="setupd"></a> How to set CMake and Preprocessor options through the ``setup`` script
 
 CMake can always be invoked directly to build Psi4 [](see active cmake). But more often you have a working ``setup`` configuration and just need to convey a couple CMake or Preprocessor variables.
 
@@ -149,7 +149,7 @@ CMake can always be invoked directly to build Psi4 [](see active cmake). But mor
 
 
 ---
-###<a name="link">setupprefix</a> How to install elsewhere than ``/usr/local/psi4``
+###<a name="setupprefix"></a> How to install elsewhere than ``/usr/local/psi4``
 
 Unless using the conda package, which is relocatable, the installation directory must be specified with configuration flag ``--prefix`` before compiling.
 
@@ -174,7 +174,7 @@ Unless using the conda package, which is relocatable, the installation directory
 
 
 ---
-###<a name="link">setuptype</a> How to compile for debugging
+###<a name="setuptype"></a> How to compile for debugging
 
 Flags to turn optimizations off and debugging on can be set across the project and plugins with configuration flag ``--type`` before compiling.
 
@@ -199,7 +199,7 @@ Flags to turn optimizations off and debugging on can be set across the project a
 
 
 ---
-###<a name="link">setupobjdir</a> How to compile elsewhere than ``$top-level-psi4-dir/objdir``
+###<a name="setupobjdir"></a> How to compile elsewhere than ``$top-level-psi4-dir/objdir``
 
 Consider [your options]().
 
@@ -218,6 +218,6 @@ positional arguments (last):
 
 
 ---
-###<a name="link">erroreriam</a> How to fix error ``RuntimeError: value for ERI``
+###<a name="erroreriam"></a> How to fix error ``RuntimeError: value for ERI``
 
 You will need to rebuild the code. Start with a fresh $objdir and adjust ``N`` in ``setup --max-am-eri`` according to [here](2_Planning#how-to-configure-code-to-use-high-angular-momentum-basis-sets)
