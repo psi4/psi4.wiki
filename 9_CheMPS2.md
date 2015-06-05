@@ -59,7 +59,7 @@ In Psi4, [CheMPS2](https://github.com/SebastianWouters/CheMPS2) is a library tha
 
     ```
     -DENABLE_CHEMPS2=ON         - enable CheMPS2 (OFF to disable)
-    -DCHEMPS2_ROOT={0}          - Preferred CheMPS2 directory
+    -DCHEMPS2_ROOT=PATH         - Preferred CheMPS2 directory
 ```
 
 * #####Relevant Preprocessor Options:
