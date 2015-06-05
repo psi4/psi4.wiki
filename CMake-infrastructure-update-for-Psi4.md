@@ -1,19 +1,8 @@
 This page summarizes the latest infrastructure updates for CMake support in Psi4.
 
-
 ## How to help CMake find libraries
 
-
-
 In general, if you have a library in an esoteric location on your machine, you have to help CMake by passing the appropriate hint variables. This can be done either by using the appropriate `setup` script options, by exporting environment variables or by appending `-DPATH_TO_THIS=/path/to/this -DPATH_TO_THAT=/path/to/that` options to the `setup` script invocation.
-
-## Compiler flags
-
-There are three ways of setting compiler flags for the whole project and the plugins:
-
-1. by specifying the build type `--type=[{release,debug,profile}]` or `-DCMAKE_BUILD_TYPE={Release,Debug,Profile}`. This sets some sensible defaults for the three cases. Only profiling with `gprof` is currently supported. A profiling build type is just a release build type with the addition of the flags for linking against `gprof`. The default flags are defined in the files `CXXFlags.cmake`, `CFlags.cmake` and `FortranFlags.cmake` in `cmake/compilers`
-2. by specifying the build type and some extra flags using `--extra-cc-flags`, ...
-3. completely bypass defaults and define your own compiler flags. Use the options `--custom-cc-flags`, ...
 
 ## C++11
 
