@@ -5,13 +5,13 @@ This wiki documents the build process for Psi4 and also serves as a developers' 
 Acquiring, Configuring, Compiling, Testing, and Installing Psi4
 ---------------------------------------------------------------
  
-0. [How to get ahold of Psi](1_Obtaining#find-the-code-quiz)
-   0. [How to interact with a conda binary](1_Obtaining#conda-binary)
-   0. [How to interact with a source tarball](1_Obtaining#tarball-from-public-github-repository)
-   0. [How to interact with a source repository](1_Obtaining#clone-from-public-github-repository)
-   0. [How to interact with a source fork](1_Obtaining#fork-from-public-github-repository)
-   0. [How to interact with a private source fork](1_Obtaining#fork-from-private-mirror-github-repository)
-   0. [How to interact with Psi3](1_Obtaining#psi3-from-sourceforge)
+0. [How to get ahold of Psi](1_Obtaining#quiz)
+   0. [How to interact with a conda binary](1_Obtaining#condabinary)
+   0. [How to interact with a source tarball](1_Obtaining#tarballpsi4public)
+   0. [How to interact with a source repository](1_Obtaining#clonepsi4public)
+   0. [How to interact with a source fork](1_Obtaining#forkpsi4public)
+   0. [How to interact with a private source fork](1_Obtaining#forkpsi4private)
+   0. [How to interact with Psi3](1_Obtaining#psi3sourceforge)
 
 ---
 
