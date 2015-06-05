@@ -42,16 +42,6 @@ B. Configuration and Compilation
         >>> cd obj
         >>> ../setup [your compilation configuration options here]
 
-###<a name="doconfigure"></a>How to save configuration settings for a future compilation
-
-Create a file like ``do-configure`` with the ``setup`` command and options _on one line_.
-
-    >>> cd $top-level-psi4-dir
-    >>> vi do-configure
-    ../setup [your compilation configuration options here]
-    >>> chmod u+x do-configure
-    >>> cd $objdir
-    >>> ../do-configure
 
    Compile the code, run the tests, and (if tests pass) install it. ::
 
@@ -64,12 +54,6 @@ That's it!  The details about final user configuration are given below in
 check :ref:`Section VI <sec:install_VI>` about common compilation problems.
 
 
-
-###<a name="chooseobjdir"></a> How to choose the compilation directory, ``$objdir``
-
-  * ``$top-level-psi4-dir/objdir`` is a good choice
-  * in-source builds (``*.cc`` and ``*.o`` in same directory) are disallowed
-  * builds _outside_ $top-level-psi4-dir are permitted
 
 * Step 1: Configuration
 
@@ -129,13 +113,6 @@ check :ref:`Section VI <sec:install_VI>` about common compilation problems.
 
      * Compiling for Mac
 
-###<a name="macxcode"></a> How to obtain C and C++ compilers for Mac without Fink, MacPorts, or Homebrew
-
-  The easiest compiler to get is ``clang`` which is a drop-in replacement for ``gcc`` and ``g++``. Just install XCode.
-
-###<a name="macgfortran"></a> How to obtain a Fortran compiler for Mac without Fink, MacPorts, or Homebrew
-
-  Xcode does not provide a Fortran compiler. Although a Fortran compiler is not required for Psi4, a broken one can prevent correct configuration. Do not download the latest version of GFortran from the HPC website; this is unlikely to be compatible with your version of GCC. Instead, you should run ``gcc -v`` to find out what version of GCC you're using, and then download the corresponding GFortran from <http://r.research.att.com/tools/>.  If you configure Psi on a Mac without any Fortran compiler it will set itself up correctly, so this is only necessary if you want a Fortran compiler for other purposes. 
 
 
 
