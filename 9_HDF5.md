@@ -45,6 +45,6 @@ In Psi4, [HDF5](www.hdfgroup.org/HDF5/) is a data and file management library fo
 ---
 ### <a name="notes"></a>Notes
 
-* Dependency Status: Optional for core Psi4
+* Dependency Status: Optional
 
 ---
