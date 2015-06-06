@@ -103,7 +103,7 @@ The Psi4 repository at https://github.com/psi4/psi4public works like [every othe
 
 * ###### Get Updates
 
-  Locally, [update your fork](https://help.github.com/articles/syncing-a-fork/) from the parent repository and store at GitHub.
+  Locally, [update your fork](https://help.github.com/articles/syncing-a-fork/) from the parent repository and store on GitHub at your fork.
 
       # on branch master
       >>> git pull origin master
@@ -113,8 +113,8 @@ The Psi4 repository at https://github.com/psi4/psi4public works like [every othe
 
 * ###### Contribute Back
 
+  Consider [preparing your contribution in a branch](http://blog.jasonmeridth.com/posts/do-not-issue-pull-requests-from-your-master-branch/) then issue a [GitHub pull request](https://help.github.com/articles/creating-a-pull-request/)
 
-https://help.github.com/articles/creating-a-pull-request/
 ---
 
 ### <a name="forkpsi4private"></a>Fork from Private Mirror GitHub Repository
