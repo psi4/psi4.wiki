@@ -52,7 +52,7 @@ In Psi4, [Python](www.python.org) allows the core compiled C++ code to be flexib
 
   The code has been adapted for compatibility with both Python 2 and 3, but the latter isn't tested much. Python 3 may well be broken at any given time. Let the developers know, and we'll fix it.
 
-* CMake Python detection is shaky on the key point of finding a **matching** Python interpreter and library. Due to particular problems with this in CMake 2.8, we require CMake 3.0 as minimum version. Even the latest CMake 3.1.0 release candidate can lead to unmatching interpreter/libraries found. So [``FindPythonLibs.cmake``](../blob/master/cmake/FindPythonLibs.cmake) includes some macros that explicitly force searches for libraries and headers in directories suggested by the interpreter.
+* CMake Python detection is shaky on the key point of finding a **matching** Python interpreter and library. Due to particular problems with this in CMake 2.8, we require CMake 3.0 as minimum version. Even the latest CMake 3.1.0 release candidate can lead to unmatching interpreter/libraries found. So [``ConfigPython.cmake``](../blob/master/cmake/ConfigPython.cmake) includes some macros that explicitly force searches for libraries and headers in directories suggested by the interpreter.
 
 * Errors can occur at runtime if the active python interpreter in your shell does not correspond with the python library Psi4 is compiled against. Compare the interpreter (``which python``) and the runtime library (``ldd psi4``), and adjust your shell if they don't look to match.
 
