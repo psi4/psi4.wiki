@@ -43,47 +43,60 @@ Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for
 
   * Just give me a repository to commit to directly. Preferably, [Goto Clone-from-GitHub](#clonepsi4public); otherwise [Goto Clone-from-GitHub-Private](#clonepsi4private)
 
----
 
+---
 ### <a name="condabinary"></a>Conda Binary
-[Return to top](#Top)
 
-######Get Initially######
-Follow [instructions](http://sirius.chem.vt.edu/psi4manual/master/conda.html#quick-installation) for download and installation of both conda and Psi4. Key command as follows.
+* ##### Get Initially
 
-    >>> conda install -c https://conda.binstar.org/psi4 psi4
+  Follow [instructions](http://sirius.chem.vt.edu/psi4manual/master/conda.html#quick-installation) for download and installation of both conda and Psi4. Key command as follows.
 
-######Build######
-Not applicable as binary is pre-built.
+  ```bash
+>>> conda install -c https://conda.binstar.org/psi4 psi4
+  ```
 
-######Get Updates######
-    >>> conda update psi4
+* ##### Build
 
-######Contribute Back######
-Not applicable as not under git control.
+  Not applicable as binary is pre-built.
+
+* ##### Get Updates
+
+  ```bash
+>>> conda update psi4
+  ```
+
+* ##### Contribute Back
+
+  Not applicable as not under git control.
+
 
 ---
-
 ### <a name="clonepsi4public"></a>Clone from Public GitHub Repository
-[Return to top](#Top)
 
-######Get Initially######
-The Psi4 repository at https://github.com/psi4/psi4public works like [every other GitHub repo](https://help.github.com/articles/which-remote-url-should-i-use/). Locally, clone as below.
+* ##### Get Initially
 
-    # use https or ssh
-    >>> git clone https://github.com/psi4/psi4public.git
-    >>> cd psi4public
-    # this is your $top-level-psi4-dir
+  The Psi4 repository at https://github.com/psi4/psi4public works like [every other GitHub repo](https://help.github.com/articles/which-remote-url-should-i-use/). Locally, clone as below.
 
-######Build######
-######Get Updates######
-    # on branch master
-    >>> git pull origin master
+  ```bash
+# use https or ssh
+>>> git clone https://github.com/psi4/psi4public.git
+>>> cd psi4public
+# this is your $top-level-psi4-dir
+  ```
 
-######Contribute Back######
+* ##### Build
+
+* ##### Get Updates
+
+  ```bash
+# on branch master
+>>> git pull origin master
+  ```
+
+* ##### Contribute Back
+
 
 ---
-
 ### <a name="forkpsi4public"></a>Fork from Public GitHub Repository
 
 * ##### Get Initially
@@ -160,53 +173,57 @@ The Psi4 repository at https://github.com/psi4/psi4public works like [every othe
 
   Consider [preparing your contribution in a branch](http://blog.jasonmeridth.com/posts/do-not-issue-pull-requests-from-your-master-branch/) then issue a [GitHub pull request](https://help.github.com/articles/creating-a-pull-request/)
 
----
 
+---
 ### <a name="tarballpsi4public"></a>Tarball from Public GitHub Repository
-[Return to top](#Top)
 
-######Get Initially######
-From the Psi4 repository at https://github.com/psi4/psi4public, hit the "Download ZIP" button. Locally, unpack as below.
+* ##### Get Initially
 
-    >>> unzip psi4public-master.zip
-    >>> cd psi4public-master
-    # this is your $top-level-psi4-dir
+  From the Psi4 repository at https://github.com/psi4/psi4public, hit the "Download ZIP" button. Locally, unpack as below.
 
-######Build######
+  ```bash
+>>> unzip psi4public-master.zip
+>>> cd psi4public-master
+# this is your $top-level-psi4-dir
+  ```
 
-######Get Updates######
-Download new tarball and rebuild.
+* ##### Build
 
-######Contribute Back######
-Not applicable as source not under git control.
+* ##### Get Updates
+
+  Download new tarball and rebuild.
+
+* ##### Contribute Back
+
+  Not applicable as source not under git control.
+
 
 ---
-
 ### <a name="Psi3-from-SourceForge"></a>Psi3 from SourceForge
-[Return to top](#Top)
 
-######Get Initially######
-A tarball of the most recent version (c.2009) of Psi3 (3.4.0) is available from [SourceForge](http://sourceforge.net/projects/psicode/files/psi/3.4.0/)
+* ##### Get Initially
 
-######Build######
-Follow the  ``INSTALL`` file that comes with the distribution. An old computer is probably handy for generating a working executable.
+  A tarball of the most recent version (c.2009) of Psi3 (3.4.0) is available from [SourceForge](http://sourceforge.net/projects/psicode/files/psi/3.4.0/)
 
-######Get Updates######
-Updates are not forthcoming.
+* ##### Build
 
-######Contribute Back######
-This code is not under any development.
+  Follow the  ``INSTALL`` file that comes with the distribution. An old computer is probably handy for generating a working executable.
+
+* ##### Get Updates
+
+  Updates are not forthcoming.
+
+* ##### Contribute Back
+
+  This code is not under any development.
 
 ---
-
 <!--
 ### <a name="dummy"></a>Dummy
-[Return to top](#Top)
 
-######Get Initially######
-######Build######
-######Get Updates######
-######Contribute Back######
+* ##### Get Initially
+* ##### Build
+* ##### Get Updates
+* ##### Contribute Back
 
----
 -->
