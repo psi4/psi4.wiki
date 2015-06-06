@@ -84,35 +84,36 @@ The Psi4 repository at https://github.com/psi4/psi4public works like [every othe
 ---
 
 ### <a name="forkpsi4public"></a>Fork from Public GitHub Repository
-[Return to top](#Top)
 
-#####Get Initially######
-Go to https://github.com/psi4/psi4public, and hit the [Fork](https://help.github.com/articles/fork-a-repo/) button to store a Psi4 repository in your GitHub account. Locally, proceed to clone:
+* ###### Get Initially
+  Go to https://github.com/psi4/psi4public, and hit the [Fork](https://help.github.com/articles/fork-a-repo/) button to store a Psi4 repository in your GitHub account. Locally, proceed to clone:
 
-    # replace johndoe
-    # use https or ssh
-    >>> git clone https://github.com/johndoe/psi4public.git
-    >>> cd psi4public
-    # this is your $top-level-psi4-dir
+      # replace johndoe
+      # use https or ssh
+      >>> git clone https://github.com/johndoe/psi4public.git
+      >>> cd psi4public
+      # this is your $top-level-psi4-dir
 
-[Set up a connection](https://help.github.com/articles/configuring-a-remote-for-a-fork/) between your forked repository and the parent repository.
+  [Set up a connection](https://help.github.com/articles/configuring-a-remote-for-a-fork/) between your forked repository and the parent repository.
 
-    >>> git remote add upstream https://github.com/psi4/psi4public.git
+      >>> git remote add upstream https://github.com/psi4/psi4public.git
 
-#####Build
+* ###### Build
 
-#####Get Updates
+* ###### Get Updates
 
-Locally, [update your fork](https://help.github.com/articles/syncing-a-fork/) from the parent repository and store at GitHub.
+  Locally, [update your fork](https://help.github.com/articles/syncing-a-fork/) from the parent repository and store at GitHub.
 
-    # on branch master
-    >>> git pull origin master
-    >>> git fetch upstream
-    >>> git merge upstream/master
-    >>> git push origin master
+      # on branch master
+      >>> git pull origin master
+      >>> git fetch upstream
+      >>> git merge upstream/master
+      >>> git push origin master
 
-#####Contribute Back
+* ###### Contribute Back
 
+
+https://help.github.com/articles/creating-a-pull-request/
 ---
 
 ### <a name="forkpsi4private"></a>Fork from Private Mirror GitHub Repository
