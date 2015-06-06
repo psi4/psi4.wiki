@@ -13,7 +13,6 @@ Let's suppose we have a copy of the public repository, checked out using ::
 
 We can set up access to the private repository (assuming the user has been added as a collaborator) using the following (the ``--tags`` bit pulls tags from the remote::
 
-    git remote add priv https://github.com/psi4/psi4.git
     git remote add --tags priv https://github.com/psi4/psi4.git
 
 Now we can check what repositories we have access to using ::
