@@ -36,11 +36,11 @@ Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for
 
 * I really like parentheses and/or DBOC, so I want Psi3. [Goto Psi3-from-SourceForge](#psi3sourceforge).
 
-* I have my Psi4 [commit bit](http://en.wikipedia.org/wiki/Committer), yet I'm still taking this quiz.
+* I am a core Psi4 developer, yet I'm still taking this quiz.
 
   * I have minions whose Psi4 development work I want to supervise through this repository instance. Preferably, [Goto Fork-from-GitHub](#forkpsi4public); otherwise [Goto Fork-from-GitHub-Private](#forkpsi4private)
 
-  * Just give me a repository to commit to, unencumbered by pull requests, forks, or other cutlery. Preferably, [Goto Clone-from-GitHub](#clonepsi4public); otherwise [Goto Clone-from-GitHub-Private](#clonepsi4private)
+  * Just give me a repository to commit to directly. Preferably, [Goto Clone-from-GitHub](#clonepsi4public); otherwise [Goto Clone-from-GitHub-Private](#clonepsi4private)
 
 ---
 
