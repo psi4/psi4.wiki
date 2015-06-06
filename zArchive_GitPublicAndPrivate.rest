@@ -11,9 +11,10 @@ Let's suppose we have a copy of the public repository, checked out using ::
 
 (If you are using ssh logins instead of https you would replace every instance of https://github.com/ in this document with git@github.com:).
 
-We can set up access to the private repository (assuming the user has been added as a collaborator) using ::
+We can set up access to the private repository (assuming the user has been added as a collaborator) using the following (the ``--tags`` bit pulls tags from the remote::
 
-   git remote add priv https://github.com/psi4/psi4.git
+    git remote add priv https://github.com/psi4/psi4.git
+    git remote add --tags priv https://github.com/psi4/psi4.git
 
 Now we can check what repositories we have access to using ::
 
@@ -43,9 +44,10 @@ Now everything is set up for us to access both repositories.
 
 Synchronizing the Repositories
 ------------------------------
-First, if you've made any changes, make sure to commit those ::
+First, if you've made any changes, make sure to commit those. And if you're adding a tag, do it now ::
 
    git commit
+   git tag -a 0.2 -m 'CheMPS2 and setup improvements'
 
 Then, you can synchronize the repositories just by pulling over any changes from both of them, and then pushing the changes back to both of them ("double-pull, double-push").  You must make sure to do this *only for the master branch*.  ::
 
@@ -53,5 +55,7 @@ Then, you can synchronize the repositories just by pulling over any changes from
    git pull priv master
    git push pub master
    git push priv master
+   git push pub 0.2
+   git push priv 0.2
 
 
