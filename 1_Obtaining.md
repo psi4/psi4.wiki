@@ -4,9 +4,10 @@ Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for
 
 0. [Conda Binary](#condabinary)
 0. [Tarball from Public GitHub Repository](#tarballpsi4public)
-0. [Clone from Public GitHub Repository](#clonepsi4public)
+0. [Clone from Public GitHub Repository](#clonepsi4public) (_read-only_ unless core developer)
 0. [Fork from Public GitHub Repository](#forkpsi4public)
-0. [Fork from Private Mirror GitHub Repository](#forkpsi4private)
+0. [Fork from Private Mirror GitHub Repository](#forkpsi4private) (with permission)
+0. [Clone from Private Mirror GitHub Repository](#clonepsi4private) (core developers only)
 0. [Psi3 from SourceForge](#psi3sourceforge)
 
 ---
