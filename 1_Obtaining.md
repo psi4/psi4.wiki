@@ -86,6 +86,8 @@ Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for
 
 * ##### Build
 
+  TODO
+
 * ##### Get Updates
 
   ```bash
@@ -94,6 +96,28 @@ Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for
   ```
 
 * ##### Contribute Back
+
+  TODO
+
+
+---
+### <a name="clonepsi4private"></a>Clone from Private Mirror GitHub Repository
+
+* ##### Get Initially
+
+  TODO
+
+* ##### Build
+
+  TODO
+
+* ##### Get Updates
+
+  TODO
+
+* ##### Contribute Back
+
+  TODO
 
 
 ---
@@ -117,6 +141,8 @@ Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for
   ```
 
 * ##### Build
+
+  TODO
 
 * ##### Get Updates
 
@@ -157,6 +183,9 @@ Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for
   ```
 
 * ##### Build
+
+  TODO
+
 * ##### Get Updates
 
   Locally, [update your fork](https://help.github.com/articles/syncing-a-fork/) from the parent repository and store on GitHub at your fork.
@@ -189,6 +218,8 @@ Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for
 
 * ##### Build
 
+  TODO
+
 * ##### Get Updates
 
   Download new tarball and rebuild.
@@ -217,13 +248,25 @@ Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for
 
   This code is not under any development.
 
----
+
 <!--
+---
 ### <a name="dummy"></a>Dummy
 
 * ##### Get Initially
+
+  TODO
+
 * ##### Build
+
+  TODO
+
 * ##### Get Updates
+
+  TODO
+
 * ##### Contribute Back
+
+  TODO
 
 -->
