@@ -45,6 +45,6 @@ In Psi4, [Zlib](http://www.zlib.net/) is a handy data compression/decompression 
 ---
 ### <a name="notes"></a>Notes
 
-* Dependency Status: Optional for core Psi4
+* Dependency Status: Optional
 
 ---
