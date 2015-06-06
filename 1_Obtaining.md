@@ -36,11 +36,11 @@ Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for
 
 * I really like parentheses and/or DBOC, so I want Psi3. [Goto Psi3-from-SourceForge](#psi3sourceforge).
 
-plugin system
-version control status
-get the code
-get updates
-contribute back
+* I have my Psi4 [commit bit](http://en.wikipedia.org/wiki/Committer), yet I'm still taking this quiz.
+
+  * I have minions whose Psi4 development work I want to supervise through this repository instance. Preferably, [Goto Fork-from-GitHub](#forkpsi4public); otherwise [Goto Fork-from-GitHub-Private](#forkpsi4private)
+
+  * Just give me a repository to commit to, unencumbered by pull requests, forks, or other cutlery. Preferably, [Goto Clone-from-GitHub](#clonepsi4public); otherwise [Goto Clone-from-GitHub-Private](#clonepsi4private)
 
 ---
 
@@ -76,6 +76,9 @@ The Psi4 repository at https://github.com/psi4/psi4public works like [every othe
 
 ######Build######
 ######Get Updates######
+    # on branch master
+    >>> git pull origin master
+
 ######Contribute Back######
 
 ---
@@ -83,7 +86,7 @@ The Psi4 repository at https://github.com/psi4/psi4public works like [every othe
 ### <a name="forkpsi4public"></a>Fork from Public GitHub Repository
 [Return to top](#Top)
 
-######Get Initially######
+#####Get Initially######
 Go to https://github.com/psi4/psi4public, and hit the [Fork](https://help.github.com/articles/fork-a-repo/) button to store a Psi4 repository in your GitHub account. Locally, proceed to clone:
 
     # replace johndoe
@@ -92,9 +95,23 @@ Go to https://github.com/psi4/psi4public, and hit the [Fork](https://help.github
     >>> cd psi4public
     # this is your $top-level-psi4-dir
 
-######Build######
-######Get Updates######
-######Contribute Back######
+[Set up a connection](https://help.github.com/articles/configuring-a-remote-for-a-fork/) between your forked repository and the parent repository.
+
+    >>> git remote add upstream https://github.com/psi4/psi4public.git
+
+#####Build
+
+#####Get Updates
+
+Locally, [update your fork](https://help.github.com/articles/syncing-a-fork/) from the parent repository and store at GitHub.
+
+    # on branch master
+    >>> git pull origin master
+    >>> git fetch upstream
+    >>> git merge upstream/master
+    >>> git push origin master
+
+#####Contribute Back
 
 ---
 
