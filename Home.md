@@ -19,8 +19,10 @@ Acquiring, Configuring, Compiling, Testing, and Installing Psi4
 0. [How to set Fortran compiler flags for the whole project and plugins](9_Fortran#fortranflags)
 0. [What C and C++ compilers are approved](9_CXX#approvedcxx)
 0. [How to set C and C++ compiler flags for the whole project and plugins](9_CXX#cxxflags)
-
-
+0. [What are the requirements for pre-built Boost libraries](9_Boost#prebuiltboost)
+0. [What are known contraindicated Intel MKL versions](9_BlasLapack#badmkl)
+0. [What are known contraindicated Intel ``icpc`` versions](9_CXX#badicpc)
+0. [What is the Python 3 status of Psi4](9_Python#python3)
 0. [How to obtain Psi4: start with find-the-code quiz, end in ``$top-level-psi4-dir``](1_Obtaining#obtainpsi4)
 0. [How to use ``setup`` to configure Psi4 and invoke CMake](2_Planning#cmakeviasetup)
 0. [What are the tools and dependencies strictly required for building Psi4](2_Planning#coredepend)
