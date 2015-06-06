@@ -118,9 +118,8 @@ The Psi4 repository at https://github.com/psi4/psi4public works like [every othe
 ---
 
 ### <a name="forkpsi4private"></a>Fork from Private Mirror GitHub Repository
-[Return to top](#Top)
 
-######Get Initially######
+##### Get Initially
 E-mail a [Professor-in-charge](http://psicode.org/developers.php) with your situation and your GitHub username to arrange collaborator access to the private GitHub repository. After you've received e-mail from GitHub notifying you've been added to the repo and *are logged in to GitHub*, https://github.com/psi4/psi4 should be accessible. Hit the [Fork](https://help.github.com/articles/fork-a-repo/) button to store a non-public Psi4 repository in your GitHub account without associated fees. Locally, proceed to clone:
 
     # replace johndoe
@@ -129,9 +128,24 @@ E-mail a [Professor-in-charge](http://psicode.org/developers.php) with your situ
     >>> cd psi4
     # this is your top-level-psi4-dir
 
-######Build######
-######Get Updates######
-######Contribute Back######
+[Set up a connection](https://help.github.com/articles/configuring-a-remote-for-a-fork/) between your forked repository and the parent repository.
+
+    >>> git remote add upstream https://github.com/psi4/psi4.git
+
+##### Build
+##### Get Updates
+
+Locally, [update your fork](https://help.github.com/articles/syncing-a-fork/) from the parent repository and store on GitHub at your fork.
+
+    # on branch master
+    >>> git pull origin master
+    >>> git fetch upstream
+    >>> git merge upstream/master
+    >>> git push origin master
+
+##### Contribute Back
+
+Consider [preparing your contribution in a branch](http://blog.jasonmeridth.com/posts/do-not-issue-pull-requests-from-your-master-branch/) then issue a [GitHub pull request](https://help.github.com/articles/creating-a-pull-request/)
 
 ---
 
