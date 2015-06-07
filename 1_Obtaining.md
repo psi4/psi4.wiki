@@ -118,9 +118,7 @@ Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for
 # this is your $top-level-psi4-dir
   ```
 
-* ##### Build
-
-  TODO
+* ##### [Build](3_Building)
 
 * ##### Get Updates
 
@@ -160,9 +158,7 @@ Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for
 >>> git remote add upstream https://github.com/psi4/psi4public.git
   ```
 
-* ##### Build
-
-  TODO
+* ##### [Build](3_Building)
 
 * ##### Get Updates
 
@@ -202,9 +198,7 @@ Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for
 >>> git remote add upstream https://github.com/psi4/psi4.git
   ```
 
-* ##### Build
-
-  TODO
+* ##### [Build](3_Building)
 
 * ##### Get Updates
 
@@ -236,9 +230,7 @@ Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for
 # this is your $top-level-psi4-dir
   ```
 
-* ##### Build
-
-  TODO
+* ##### [Build](3_Building)
 
 * ##### Get Updates
 
