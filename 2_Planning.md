@@ -234,7 +234,7 @@ Flags to turn optimizations off and debugging on can be set across the project a
 * ###### Relevant ``setup`` Options:
 
     ```
-positional arguments (last):
+positional arguments:
     OBJDIR              build directory [default: /Users/johndoe/psi4/objdir]
     ```
 
