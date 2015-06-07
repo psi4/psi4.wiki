@@ -57,33 +57,11 @@ In Psi4, BLAS and LAPACK control much of the speed and efficiency of the code si
 
 * Dependency Status: Required
 
-### <a name="setup"></a>Imposing your will upon CMake
-[Return to top](#Top)
+* #####<a name="badmkl"></a> What are known contraindicated Intel MKL versions
 
+  * Errors have been reported with 10 that are fixed by 11
 
-    ```
-  --mkl [{sequential,parallel,cluster}]
-                        pass -mkl=STRING flag to the compiler and linker
-                        [default: None] (default: none)
-  --blas [{auto,builtin,none,/full/path/lib.a}]
-                        specify BLAS library; possible choices are "auto",
-                        "builtin", "none", or full path [default: auto]
-  --lapack [{auto,builtin,none,/full/path/lib.a}]
-                        specify LAPACK library; possible choices are "auto",
-                        "builtin", "none", or full path [default: auto]
-  --extra-math-flags STRING
-                        extra linker flags (usually -Llibdir -llibname type
-                        arguments) [default: None]
-  --accelerate          build using Mac OS X Accelerate Framework [default:
-                        False]
-    ```
 ---
-
-### <a name="setup"></a>Imposing your will upon CMake
-[Return to top](#Top)
-
-## Math libraries
-
 The current math libraries detection system (written by Radovan Bast and Jonas Juselius) probes the system for BLAS/LAPACK implementations. The macros start searching based on the `MATH_ROOT` environment variable. On a system where Intel MKL is installed, this would point to the location of MKL:
 
     # Defines various Intel-related environment variables (MKLROOT included)
@@ -116,10 +94,6 @@ Ideally, the math libraries detection macros should be modified to account for t
 This option overrides any other math option given to the script.
 
 
----
-
-### <a name="recommendations"></a>Recommendations
-[Return to top](#Top)
 
 Much of the speed and efficiency of the Psi4 program depends on the
 corresponding speed and efficiency of the available BLAS and LAPACK libraries
@@ -156,7 +130,6 @@ BLAS and LAPACK recommendations when building Psi4:
     we highly recommend using the latest version. Older versions
     of ACML have been known to cause problems.
 
-.. _`sec:install_IV_3`:
 
 0. Psi4 does not require a Fortran compiler, unless the resident BLAS
     and LAPACK libraries require Fortran-based system libraries.  If you see
@@ -262,13 +235,6 @@ BLAS and LAPACK recommendations when building Psi4:
   (a standard location like /usr/local/lib is easier for PSI to find).
   It is probably helpful to rename the file liblapack.a.
      
-* #####<a name="badmkl"></a> What are known contraindicated Intel MKL versions
-
-  * Errors have been reported with 10 that are fixed by 11
-
-* Rollin ACML
-
-./setup --cmake cmake32 --cc /opt/gcc480/bin/gcc --cxx /opt/gcc480/bin/g++ --fc /opt/gcc480/bin/gfortran --prefix /usr/local/psi4 --python /usr/local/bin/python2.7 -DENABLE_CHEMPS2=OFF --blas=/opt/acml5.1.0/gfortran64_fma4_mp/lib/libacml_mp.a --lapack=/opt/acml5.1.0/gfortran64_fma4_mp/lib/libacml_mp.a --explicit-libs=-lgfortran
 
 
 ---
