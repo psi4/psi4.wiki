@@ -20,12 +20,14 @@
 This section outlines the main steps of configuring, compiling, and
 installing PSI. More detail is given [here](3_Building#builddetailed).
 
-    >>> cd $top-level-psi4-dir
-    >>> ./setup --help
-    >>> ./setup [your compilation configuration options] objdir
-    >>> cd objdir
-    >>> make -j`getconf _NPROCESSORS_ONLN`
-    >>> make install
+```bash
+>>> cd $top-level-psi4-dir
+>>> ./setup --help
+>>> ./setup [your compilation configuration options] objdir
+>>> cd objdir
+>>> make -j`getconf _NPROCESSORS_ONLN`
+>>> make install
+```
 
 ---
 ### <a name="builddetailed"></a> How to build, test, and install Psi4, in detail
@@ -35,8 +37,8 @@ installing PSI. More detail is given [here](3_Building#builddetailed).
    Get ahold of the Psi4 codebase, and navigate to the top level source directory, ``$top-level-psi4-dir``.
     * [How to obtain Psi4: start with find-the-code quiz, end in ``$top-level-psi4-dir``](1_Obtaining#obtainpsi4)
 
-    ```
-    >>> cd $top-level-psi4-dir
+    ```bash
+>>> cd $top-level-psi4-dir
     ```
 
    Choose a compilation directory, hereafter ``$objdir``
@@ -60,31 +62,31 @@ installing PSI. More detail is given [here](3_Building#builddetailed).
 
    Run the configuration script with planned options and directories, as below. It, in turn, invokes CMake which reports on software found or unfound as it scans the computer, then (upon success) creates ``$objdir`` ready for compilation.
 
-    ```
-    >>> ./setup [your compilation configuration options] --prefix $prefix $objdir
+    ```bash
+>>> ./setup [your compilation configuration options] --prefix $prefix $objdir
     ```
 
 0. ##### Compile
 
    Compile the code (optional `-j` triggers parallel compilation).
 
-    ```
-    >>> cd $objdir
-    >>> make -j`getconf _NPROCESSORS_ONLN`
+    ```bash
+>>> cd $objdir
+>>> make -j`getconf _NPROCESSORS_ONLN`
     ```
 
 0. ##### Test
 
-    ```
-    >>> ctest -R
+    ```bash
+>>> ctest
     ```
 
 0. ##### Install
 
    If tests pass, install the code.
 
-    ```
-    >>> make install
+    ```bash
+>>> make install
     ```
     * [How to run installed Psi4](2_Planning#runfromprefix)
     * [How to run Psi4 from the compilation directory](2_Planning#runfromobjdir)
