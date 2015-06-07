@@ -11,9 +11,16 @@ Acquiring, Configuring, Compiling, Testing, and Installing Psi4
    0. [How to interact with a source repository](1_Obtaining#clonepsi4public)
    0. [How to interact with a source fork](1_Obtaining#forkpsi4public)
    0. [How to interact with a private source fork](1_Obtaining#forkpsi4private)
+   0. [How to interact with a private source repository](1_Obtaining#clonepsi4private)
    0. [How to interact with Psi3](1_Obtaining#psi3sourceforge)
+0. [What are the requirements for building Psi4](2_Planning#coredepend)
+0. [sdfs](3_Building#detailbuild)
+
 
 ---
+FAQ
+---
+
 0. [How to set up a profiling build](2_Planning#profiling)
 0. [What Fortran compilers are approved](9_Fortran#approvedfc)
 0. [How to set Fortran compiler flags for the whole project and plugins](9_Fortran#fortranflags)
