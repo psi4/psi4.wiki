@@ -216,16 +216,6 @@ It is suggested to add at least a second label to specify the method tested.
 
 ### Running tests
 
-You can either use `make test` or `ctest`. With `ctest` it is possible to select tests to execute based on regular expressions:
-
-* match tests by name: `ctest -R testname`
-* exclude tests by name: `ctest -E testname`
-* match tests by label: `ctest -L testlabel`
-* exclude tests by label: `ctest -LE testname`
-where `testname` and `testlabel` are regex. You can run tests in parallel with `ctest -jN`
-More information on possible parameters to `ctest` can be obtained with `man ctest` or `ctest --help`
-
-The usual `make` targets for tests (`quicktests`, `longertests` and so on) are no longer available when using CMake, everything in deferred to the labeling mechanism offered by CTest.
 CTest produces the following final report:
 
     97% tests passed, 8 tests failed out of 246
