@@ -25,14 +25,37 @@ In Psi4, BLAS and LAPACK control much of the speed and efficiency of the code si
     ```
 
 ---
+### <a name="setup"></a>Imposing your will upon CMake
 
+* #####Relevant ``setup`` Options:
 
-<a name="Top">
-####Table of Contents
+    ```
+    --mkl [{sequential,parallel,cluster}]
+                          pass -mkl=STRING flag to the compiler and linker
+                          [default: None] (default: none)
+    --blas [{auto,builtin,none,/full/path/lib.a}]
+                          specify BLAS library; possible choices are "auto",
+                          "builtin", "none", or full path [default: auto]
+    --lapack [{auto,builtin,none,/full/path/lib.a}]
+                          specify LAPACK library; possible choices are "auto",
+                          "builtin", "none", or full path [default: auto]
+    --extra-math-flags STRING
+                          extra linker flags (usually -Llibdir -llibname type
+                          arguments) [default: None]
+    --accelerate          build using Mac OS X Accelerate Framework [default:
+                          False]
+    ```
 
-0.
+* #####Relevant ``cmake`` Options:
+
+    ```
+    this is really complicated. worth adding?
+    ```
 
 ---
+### <a name="notes"></a>Notes
+
+* Dependency Status: Required
 
 ### <a name="setup"></a>Imposing your will upon CMake
 [Return to top](#Top)
