@@ -97,7 +97,13 @@ Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for
 
 * ##### Contribute Back
 
-  TODO
+  Not applicable _unless core developer, in which case:_
+
+  ```bash
+# on branch master
+>>> git pull origin master
+>>> git push origin master
+  ```
 
 
 ---
@@ -105,7 +111,14 @@ Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for
 
 * ##### Get Initially
 
-  TODO
+  The Psi4 repository at https://github.com/psi4/psi4 works like [every other GitHub repo](https://help.github.com/articles/which-remote-url-should-i-use/). Locally, clone as below.
+
+  ```bash
+# use https or ssh
+>>> git clone https://github.com/psi4/psi4.git
+>>> cd psi4
+# this is your $top-level-psi4-dir
+  ```
 
 * ##### Build
 
@@ -113,11 +126,20 @@ Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for
 
 * ##### Get Updates
 
-  TODO
+  ```bash
+# on branch master
+>>> git pull origin master
+  ```
 
 * ##### Contribute Back
 
-  TODO
+  Core developers can store private branches at will. Commits to master are eligible for publishing on the public repository.
+
+  ```bash
+# on branch master
+>>> git pull origin master
+>>> git push origin master
+  ```
 
 
 ---
