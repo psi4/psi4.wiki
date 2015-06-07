@@ -77,7 +77,17 @@ Maintaining the Repository
 * [How to understand why git is the way it is: the Git Parable](http://tom.preston-werner.com/2009/05/19/the-git-parable.html)
 
 ---
+<a name="labnotes"></a> LAB, 7 Jun 2015] Notes on revamped Wiki
+---------------------------------------------------------------
 
+* write FAQ rather than paragraph where possible
+  * put question in-line with narrative if appropriate (like the 9_*) pages, otherwise put question at end of 0_FAQ or 2_Planning, or whereever
+  * copy link to *all* questions to Home page
+  * where appropriate to narrative, copy link to question as bullet point
+* zArchive pages have been harvested into FAQ
+* non-numbered, non-zArchive papers haven't been dealt with yet
+
+---
 Un-revamped Pages
 -----------------
 
