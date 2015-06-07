@@ -8,13 +8,13 @@ In Psi4, [PCMSolver](https://github.com/PCMSolver/pcmsolver) is a library that p
 * #####Build PCMSolver with Intel Fortran Compiler
 
     ```
-    setup --pcmsolver --fc ifort
+    setup --pcmsolver on --fc ifort
     ```
 
 * #####Build PCMSolver with GNU Fortran Compiler and Specific zlib
 
     ```
-    setup --pcmsolver --fc gfortran --zlib-dir /path/to/zlib/root
+    setup --pcmsolver on --fc gfortran --zlib-dir /path/to/zlib/root
     ```
 
 ---
@@ -24,7 +24,7 @@ In Psi4, [PCMSolver](https://github.com/PCMSolver/pcmsolver) is a library that p
 * #####Relevant ``setup`` Options:
 
     ```
-    --pcmsolver                 Enable PCMSolver [default: False]
+    --pcmsolver {on,off}        Enable PCMSolver [default: off]
     ```
 
 * #####Relevant ``cmake`` Options:
