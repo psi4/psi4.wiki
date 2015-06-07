@@ -20,7 +20,9 @@ Acquiring, Configuring, Compiling, Testing, and Installing Psi4
 ---
 FAQ
 ---
-
+0. [How to see ``ctest`` testing errors](4_Testing#testsoutput)
+0. [How to run a subset of tests](4_Testing#subsettests)
+0. [How to run a minute's worth of tests](4_Testing#minutetests)
 0. [How to build and install Psi4, the compact version](3_Building#buildquick)
 0. [How to build, test, and install Psi4, in detail](3_Building#builddetailed)
 0. [How to set up a profiling build](2_Planning#profiling)
