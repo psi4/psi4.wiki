@@ -14,9 +14,8 @@
 0. [How to fix error ``RuntimeError: value for ERI``](2_Planning#erroreriam)
 -->
 
-<a name="buildquick"></a>
-Quick Summary
--------------
+---
+### <a name="buildquick"></a> How to build and install Psi4, the compact version
 
 This section outlines the main steps of configuring, compiling, and
 installing PSI. More detail is given [here](3_Building#builddetailed).
@@ -29,9 +28,7 @@ installing PSI. More detail is given [here](3_Building#builddetailed).
     >>> make install
 
 ---
-<a name="builddetailed"></a>
-Detailed Instructions
----------------------
+### <a name="builddetailed"></a> How to build, test, and install Psi4, in detail
 
 0. ##### Plan Directories
 
