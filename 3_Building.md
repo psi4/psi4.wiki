@@ -77,8 +77,13 @@ installing PSI. More detail is given [here](3_Building#builddetailed).
 
 0. ##### Test
 
+   Optionally, use [CTest](9_CMake) to test the build.
+   * [How to run a minute's worth of tests](4_Testing#minutetests)
+   * [How to run a subset of tests](4_Testing#subsettests)
+   * [How to see ``ctest`` testing errors](4_Testing#testsoutput)
+
     ```bash
->>> ctest
+>>> ctest -j`getconf _NPROCESSORS_ONLN`
     ```
 
 0. ##### Install
