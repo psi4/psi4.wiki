@@ -18,7 +18,7 @@
 ### <a name="buildquick"></a> How to build and install Psi4, the compact version
 
 This section outlines the main steps of configuring, compiling, and
-installing PSI. More detail is given [here](3_Building#builddetailed).
+installing Psi. More detail is given [here](3_Building#builddetailed).
 
 ```bash
 >>> cd $top-level-psi4-dir
