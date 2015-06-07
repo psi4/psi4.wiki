@@ -13,7 +13,6 @@ Frequently Encountered Problems for CMake Builds
 0. [Compilation Fails Quickly](#CompFailsOnFirstStep)
 0. [Linking psi4 to non-system python on mac](#pyonmac)
 0. [Thread Error on `import psi4`](#psi4sopylib)
-0. [CMake Test Suite Fails](#CTestFail)
 0. [How to Make a Plugin](#plugins)
 0. [How to Run Tests](#tests)
 0. [Python Thread Error with CSX](#babel1)
@@ -316,40 +315,6 @@ _Solution_: Same as [here](#pyonmac). You're loading psi4 into a non-system pyth
         /usr/lib/libstdc++.6.dylib (compatibility version 7.0.0, current version 56.0.0)
 
 ---
-
-### <a name="CTestFail"></a>CMake Test Suite Fails
-[Return to top](#Top)
-
-_Problem_:  An output similar to:
-
- ```
- Test project /your/path/2/psi4/build/directory/tests
-      Start  5: castup1
- 1/72 Test  #5: castup1 ..........................***Failed    0.12 sec
-      Start  6: cc1
- 2/72 Test  #6: cc1 ..............................***Failed    0.07 sec
-      Start  7: cc2
- 3/72 Test  #7: cc2 ..............................***Failed    0.07 sec
-      Start  8: cc3
- 4/72 Test  #8: cc3 ..............................***Failed    0.07 sec
-      Start  9: cc4
- 5/72 Test  #9: cc4 ..............................***Failed    0.07 sec
-      Start 10: cc8
- 6/72 Test #10: cc8 ..............................***Failed    0.07 sec
-      Start 11: cc8a
- 7/72 Test #11: cc8a .............................***Failed    0.11 sec
-      Start 12: cc12
- 8/72 Test #12: cc12 .............................***Failed    0.07 sec
-      Start 13: cc15
- 9/72 Test #13: cc15 .............................***Failed    0.08 sec
-      Start 14: cc16
-10/72 Test #14: cc16 .............................***Failed    0.07 sec
-```
-
-_Solution_:  In your build directory is a file: `<build_dir>/tests/Testing/Temporary/LastTest.log` or `<build_dir>/tests/Testing/Temporary/LastTest.log.tmp` depending on whether the last test was interrupted and a few other factors.  Either way, this file should contain CMake's testing output, as well as everything that was printed to the screen.  If this file does not exist, ensure that you are running the tests correctly (See: [How to Run Tests](#tests) )
-
----
-
 
 ### <a name="plugins"></a> How to use plugins
 [Return to top](#Top)
