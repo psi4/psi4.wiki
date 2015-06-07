@@ -14,7 +14,7 @@ In Psi4, [CheMPS2](https://github.com/SebastianWouters/CheMPS2) is a library tha
 * #####Build _Without_ CheMPS2
 
     ```
-    setup --chemps2 False
+    setup --chemps2 off
     ```
 
 
@@ -48,7 +48,7 @@ In Psi4, [CheMPS2](https://github.com/SebastianWouters/CheMPS2) is a library tha
 * #####Relevant ``setup`` Options:
 
     ```
-    --chemps2                   Enable CheMPS2 external project [default: True]
+    --chemps2 {on,off}          Enable CheMPS2 external project [default: on]
     --chemps2-dir PATH          The install directory for a pre-built CheMPS2.
                                 'lib/chemps2.so' and 'include/chemps2/DMRG.h' should
                                 be in this directory. If this is left blank cmake will
