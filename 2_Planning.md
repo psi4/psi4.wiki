@@ -117,19 +117,21 @@ Run ``./setup --help`` to get the summary below (ca. June 2015) and more.
              [--python PYTHON] [--mpi] [--sgi-mpt] [--omp]
              [--mkl [{sequential,parallel,cluster}]]
              [--blas [{auto,builtin,none,/full/path/lib.a}]]
-             [--lapack [{auto,builtin,none,/full/path/lib.a}]] [--accelerate]
-             [--cray] [--csr] [--scalapack] [--scalasca] [--cxx11 [{on,off}]]
+             [--lapack [{auto,builtin,none,/full/path/lib.a}]]
+             [--extra-math-flags STRING] [--accelerate] [--cray] [--csr]
+             [--scalapack] [--scalasca] [--cxx11 [{on,off}]]
              [--plugins [{on,off}]] [--suffix STRING] [--check] [--memcheck]
              [--coverage] [--static] [--unit-tests] [--vectorization]
              [-D STRING] [--host STRING] [--generator STRING] [--timings]
-             [--asan | --msan | --tsan | --ubsan] [--erd] [--jkfactory]
-             [--gpu-dfcc] [--dummy-plugin] [--pcmsolver] [--chemps2]
-             [--chemps2-dir PATH] [--zlib-dir PATH] [--gsl-dir PATH]
-             [--hdf5-dir PATH] [--extra-cc-flags STRING]
+             [--asan | --msan | --tsan | --ubsan] [--erd {on,off}]
+             [--jkfactory {on,off}] [--gpu-dfcc {on,off}]
+             [--dummy-plugin {on,off}] [--pcmsolver {on,off}]
+             [--chemps2 {on,off}] [--chemps2-dir PATH] [--zlib-dir PATH]
+             [--gsl-dir PATH] [--hdf5-dir PATH] [--extra-cc-flags STRING]
              [--extra-cxx-flags STRING] [--extra-fc-flags STRING]
-             [--extra-ld-flags STRING] [--custom-cc-flags STRING]
-             [--custom-cxx-flags STRING] [--custom-fc-flags STRING]
-             [build path]
+             [--custom-cc-flags STRING] [--custom-cxx-flags STRING]
+             [--custom-fc-flags STRING]
+             [OBJDIR]
              ...
 
 
@@ -188,7 +190,7 @@ The installation directory is the filesystem location for the executable, the dr
 
 
 ---
-* #####<a name="profiling"></a> How to set up a profiling build
+###<a name="profiling"></a> How to set up a profiling build
 
 Specifying build type ``setup --type profile`` prepares a release build type with the addition of extra flags for linking against the profiler `gprof`.
 
@@ -221,7 +223,7 @@ Flags to turn optimizations off and debugging on can be set across the project a
 ---
 ###<a name="setupobjdir"></a> How to compile elsewhere than ``$top-level-psi4-dir/objdir``
 
-Consider [your options]().
+[How to choose the compilation directory, ``$objdir``](2_Planning#chooseobjdir)
 
 * ######Build in Specific Directory
 
