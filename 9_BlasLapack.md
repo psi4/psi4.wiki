@@ -1,5 +1,31 @@
-Prerequisites: BLAS and LAPACK libraries
-========================================
+BLAS and LAPACK libraries
+=========================
+
+In Psi4, BLAS and LAPACK control much of the speed and efficiency of the code since computational chemistry is essentially linear algebra on molecular systems.
+
+### <a name="examples"></a>Examples
+
+* #####Link Against Intel MKL on Linux
+
+    ```
+    source /theoryfs2/common/software/intel2015/bin/compilervars.csh intel64
+    setup
+    ```
+
+* #####Link Against Auto-Detected on Mac
+
+    ```
+    setup
+    ```
+
+* #####Link Against ACML on Linux
+
+    ```
+    setup --blas /opt/acml5.1.0/gfortran64_fma4_mp/lib/libacml_mp.a --lapack /opt/acml5.1.0/gfortran64_fma4_mp/lib/libacml_mp.a --extra-math-flags -lgfortran
+    ```
+
+---
+
 
 <a name="Top">
 ####Table of Contents
