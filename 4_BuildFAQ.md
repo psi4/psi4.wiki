@@ -1,5 +1,4 @@
 ## Frequently Asked Questions regarding Obtaining, Compiling, and Testing the code
----
 0. [How to see ``ctest`` testing errors](4_Testing#testsoutput)
 0. [How to run a subset of tests](4_Testing#subsettests)
 0. [How to run a minute's worth of tests](4_Testing#minutetests)
