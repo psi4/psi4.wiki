@@ -84,14 +84,14 @@ To unstage a staged commit
 
      git reset HEAD file-to-unstage
 
-*** <a name="status"></a> Checking status of working copy
-To check on the status of the working copy ::
+### <a name="status"></a> Checking status of working copy
+To check on the status of the working copy
 
     git status
 
 This will list files that are modified, staged for checkin, etc.
 
-*** <a name="merge"></a> Merging remote changes
+### <a name="merge"></a> Merging remote changes
 To merge in changes from a remote repository ::
 
     git pull [remote-repository] [remote-branch-to-pull]
@@ -116,7 +116,7 @@ To see what's been changed in a file
 
 shows what changes in the working tree have not yet been staged or committed.
 
-*** <a name="diffs"></a> Looking at differences
+### <a name="diffs"></a> Looking at differences
 
 To see the differences between changes that are staged and what's in the repository,
 
@@ -240,7 +240,7 @@ If the conflict isn't trivial to resolve, it can be useful to use git mergetool,
 
 Occasionally, you will just want to accept the remote version of the file, or just keep your version of the file (although make sure you aren't losing any important changes by deciding to do this!). In such a case, to keep the remote version (and if you have git version 1.6.1 or newer), use git checkout --theirs [filename], and to keep your version, use git checkout --ours [filename]. This would be followed by git add [filename] and git commit.
 
-*** <a name="squashedcommits"></a>Squashed commits
+### <a name="squashedcommits"></a>Squashed commits
 
 If you had to experiment quite a bit in an alternate branch before getting something right, you might not want to commit all the individual changes, but just the fgit checkout --theirs [filename]inal changes in the alternate branch relative to the main branch. In a case like this, finish checking in any changes on the alternate branch, check out the master branch ::
 
@@ -254,7 +254,7 @@ note that squashed merges DO NOT update the master branch repository yet. They m
 
    git commit -m "log message"
 
-*** <a name="cherrypicking></a>Cherry-picking merges
+### <a name="cherrypicking></a>Cherry-picking merges
 
 If you want to merge in just one change from another branch, you can use the fact that commit identifiers are unique across the entire repository to select the commit you want to merge. Get the commit ID by noting it after it's printed in git commit, or from the log file (you don't need the entire ID number from the logfile, the first 7 characters or so should do it). Then, switch to the branch you want to merge changes into, like ::
 
@@ -272,7 +272,7 @@ To cherry-pick multiple commits, do ::
 
 This will do the merges but will not automatically do a commit.
 
-*** <a name="tags"></a>Tags
+### <a name="tags"></a>Tags
 
 You can tag a specific point in the repository by 
 
@@ -284,7 +284,7 @@ You can view a list of all the tags in the repository by running
 
 with no arguments
 
-*** <a name="multiparacommitmsg"></a>Multi-paragraph commit messages
+### <a name="multiparacommitmsg"></a>Multi-paragraph commit messages
 
 These can be specified by multiple -m "message" arguments to git commit
 
@@ -296,7 +296,7 @@ To create a gzip archive of the project as of some specific tag ::
 
 where proj-dir is the name of the directory for the working copy, and tagname is the name of a tag for the version you want to archive.
 
-*** <a name="revertingacommit"></a>Reverting a commit
+### <a name="revertingacommit"></a>Reverting a commit
 
 To undo the latest commit, do 
 
