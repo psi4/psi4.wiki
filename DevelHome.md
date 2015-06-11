@@ -13,7 +13,7 @@ git Information
 * [How to understand why git is the way it is: the Git Parable](http://tom.preston-werner.com/2009/05/19/the-git-parable.html)
 * [Long one-page introduction to ``git``](zArchive_GitTutorialLong)
 * [How to switch ``origin`` between git remotes](zArchive_GitObtaining#obtaining-psi4-from-github)
-* [How to ``cherry-pick`` a commit from master into a branch](zArchive_GitBranches#remote-branches)
+* [How to ``cherry-pick`` a commit from master into a branch](GitCherryPicking)
 * [Rebasing when your branch is substantially out of sync with master](GitTangledRebasing)
 
 ---
