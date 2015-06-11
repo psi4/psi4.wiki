@@ -1,17 +1,19 @@
-Recommended Book
+### <a name="references"></a>Recommended References
 
-Pragmatic Version Control Using Git, Travis Swicegood (The Pragmatic Bookshelf, Raleigh, 2010) Another excellent online source can be found ​here.
+Pragmatic Version Control Using Git, Travis Swicegood (The Pragmatic Bookshelf, Raleigh, 2010) Another excellent online source can be found ​[here](http://git-scm.com/book/en/v2).
 
-To make a repository for your own (non-shared) use ::
+### <a name="creatinglocalrepo"></a>Creating a Local Repository
 
-   cd into the project directory
+To make a repository for your own (non-shared) use
+
+   ```
+   cd [project-directory-name]
    git init
+   ```
 
 This will make a local repository and store it in a .git subdirectory. That's all there is to it! Migrating your repository to another computer is as simple as copying the working directory (and its included .git subdirectory) where you want it to go.
 
-To make a shared repository for use by a group
-
-See separate notes on this
+### <a name="cloningrepo"></a>Cloning a Repository
 
 To clone a local repository ::
 
@@ -24,6 +26,8 @@ To clone a remote repository ::
    git clone username@machine://remote-repository proj-dir
 
 where username@machine specifies an SSH login to a remote machine
+
+### <a name="addingnrewfile"></a>Adding a New File to the repository
 
 To add a new file to the repository ::
 
