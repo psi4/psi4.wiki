@@ -1,8 +1,8 @@
-### <a name="references"></a>Recommended References
+### <a name="references"></a>Recommended references
 
 Pragmatic Version Control Using Git, Travis Swicegood (The Pragmatic Bookshelf, Raleigh, 2010) Another excellent online source can be found ​[here](http://git-scm.com/book/en/v2).
 
-### <a name="creatinglocalrepo"></a>Creating a Local Repository
+### <a name="creatinglocalrepo"></a>Creating a local repository
 
 To make a repository for your own (non-shared) use
 
@@ -11,7 +11,7 @@ To make a repository for your own (non-shared) use
    
 This will make a local repository and store it in a .git subdirectory. That's all there is to it! Migrating your repository to another computer is as simple as copying the working directory (and its included .git subdirectory) where you want it to go.
 
-### <a name="cloningrepo"></a>Cloning a Repository
+### <a name="cloningrepo"></a>Cloning a repository
 
 To clone a local repository
 
@@ -25,7 +25,7 @@ To clone a remote repository
 
 where username@machine specifies an SSH login to a remote machine
 
-### <a name="addingnrewfile"></a>Adding a New File to the repository
+### <a name="addingnrewfile"></a>Adding a new file to the repository
 
 To add a new file or files to the repository,
    
@@ -71,12 +71,14 @@ To unstage a staged commit
 
      git reset HEAD file-to-unstage
 
+*** <a name="status"></a> Checking status of working copy
 To check on the status of the working copy ::
 
     git status
 
 This will list files that are modified, staged for checkin, etc.
 
+*** <a name="merge"></a> Merging remote changes
 To merge in changes from a remote repository ::
 
     git pull [remote-repository] [remote-branch-to-pull]
@@ -101,6 +103,8 @@ To see what's been changed in a file
 
 shows what changes in the working tree have not yet been staged or committed.
 
+*** <a name="diffs"></a> Looking at differences
+
 To see the differences between changes that are staged and what's in the repository,
 
     git diff --cached
@@ -117,15 +121,18 @@ To get a summary of how often files have changed since a revision or tag,
 
     git diff --stat [tagname or revision-id]
 
+
+To view the diffs that a revision created, use 
+
+    git log -p
+
+*** <a name="log"></a> Summaries of changes (git log)
+
 To print the git log 
 
     git log [-n] [--pretty=oneline]
 
 will print the last n log entries.
-
-To view the diffs that a revision created, use 
-
-    git log -p
 
 To view the log starting from a given revision, give the revision number (just enough characters, like 7, to be unique) as an argument
 
