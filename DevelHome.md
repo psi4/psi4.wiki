@@ -1,6 +1,6 @@
 Frequently Asked Questions
 --------------------------
-* [FAQ](DevelFAQ)
+* [Development FAQ](DevelFAQ)
 
 Introductory git Information
 ----------------------------
