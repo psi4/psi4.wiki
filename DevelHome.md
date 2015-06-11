@@ -6,7 +6,7 @@ Frequently Asked Questions
 * [How to get ``vi`` to highlight git's merge conflict syntax](0_FAQ#vigitmerge)
 * [How to see what ``setup`` and ``cmake`` commands are active for the object directory](0_FAQ#setupobjdir)
 
-
+---
 Introductory git Information
 ----------------------------
 * [How to understand why git is the way it is: the Git Parable](http://tom.preston-werner.com/2009/05/19/the-git-parable.html)
