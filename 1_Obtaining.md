@@ -25,13 +25,13 @@ Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for
 
     * I'm willing to have minimal dealings with git (e.g., commands ``git clone`` and ``git pull``) in return for easy access in future to new features and bug fixes. [Goto Clone-from-GitHub](#clonepsi4public)
 
-    * I won't deal with this newfangled git. [Goto Tarball-from-GitHub](#tarballpsi4public)
+    * I don't want to deal with this newfangled git, just give me a tarball of the source code [Goto Tarball-from-GitHub](#tarballpsi4public)
 
 * I want to run *and* develop in Psi4.
 
   * In keeping with the open-source philosophy, I don't mind my code being as public as Psi4 itself during the development process. [Goto Fork-from-GitHub](#forkpsi4public)
 
-  * I have scientific competitors I want to scoop with a paper from my code. [Goto Fork-from-GitHub-Private](#forkpsi4private)
+  * I have scientific competitors and I don't want to get scooped. [Goto Fork-from-GitHub-Private](#forkpsi4private)
 
   * *something about plugins*
 
