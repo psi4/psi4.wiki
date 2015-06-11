@@ -35,6 +35,19 @@ and then check it in with
    
     git commit -m "log message"
 
+### <a name="gitrm"></a> To remove a file from the repository 
+
+    git rm filename
+
+Follow this up with git commit
+
+### <a name="gitmv"></a> To move a file
+
+    git mv oldname newname
+
+Note: we had trouble once trying to move a file in a different directory. Make sure you're moving a file in the same directory you're in.
+
+Follow this up with a git commit
 
 ### <a name="chekingin"></a>Checking in changes</a>
 Checking in changes to a local repository requires two steps:
@@ -164,25 +177,12 @@ You can also search text instead of linenumbers using regular expressions
 
     git blame -L "regexp",+5 filename
 
-To remove a file from the repository 
 
-    git rm filename
-
-Follow this up with git commit
-
-To move a file
-
-    git mv oldname newname
-
-Note: we had trouble once trying to move a file in a different directory. Make sure you're moving a file in the same directory you're in.
-
-Follow this up with a git commit
-
-Telling git to ignore some files in the working directory
+### <a name="gitignore"></a> Telling git to ignore some files in the working directory
 
 Sometimes you'll have files, like vi swap files with names like .file.swp, that you don't want git to worry about. This is easy to fix, just add the relevant filenames or wildcard filenames (like *.swp) to the file .gitignore. Alternatively, if this is a personal preference appropriate to a particular developer, and maybe not appropriate to adding to a shared repository, exclusions like this can be added to the local .git/info/exclude file.
 
-To create a branch
+### <a name="branchcreate"></a> To create a branch
 
     git branch new-branch-name branch-to-create-from
 
@@ -214,7 +214,7 @@ To rename a branch
 
     git branch -m oldname newname
 
-Applying changes from one branch to some other branch (rebasing)
+### <a name="rebasing"></a> Applying changes from one branch to some other branch (rebasing)
 
 First, figure out what branch you want to absorb changes from another branch (usually, master). Assuming the other branch is already up-to-date and checked in, switch to the branch you want to absorb the changes::
 
@@ -230,7 +230,7 @@ If you're done with the other branch once it's absorbed back into the master bra
 
     git branch -d other-branch-name
 
-Resolving merge conflicts
+### <a name="resolvingconflicts"></a> Resolving merge conflicts
 
 Sometimes you might get a conflict when trying to do the merge. In such a case, the file(s) with the conflict will have the standard "conflict markers." The beginning of the conflict region will be marked with "<<<<" symbols and the name of the current branch and file. That version of the file will continue until another marker of "======" symbols. Then, the conflicting version of the text will appear until closed off by ">>>>" symbols and the name of the conflicting branch and filename. Multiple areas of conflicting text might appear in a single file.
 
