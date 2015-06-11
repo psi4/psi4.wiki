@@ -126,7 +126,7 @@ To view the diffs that a revision created, use
 
     git log -p
 
-*** <a name="log"></a> Summaries of changes (git log)
+### <a name="log"></a> Summaries of changes (git log)
 
 To print the git log 
 
@@ -149,6 +149,8 @@ To get a list of changes from a particular commit or tag until now, and in a sho
     git log --pretty-format:"%h %s" 1.0..HEAD
 
 You can also use the character to mean the revision before a given revision. 6f1bf6f is the revision two revisions before 6f1bf6f.
+
+### <a name="blame"></a> Whom to blame (git blame)
 
 To see who changed a particular file, so you know whom to blame for an error
 
