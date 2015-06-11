@@ -1,7 +1,7 @@
 Tangled Rebasing
 ----------------
 
-When `greatcode` is significantly behind and ahead of `master` (long left and right lines in https://github.com/psi4/psi4/branches) or people have made mistakes in checking in code, rebasing may not be straightforward. Here's a few commands that can help.
+When `greatcode` is significantly behind and ahead of `master` (long left and right lines in https://github.com/psi4/psi4public/branches) or people have made mistakes in checking in code, rebasing may not be straightforward. Here's a few commands that can help.
 
 If you do a rebase (within a branch or from `master`), and you want to discard the whole thing, examine reflog::
 
