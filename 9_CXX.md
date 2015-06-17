@@ -68,6 +68,14 @@ In Psi4, a C++ compiler is vital for building the code.
 
   * An error ``identifier "__is_trivial" is undefined`` has been reported with 12.0.2 that is fixed by 12.0.4
   * C++11 errors have been reported with 13.0.1
+    * If you are willing to live without some Psi4 features, for icpc 13.2, I was able to compile the code by
+      changing the following C++11 lines:
+      * Comment out lines 439 through 441 of src/bin/fisapt/fisapt.cc
+      * Remove the "=false" part of lines 61 through 63  src/bin/optking/frag_apply_frozen_constraints.cc
+   * It probably goes without saying, but in case it doesn't, don't use these parts of the code (SAPT and  
+     geometry optimzations) after making these changes.
+
+      
 
 * #####<a name="cxxflags"></a> How to set C and C++ compiler flags for the whole project and plugins
 
