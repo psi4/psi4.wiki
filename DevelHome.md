@@ -5,7 +5,7 @@ Frequently Asked Questions
 * [How to set up a profiling build](2_Planning#profiling)
 * [How to get ``vi`` to highlight git's merge conflict syntax](0_FAQ#vigitmerge)
 * [How to see what ``setup`` and ``cmake`` commands are active for the object directory](0_FAQ#setupobjdir)
-* [How to use Valgrind with Psi4](O_FAQ#valgrindpsi)
+* [How to use Valgrind with Psi4](0_FAQ#valgrindpsi)
 
 ---
 
