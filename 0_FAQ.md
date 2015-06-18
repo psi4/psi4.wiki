@@ -448,7 +448,7 @@ ATTN: the procedure described in the following paragraph existed with Makefile b
 The libint integrals library creates rather large files (multiple GB) during compilation, especially if higher angular momentum functions are enabled. These are normally written to directory ``/tmp``, which on some computers may be too small. Alternatively, the user can specify a location for these files by setting the environmental variable ``$PSI_SCRATCH`` (if this is not set, ``$SCRATCH`` will also be checked). These files should be written to a local disk (not a network-mounted NFS share) if possible, otherwise the compilation may be very slow.
 
 ---
-### <a name="valgrindandpsi4"></a> How to use Valgrind with Psi4.
+### <a name="valgrindpsi"></a> How to use Valgrind with Psi4.
 [Return to top](#Top)
 
 _Problem_: You want to use Valgrind with Psi4, but get incomprehensible mess of garbage or it just crashes
