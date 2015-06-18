@@ -17,7 +17,7 @@ When you want to do a very minimal test of the build _and have [CTest](9_CMake) 
 * Run tests matching by name: ``ctest -R testname``
 * Run tests excluding those by name: ``ctest -E testname``
 * Run tests matching by label: ``ctest -L testlabel``
-* Run tests excluding those by label: ``ctest -LE testname``
+* Run tests excluding those by label: ``ctest -LE testlabel``
 
 ---
 ### <a name="testsoutput"></a> How to see ``ctest`` testing errors
