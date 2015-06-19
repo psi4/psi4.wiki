@@ -90,10 +90,10 @@ The LibInt integral code handles arbitrary order angular momentum, but compiling
 
     ```
     --max-am-eri MAX_ANGULAR_MOMENTUM
-                                            The maximum angular momentum level (1=p, 2=d, 3=f,
-                                            etc.) for the libint and libderiv packages. Note: A
-                                            value of N implies  a maximum first derivative of N-1,
-                                            and maximum second derivative of N-2. [default: 5]
+                          The maximum angular momentum level (1=p, 2=d, 3=f,
+                          etc.) for the libint and libderiv packages. Note: A
+                          value of N implies  a maximum first derivative of N-1,
+                          and maximum second derivative of N-2. [default: 5]
     ```
 
 * ###### Relevant ``cmake`` Options:
