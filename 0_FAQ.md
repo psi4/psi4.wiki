@@ -448,32 +448,6 @@ ATTN: the procedure described in the following paragraph existed with Makefile b
 The libint integrals library creates rather large files (multiple GB) during compilation, especially if higher angular momentum functions are enabled. These are normally written to directory ``/tmp``, which on some computers may be too small. Alternatively, the user can specify a location for these files by setting the environmental variable ``$PSI_SCRATCH`` (if this is not set, ``$SCRATCH`` will also be checked). These files should be written to a local disk (not a network-mounted NFS share) if possible, otherwise the compilation may be very slow.
 
 ---
-### <a name="valgrindpsi"></a> How to use Valgrind with Psi4.
-[Return to top](#Top)
-
-_Problem_: You want to use Valgrind with Psi4, but get incomprehensible mess of garbage or it just crashes
-           with boost overflow error.
-
-_Solution_: The boost python layer looks really really bad as far as Valgrind is concerned, i.e. it looks like
-a ton of memory leaks.  It really isn't, so we want to ignore all such errors/warnings.  Valgrind
-has a mechanism for this in the way of suppression files.  Calling Valgrind as:
-
-```
-valgrind ----suppressions=<file_name>
-```
-
-will run valgrind with the suppression file located on disk at "file_name".  Lucky for you, Psi4
-comes with such a suppression file, it's located in the ``lib`` directory and is called  
-``valgrind-python.supp``.  This should remove all the boost python errors.
- 
-The other error, boost overflow error arises from ``src/lib/libmints/sieve.cc`` where the inverse
-of the complementary error function is being called.  The internet seems to claim that this is a
-bug the arises only in debugging mode and has something to do with the exponent boost chooses for
-the default zero tolerance.  Anyways, commenting out lines 47 to 49, for valgrind purposes, should
-allow you to run valgrind.  The consequence of commenting out these lines are you get no integeral
-screening, so make sure you uncomment them when you actually run.
-
----
 ### <a name="link"></a>Issue 
 [Return to top](#Top)
 
