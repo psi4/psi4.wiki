@@ -3,9 +3,9 @@ Frequently Asked Questions
 * [What is the Python 3 status of Psi4](9_Python#python3)
 * [How to compile for debugging](2_Planning#setuptype)
 * [How to set up a profiling build](2_Planning#profiling)
-* [How to get ``vi`` to highlight git's merge conflict syntax](0_FAQ#vigitmerge)
-* [How to see what ``setup`` and ``cmake`` commands are active for the object directory](0_FAQ#setupobjdir)
-* [How to use Valgrind with Psi4](D0_FAQ#valgrindpsi)
+* [How to get ``vi`` to highlight git's merge conflict syntax](8_FAQ_Contents#vigitmerge)
+* [How to see what ``setup`` and ``cmake`` commands are active for the object directory](8_FAQ_Contents#setupobjdir)
+* [How to use Valgrind with Psi4](0_FAQ_Contents#valgrindpsi)
 
 git Information
 ---------------
