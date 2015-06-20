@@ -14,7 +14,6 @@ Frequently Encountered Problems for CMake Builds
 0. [Linking psi4 to non-system python on mac](#pyonmac)
 0. [Thread Error on `import psi4`](#psi4sopylib)
 0. [How to Make a Plugin](#plugins)
-0. [How to Run Tests](#tests)
 0. [Python Thread Error with CSX](#babel1)
 
 *********************************
@@ -341,30 +340,6 @@ make
 in your plugin directory.
 
 ---
-
-### <a name="tests"></a> How to Run the Tests
-[Return to top](#Top)
-
-_Problem_: You can't figure out how to run the tests.
-
-_Solution_:
-
-For the most part nothing has changed with respect to how the test suite is run.  There are four test options: "quicktests", "tests", "longtests", and "test".  The last target is defined by default by CMake and corresponds to the union of the three previous targets.  "quicktests" is the target I suspect most people have run in the past.  "tests" is "quicktests" plus some other tests.  And "longtests" runs a handful of tests deemed too long to run as part of "tests"; however, in my experience they are not horrendously long, so specifying "test" instead of "tests" isn't a big deal.  In the build directory type
-
-```bash
-make <test-set-you-want-to-run>
-```
-
-currently only the "test" target can be run in parallel.  This is done by:
-
-```bash
-make test ARGS=-j6
-```
-
-where 6 should be substituted for whatever number of processors you prefer to use.
-
----
-
 ### <a name="bable1"></a>Python Thread Error with CSX
 [Return to top](#Top)
 
