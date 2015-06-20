@@ -5,19 +5,16 @@ Frequently Asked Questions
 * [How to set up a profiling build](2_Planning#profiling)
 * [How to get ``vi`` to highlight git's merge conflict syntax](0_FAQ#vigitmerge)
 * [How to see what ``setup`` and ``cmake`` commands are active for the object directory](0_FAQ#setupobjdir)
-* [How to use Valgrind with Psi4](0_FAQ#valgrindpsi)
-
----
+* [How to use Valgrind with Psi4](D0_FAQ#valgrindpsi)
 
 git Information
-----------------------------
+---------------
 * [How to understand why git is the way it is: the Git Parable](http://tom.preston-werner.com/2009/05/19/the-git-parable.html)
 * [Long one-page introduction to ``git``](zArchive_GitTutorialLong)
 * [How to switch ``origin`` between git remotes](zArchive_GitObtaining#obtaining-psi4-from-github)
 * [How to ``cherry-pick`` a commit from master into a branch](GitCherryPicking)
 * [Rebasing when your branch is substantially out of sync with master](GitTangledRebasing)
 
----
 Maintaining the Repository
 --------------------------
 * [How to set up ``conda`` to build a Psi4 binary](zArchive_Conda#building-the-binary)
@@ -39,7 +36,6 @@ Maintaining the Repository
 * zArchive pages have been harvested into FAQ
 * non-numbered, non-zArchive papers haven't been dealt with yet
 
----
 Un-revamped Pages
 -----------------
 
