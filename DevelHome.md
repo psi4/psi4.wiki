@@ -6,6 +6,7 @@ Frequently Asked Questions
 * [How to get ``vi`` to highlight git's merge conflict syntax](8_FAQ_Contents#vigitmerge)
 * [How to see what ``setup`` and ``cmake`` commands are active for the object directory](8_FAQ_Contents#setupobjdir)
 * [How to use Valgrind with Psi4](0_FAQ_Contents#valgrindpsi)
+* [How to choose CMake variables for a non-vital non-Fortran module](8_FAQ_Contents#cmakevaroptcxx)
 
 git Information
 ---------------
