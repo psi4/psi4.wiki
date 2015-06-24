@@ -85,6 +85,8 @@ Checking in changes to a local repository requires two steps:
     git add [filenames]
     git commit -m "log message"
 
+Note: if you have a really long log message, you can split it up and specify multiple -m "" arguments.
+
 a shortcut to the above procedure is
 
     git commit -m "log message" filenames
@@ -141,6 +143,24 @@ Edit the file by hand to resolve the conflict. Make sure you delete the conflict
 If the conflict isn't trivial to resolve, it can be useful to use git mergetool, which brings up a native text editor to show the conflict details clearly.
 
 Occasionally, you will just want to accept the remote version of the file, or just keep your version of the file (although make sure you aren't losing any important changes by deciding to do this!). In such a case, to keep the remote version (and if you have git version 1.6.1 or newer), use git checkout --theirs [filename], and to keep your version, use git checkout --ours [filename]. This would be followed by git add [filename] and git commit.
+
+### <a name="revertingacommit"></a>Reverting a commit
+
+To undo the latest commit, do 
+
+    git revert
+
+To undo multiple previous commits, stage them before committing with the -n flag
+
+    git revert -n [commit-id, or HEAD for most recent]
+    git revert -n [other-commit-id]
+    ...
+
+Revert the most recent commit first, then the earlier commits, in order. Finally, 
+
+    git commit -m "revert [commit-id1] and [commit-id2]"
+
+If you don't give -m, git will make an automatic revert log message for you
 
 ## Seeing What's Changed
 
@@ -299,6 +319,8 @@ To cherry-pick multiple commits, do ::
 
 This will do the merges but will not automatically do a commit.
 
+## Working with Tags
+
 ### <a name="tags"></a>Tags
 
 You can tag a specific point in the repository by 
@@ -311,10 +333,6 @@ You can view a list of all the tags in the repository by running
 
 with no arguments
 
-### <a name="multiparacommitmsg"></a>Multi-paragraph commit messages
-
-These can be specified by multiple -m "message" arguments to git commit
-
 To create a gzip archive of the project as of some specific tag ::
 
    git archive --format=tar \
@@ -323,20 +341,3 @@ To create a gzip archive of the project as of some specific tag ::
 
 where proj-dir is the name of the directory for the working copy, and tagname is the name of a tag for the version you want to archive.
 
-### <a name="revertingacommit"></a>Reverting a commit
-
-To undo the latest commit, do 
-
-    git revert
-
-To undo multiple previous commits, stage them before committing with the -n flag
-
-    git revert -n [commit-id, or HEAD for most recent]
-    git revert -n [other-commit-id]
-    ...
-
-Revert the most recent commit first, then the earlier commits, in order. Finally, 
-
-    git commit -m "revert [commit-id1] and [commit-id2]"
-
-If you don't give -m, git will make an automatic revert log message for you
