@@ -333,7 +333,8 @@ You can view a list of all the tags in the repository by running
 
 with no arguments
 
-To create a gzip archive of the project as of some specific tag ::
+### <a name="makegzip"></a>Making gzip archives
+To create a gzip archive of the project as of some specific tag
 
    git archive --format=tar \
                --prefix=proj-dir tagname \
