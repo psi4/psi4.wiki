@@ -132,11 +132,15 @@ To update the remote repository with (committed) changes from your local reposit
 
 pushes committed changes from the local repository to the remote repository. The ``--dry-run option`` shows you what changes would be pushed. refspec is a tag, branch, or keyword like HEAD; e.g., mybranch:master pushes changes from mybranch to the remote master branch. The default remote repository is named origin.
 
-To see what's been changed in a file
+### <a name="resolvingconflicts"></a> Resolving merge conflicts
 
-    git diff
+Sometimes you might get a conflict when trying to do a merge. In such a case, the file(s) with the conflict will have the standard "conflict markers." The beginning of the conflict region will be marked with "<<<<" symbols and the name of the current branch and file. That version of the file will continue until another marker of "======" symbols. Then, the conflicting version of the text will appear until closed off by ">>>>" symbols and the name of the conflicting branch and filename. Multiple areas of conflicting text might appear in a single file.
 
-shows what changes in the working tree have not yet been staged or committed.
+Edit the file by hand to resolve the conflict. Make sure you delete the conflict marker lines beginning with ">>>", "<<<", or "===". We don't want those checked in. Once the file is the way it's supposed to be, git add the conflicted file and do a git commit. In this particular case, if you leave off a log message, git will automatically create one specifying that it's related to a merge.
+
+If the conflict isn't trivial to resolve, it can be useful to use git mergetool, which brings up a native text editor to show the conflict details clearly.
+
+Occasionally, you will just want to accept the remote version of the file, or just keep your version of the file (although make sure you aren't losing any important changes by deciding to do this!). In such a case, to keep the remote version (and if you have git version 1.6.1 or newer), use git checkout --theirs [filename], and to keep your version, use git checkout --ours [filename]. This would be followed by git add [filename] and git commit.
 
 ## Seeing What's Changed
 
@@ -209,6 +213,9 @@ You can also search text instead of linenumbers using regular expressions
     git blame -L "regexp",+5 filename
 
 
+## Working with Branches
+
+Branches can be created to allow you to continue development in a way that your changes are kept separate from the main trunk.  Then, when you're done, you can merge changes from your branch back into the main trunk so that other developers will have them.  For work that is meant to be kept private before release, use a branch on the private Psi4 repository.  Otherwise, you can create a branch within the public repository. (Note: synchronization between private and public Psi4 repositories is only regularly performed for the main trunk, not branches)
 
 ### <a name="branchcreate"></a> To create a branch
 
@@ -258,15 +265,7 @@ If you're done with the other branch once it's absorbed back into the master bra
 
     git branch -d other-branch-name
 
-### <a name="resolvingconflicts"></a> Resolving merge conflicts
 
-Sometimes you might get a conflict when trying to do the merge. In such a case, the file(s) with the conflict will have the standard "conflict markers." The beginning of the conflict region will be marked with "<<<<" symbols and the name of the current branch and file. That version of the file will continue until another marker of "======" symbols. Then, the conflicting version of the text will appear until closed off by ">>>>" symbols and the name of the conflicting branch and filename. Multiple areas of conflicting text might appear in a single file.
-
-Edit the file by hand to resolve the conflict. Make sure you delete the conflict marker lines beginning with ">>>", "<<<", or "===". We don't want those checked in. Once the file is the way it's supposed to be, git add the conflicted file and do a git commit. In this particular case, if you leave off a log message, git will automatically create one specifying that it's related to a merge.
-
-If the conflict isn't trivial to resolve, it can be useful to use git mergetool, which brings up a native text editor to show the conflict details clearly.
-
-Occasionally, you will just want to accept the remote version of the file, or just keep your version of the file (although make sure you aren't losing any important changes by deciding to do this!). In such a case, to keep the remote version (and if you have git version 1.6.1 or newer), use git checkout --theirs [filename], and to keep your version, use git checkout --ours [filename]. This would be followed by git add [filename] and git commit.
 
 ### <a name="squashedcommits"></a>Squashed commits
 
