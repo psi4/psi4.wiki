@@ -2,9 +2,12 @@
 
 Pragmatic Version Control Using Git, Travis Swicegood (The Pragmatic Bookshelf, Raleigh, 2010) Another excellent online source can be found ​[here](http://git-scm.com/book/en/v2).
 
+## Setting Things Up
+
 ### <a name="creatinglocalrepo"></a>Creating a local repository
 
-To make a repository for your own (non-shared) use
+Not so relevant for Psi4 development, but FYI git can also be very useful for your own
+private projects.  To make a repository for your own (non-shared) use
 
     cd [project-directory-name]
     git init
@@ -23,7 +26,31 @@ To clone a remote repository
 
     git clone username@machine://remote-repository proj-dir
 
-where username@machine specifies an SSH login to a remote machine
+where username@machine specifies an SSH login to a remote machine. 
+
+Alternatively, if you have access to a repository that's accessible via
+an https interface, you can use
+
+    git clone https://remote-repository proj-dir
+
+you may be prompted for a username and password for the site.
+
+For Psi4, if you are registered with github, you can use your github account
+information to clone via https.  Alternatively, you can also use SSH if your 
+SSH key is registered with the project on github.  Most commonly, to clone
+the public repository,
+
+    git clone https://github.com/psi4/psi4public.git [local-dir-name]
+
+and to clone the private repository (if you have access),
+
+    git clone https://github.com/psi4/psi4.git [local-dir-name]
+
+### <a name="gitignore"></a> Telling git to ignore some files in the working directory
+
+Sometimes you'll have files, like vi swap files with names like .file.swp, that you don't want git to worry about. This is easy to fix, just add the relevant filenames or wildcard filenames (like *.swp) to the file .gitignore. Alternatively, if this is a personal preference appropriate to a particular developer, and maybe not appropriate to adding to a shared repository, exclusions like this can be added to the local .git/info/exclude file.  Psi4 already contains a .gitignore file with some common suffixes of files that should not be checked into the Psi4 repositories.
+
+## Adding, Deleting, and Moving Files
 
 ### <a name="addingnrewfile"></a>Adding a new file to the repository
 
@@ -48,6 +75,8 @@ Follow this up with git commit
 Note: we had trouble once trying to move a file in a different directory. Make sure you're moving a file in the same directory you're in.
 
 Follow this up with a git commit
+
+## Checking in Changes
 
 ### <a name="chekingin"></a>Checking in changes</a>
 Checking in changes to a local repository requires two steps:
@@ -84,27 +113,20 @@ To unstage a staged commit
 
      git reset HEAD file-to-unstage
 
-### <a name="status"></a> Checking status of working copy
-To check on the status of the working copy
-
-    git status
-
-This will list files that are modified, staged for checkin, etc.
-
 ### <a name="merge"></a> Merging remote changes
-To merge in changes from a remote repository ::
+To merge in changes from a remote repository:
 
     git pull [remote-repository] [remote-branch-to-pull]
 
 where remote-branch-to-pull does not include the origin/ prefix. This fetches and merges changes from the remote repository into the local repository. The merge may lead to conflicts. If that happens, see below for resolving conflicts.
 
-To bring over changes from a remote repository but not merge them yet ::
+To bring over changes from a remote repository but not merge them yet:
 
     git fetch
 
 This updates remote branches but does not merge changes into your local branch yet until you do a subsequent git commit. Not as commonly used as git pull.
 
-To update the remote repository with (committed) changes from your local repository ::
+To update the remote repository with (committed) changes from your local repository:
 
     git push [--dry-run] [remote-repository] [refspec]
 
@@ -115,6 +137,15 @@ To see what's been changed in a file
     git diff
 
 shows what changes in the working tree have not yet been staged or committed.
+
+## Seeing What's Changed
+
+### <a name="status"></a> Checking status of working copy
+To check on the status of the working copy
+
+    git status
+
+This will list files that are modified, staged for checkin, etc.
 
 ### <a name="diffs"></a> Looking at differences
 
@@ -178,9 +209,6 @@ You can also search text instead of linenumbers using regular expressions
     git blame -L "regexp",+5 filename
 
 
-### <a name="gitignore"></a> Telling git to ignore some files in the working directory
-
-Sometimes you'll have files, like vi swap files with names like .file.swp, that you don't want git to worry about. This is easy to fix, just add the relevant filenames or wildcard filenames (like *.swp) to the file .gitignore. Alternatively, if this is a personal preference appropriate to a particular developer, and maybe not appropriate to adding to a shared repository, exclusions like this can be added to the local .git/info/exclude file.
 
 ### <a name="branchcreate"></a> To create a branch
 
