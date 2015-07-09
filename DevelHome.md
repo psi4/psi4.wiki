@@ -7,6 +7,7 @@ Frequently Asked Questions
 * [How to see what ``setup`` and ``cmake`` commands are active for the object directory](8_FAQ_Contents#setupobjdir)
 * [How to use Valgrind with Psi4](0_FAQ_Contents#valgrindpsi)
 * [How to choose CMake variables for a non-vital non-Fortran module](8_FAQ_Contents#cmakevaroptcxx)
+* [How to see the current pass/fail status of the test suite](8_FAQ_Contents#WhatJobsPass)
 
 git Information
 ---------------
