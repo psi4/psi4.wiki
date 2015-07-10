@@ -27,6 +27,10 @@ Maintaining the Repository
 * [How to create a tarball ``archive`` from a branch](zArchive_GitTarball#creating-a-tarball-file-from-a-branch)
 * [How to create a flat public GitHub mirror from a branch](zArchive_GitTarball#creating-a-flat-public-github-mirror-from-a-branch)
 
+Work in Progress
+----------------
+* [Psi4 1.0 Release To-do list](TODO)
+
 ---
 <a name="labnotes"></a> LAB, 7 Jun 2015 Notes on revamped Wiki
 ---------------------------------------------------------------
