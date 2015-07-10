@@ -1,3 +1,4 @@
+* **Fix failing test cases (or remove if they cannot be fixed)**
 * Update capabilities list and associated driver wrapper functions
   * Ugur's DF/CD-MP3 code
   * UHF DF-MP2
@@ -6,4 +7,13 @@
 * Review binary auto-build and distribution system
 * Review binary installation instructions
 * Review cmake build instructions
-* Review / decommision obsolete websites that may confuse people googling psi4
+* Review / decommision obsolete websites that may confuse people Googling psi4 (we recently had a query about MPI in Psi4 based on sirius pages)
+* Set up user forums
+* Look through entire users' manual for any obsolete / incorrect / incomplete information
+* Complete updates to psi4public wiki regarding any user or compilation information
+* (As time allows) Complete updates to psi4public wiki regarding developer information
+* Test CUHF and update manual based on findings
+* Resolve whether or not there is a bug in ROHF updates
+* Review status of stability analysis code; finish for RHF->RHF, UHF->UHF, ROHF->ROHF, and RHF->UHF if possible
+* Review status of QCSCF code and incorporate if possible (time-consuming improvements can go in updates)
+* Review status of MCSCF code; get a stable version into release (future improvements can go in updates)
