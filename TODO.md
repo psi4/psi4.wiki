@@ -1,7 +1,7 @@
 * **Fix failing test cases (or remove if they cannot be fixed)**
 * Update capabilities list and associated driver wrapper functions
   * Ugur's DF/CD-MP3 code
-  * UHF DF-MP2
+  * UHF DF-MP2 [117](https://github.com/psi4/psi4public/issues/107)
 * Review documentation auto-build system
 * Review github feed -> website automatic update system
 * Review binary auto-build and distribution system
@@ -17,3 +17,4 @@
 * Review status of stability analysis code; finish for RHF->RHF, UHF->UHF, ROHF->ROHF, and RHF->UHF if possible
 * Review status of QCSCF code and incorporate if possible (time-consuming improvements can go in updates)
 * Review status of MCSCF code; get a stable version into release (future improvements can go in updates)
+* Review coverage of test cases. [108](https://github.com/psi4/psi4public/issues/108)
