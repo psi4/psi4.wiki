@@ -12,7 +12,7 @@
 - [ ] Create release notes
 
 ### Documentation and Usability Team
-- [ ] Decide what version number we're working toward. [Notes](https://github.com/psi4/psi4public/wiki/Versioning) and in particular, first [reference therein](http://semver.org/)
+- [x] Decide what version number we're working toward. [Notes](https://github.com/psi4/psi4public/wiki/Versioning) and in particular, first [reference therein](http://semver.org/) *Resolution: use versioning as described in Notes*
 - [ ] R/U/RO HF/KS settle discussion in [103](https://github.com/psi4/psi4public/issues/103) also touched upon in [priv101](https://github.com/psi4/psi4/issues/101) about going to ``reference`` ``R``, ``RO``, ``U``, ``CU``, or ``auto`` that chooses according to mol and mtd. also removing energy/grad/freq arguments ``rhf``, ``uhf``, ``rohf``.
 - [ ] Review what docs go where. build-docs on wiki? class-docs in doxygen? all else in sphinx?
 - [ ] Review binary installation instructions
@@ -28,7 +28,7 @@
 - [ ] Review github feed -> website automatic update system
 - [ ] Review PsiNet role and tasks
 - [ ] Review / decommision obsolete websites that may confuse people Googling psi4 (we recently had a query about MPI in Psi4 based on sirius pages) [112](https://github.com/psi4/psi4public/issues/112)
-- [ ] Set up user forums
+- [ ] Set up user forums *Update: negotiations with Ocean and GoDaddy in progress*
 - [ ] Develop announcements of the release
 - [ ] Mac binary distribution [49](https://github.com/psi4/psi4public/issues/49)
 
