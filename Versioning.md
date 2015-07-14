@@ -8,6 +8,8 @@
   * ``minor`` increment by making a tag (see below) of ``MAJOR.minor`` at any commit of medium or higher import
   * ``patch`` bug fixes or minor contributions, auto-incremented at each commit
 
+* ``conda-build`` uses tags and ``git describe --tags`` results to form a version label uniting an orderable version number and git hashes.
+
 ---
 ###<a name="bumpminor"></a>How to decide upon and make a version bump
 
@@ -35,12 +37,45 @@ Whenever you make a commit of moderate import (such that you might want to tell 
 >>> git push origin [tagname]
     ```
 
-* ``conda-build`` uses tags and ``git describe --tags`` results to form a version label uniting an orderable version number and git hashes.
-  * ``linux-64/psi4-0.1.5-py27_gb0c872d.tar.bz2`` is file as stored at https://binstar.org/psi4/psi4/files
+---
+###<a name="getversion"></a>How to get and interpret the version number
+
+* from a Psi4 executable:
+
+  ```bash
+>>> psi4 --version
+0.2.83
+  ```
+
+* from an output file:
+
+  ```
+    -----------------------------------------------------------------------
+          Psi4: An Open-Source Ab Initio Electronic Structure Package
+                              Psi4 0.1.83 Driver
+
+                          Git: Rev {master} 20ba238
+  ```
+
+
+* from a conda package file ``linux-64/psi4-0.2.83-py27_g20ba238.tar.bz2`` as stored at https://anaconda.org/psi4/psi4/files
+
+* interpretation
   * ``psi4`` is project name
-  * ``0.1`` is latest tag
-  * ``5`` is number of commits since latest tag
+  * ``0.2`` is latest tag
+  * ``83`` is number of commits since latest tag
   * ``py27`` built with python 2.7
   * ``g`` git repository, not mercurial, etc.
-  * ``b0c872d`` is the shortened git hash
+  * ``20ba238`` is the shortened git hash
    
+---
+###<a name="writepsi4"></a>How to refer to Psi4
+
+Ways to refer to Psi4 in text, in order of decreasing goodness:
+
+  * as ``Psi4`` in Optima regular font with "si" in custom small caps according to [logo info](../blob/master/media/logos/INFO.txt).
+  * as ``Psi4`` with "si" in generated small caps
+    * html: ``<span style="font-variant: small-caps;">Psi4</span>``
+  * as ``Psi4`` with "si" in lowercase
+  * as ``psi4`` in code
+  * **NOT** ``PSI4`` or ``PSI``
