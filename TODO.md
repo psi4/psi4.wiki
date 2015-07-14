@@ -29,12 +29,15 @@
 - [ ] Review / decommision obsolete websites that may confuse people Googling psi4 (we recently had a query about MPI in Psi4 based on sirius pages) [112](https://github.com/psi4/psi4public/issues/112)
 - [ ] Set up user forums
 - [ ] Develop announcements of the release
+- [ ] Mac binary distribution [49](https://github.com/psi4/psi4public/issues/49)
 
 As time allows
 ---
 
+* Minor tweaks to usability (parser improvements, etc.) [114](https://github.com/psi4/psi4public/issues/114)
 * Complete updates to psi4public wiki regarding developer information
 * Test CUHF and update manual based on findings
+* Try to complete libEFP energies
 * Resolve whether or not there is a bug in ROHF updates
 * Review status of stability analysis code; finish for RHF->RHF, UHF->UHF, ROHF->ROHF, and RHF->UHF if possible
 * Review status of QCSCF code and incorporate if possible (time-consuming improvements can go in updates)
