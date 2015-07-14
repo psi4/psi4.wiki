@@ -9,23 +9,26 @@ Frequently Asked Questions
 * [How to choose CMake variables for a non-vital non-Fortran module](8_FAQ_Contents#cmakevaroptcxx)
 * [How to see the current pass/fail status of the test suite](8_FAQ_Contents#WhatJobsPass)
 
-git Information
----------------
+``git`` Information
+-------------------
 * [How to understand why git is the way it is: the Git Parable](http://tom.preston-werner.com/2009/05/19/the-git-parable.html)
 * [A ``git`` tutorial](A-Git-Tutorial)
 * [How to switch ``origin`` between git remotes](zArchive_GitObtaining#obtaining-psi4-from-github)
 * [How to ``cherry-pick`` a commit from master into a branch](GitCherryPicking)
-* [Rebasing when your branch is substantially out of sync with master](GitTangledRebasing)
+* [How to use ``reflog`` and ``rebase --interactive`` to revive a long-lived branch](GitTangledRebasing)
 
 Maintaining the Repository
 --------------------------
 * [How to set up ``conda`` to build a Psi4 binary](zArchive_Conda#building-the-binary)
-* [How to use ``reflog`` and ``rebase --interactive`` to revive a long-lived branch](zArchive_GitBranches#tangled-rebasing)
 * [How to connect a local repository to both public and private ``remote`` GitHub repositories](zArchive_GitPublicAndPrivate#setting-up-access-to-both-public-and-private-repositories)
 * [How to synchronize the public and private GitHub repositories](zArchive_GitPublicAndPrivate#synchronizing-the-repositories)
+
+Good Info Deprecated for Psi4
+-----------------------------
 * [How to increment release number in code and docs (GnuMake)](zArchive_GitTarball#increment-the-code)
 * [How to create a tarball ``archive`` from a branch](zArchive_GitTarball#creating-a-tarball-file-from-a-branch)
 * [How to create a flat public GitHub mirror from a branch](zArchive_GitTarball#creating-a-flat-public-github-mirror-from-a-branch)
+
 
 Work in Progress
 ----------------
