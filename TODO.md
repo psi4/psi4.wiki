@@ -9,23 +9,23 @@
 - [ ] Python 3 compatibility [priv86](https://github.com/psi4/psi4/issues/86), [110](https://github.com/psi4/psi4public/issues/110), [111](https://github.com/psi4/psi4public/issues/111)
 
 ### Documentation and Usability Team
-* Decide what version number we're working toward. [Notes](https://github.com/psi4/psi4public/wiki/Versioning) and in particular, first [reference therein](http://semver.org/)
-* R/U/RO HF/KS settle discussion in [103](https://github.com/psi4/psi4public/issues/103) also touched upon in [priv101](https://github.com/psi4/psi4/issues/101) about going to ``reference`` ``R``, ``RO``, ``U``, ``CU``, or ``auto`` that chooses according to mol and mtd. also removing energy/grad/freq arguments ``rhf``, ``uhf``, ``rohf``.
-* Review what docs go where. build-docs on wiki? class-docs in doxygen? all else in sphinx?
-* Review binary installation instructions
-* Review cmake build instructions
-* Look through entire users' manual for any obsolete / incorrect / incomplete information
-* Complete updates to psi4public wiki regarding any user or compilation information
-* Provide input for Website team regarding organization and content of user forums
+- [ ] Decide what version number we're working toward. [Notes](https://github.com/psi4/psi4public/wiki/Versioning) and in particular, first [reference therein](http://semver.org/)
+- [ ] R/U/RO HF/KS settle discussion in [103](https://github.com/psi4/psi4public/issues/103) also touched upon in [priv101](https://github.com/psi4/psi4/issues/101) about going to ``reference`` ``R``, ``RO``, ``U``, ``CU``, or ``auto`` that chooses according to mol and mtd. also removing energy/grad/freq arguments ``rhf``, ``uhf``, ``rohf``.
+- [ ] Review what docs go where. build-docs on wiki? class-docs in doxygen? all else in sphinx?
+- [ ] Review binary installation instructions
+- [ ] Review cmake build instructions
+- [ ] Look through entire users' manual for any obsolete / incorrect / incomplete information [109](https://github.com/psi4/psi4public/issues/109)
+- [ ] Complete updates to psi4public wiki regarding any user or compilation information
+- [ ] Provide input for Website team regarding organization and content of user forums
 
 ### Website Team
-* Review documentation auto-build system
-* Review binary auto-build and distribution system
-* Review github feed -> website automatic update system
-* Review PsiNet role and tasks
-* Review / decommision obsolete websites that may confuse people Googling psi4 (we recently had a query about MPI in Psi4 based on sirius pages)
-* Set up user forums
-* Develop announcements of the release
+- [ ] Review documentation auto-build system
+- [ ] Review binary auto-build and distribution system
+- [ ] Review github feed -> website automatic update system
+- [ ] Review PsiNet role and tasks
+- [ ] Review / decommision obsolete websites that may confuse people Googling psi4 (we recently had a query about MPI in Psi4 based on sirius pages) [112](https://github.com/psi4/psi4public/issues/112)
+- [ ] Set up user forums
+- [ ] Develop announcements of the release
 
 As time allows
 ---
