@@ -22,6 +22,7 @@
 - [ ] Provide input for Website team regarding organization and content of user forums
 
 ### Website Team
+- [ ] Overall review of website; make it up-to-date and user-friendly
 - [ ] Review documentation auto-build system
 - [ ] Review binary auto-build and distribution system
 - [ ] Review github feed -> website automatic update system
