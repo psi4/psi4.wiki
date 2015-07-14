@@ -1,4 +1,7 @@
 ## Frequently Asked Questions regarding Obtaining, Compiling, and Testing the code
+More FAQ for developers [here](#DevelHome)
+
+0. [How to get and interpret the version number](Versioning#getversion)
 0. [How to handle "runtime library may be hidden" when building with Anaconda Python](8_FAQ_Contents#libmwcondapy)
 0. [How to see ``ctest`` testing errors](4_Testing#testsoutput)
 0. [How to run a subset of tests](4_Testing#subsettests)
