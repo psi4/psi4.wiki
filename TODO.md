@@ -6,6 +6,7 @@
   * UHF DF-MP2 [117](https://github.com/psi4/psi4public/issues/107)
 * Review coverage of test cases. [108](https://github.com/psi4/psi4public/issues/108)
 * Create release notes
+- [ ] Python 3 compatibility [priv86](https://github.com/psi4/psi4/issues/86), 
 
 ### Documentation and Usability Team
 * Decide what version number we're working toward. [Notes](https://github.com/psi4/psi4public/wiki/Versioning) and in particular, first [reference therein](http://semver.org/)
