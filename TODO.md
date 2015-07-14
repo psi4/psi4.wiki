@@ -10,6 +10,7 @@
 - [ ] Python 3 compatibility [priv86](https://github.com/psi4/psi4/issues/86), [110](https://github.com/psi4/psi4public/issues/110), [111](https://github.com/psi4/psi4public/issues/111)
 - [ ] Review and prioritize existing Git Issues
 - [ ] Create release notes
+- [ ] Tickets marked [confirm-or-deny](https://github.com/psi4/psi4public/labels/confirm-or-deny) need user (as opposed to developer) experience
 
 ### Documentation and Usability Team
 - [x] Decide what version number we're working toward. [Notes](https://github.com/psi4/psi4public/wiki/Versioning) and in particular, first [reference therein](http://semver.org/) *Resolution: use versioning as described in Notes*
@@ -23,10 +24,10 @@
 
 ### Website Team
 - [ ] Overall review of website; make it up-to-date and user-friendly
-- [ ] Review documentation auto-build system
+- [x] Review documentation auto-build system *Resolution: now documented at https://github.com/psi4/psi4meta*
 - [ ] Review binary auto-build and distribution system
-- [ ] Review github feed -> website automatic update system
-- [ ] Review PsiNet role and tasks
+- [x] Review github feed -> website automatic update system *Resolution: now documented at https://github.com/psi4/psi4meta*
+- [x] Review PsiNet role and tasks
 - [ ] Review / decommision obsolete websites that may confuse people Googling psi4 (we recently had a query about MPI in Psi4 based on sirius pages) [112](https://github.com/psi4/psi4public/issues/112)
 - [ ] Set up user forums *Update: negotiations with Ocean and GoDaddy in progress*
 - [ ] Develop announcements of the release
