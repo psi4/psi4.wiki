@@ -17,7 +17,7 @@
 - [ ] Review what docs go where. build-docs on wiki? class-docs in doxygen? all else in sphinx?
 - [ ] Review binary installation instructions
 - [ ] Review cmake build instructions
-- [ ] Look through entire users' manual for any obsolete / incorrect / incomplete information [109](https://github.com/psi4/psi4public/issues/109)
+- [ ] Look through entire users' manual for any obsolete / incorrect / incomplete information [109](https://github.com/psi4/psi4public/issues/109) [116](https://github.com/psi4/psi4public/issues/116)
 - [ ] Complete updates to psi4public wiki regarding any user or compilation information
 - [ ] Provide input for Website team regarding organization and content of user forums
 
