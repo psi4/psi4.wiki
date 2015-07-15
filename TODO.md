@@ -4,7 +4,7 @@
 - [ ] **Fix failing test cases (or remove if they cannot be fixed)** 
   - [ ] [120](https://github.com/psi4/psi4public/issues/120)
   - [ ] [121](https://github.com/psi4/psi4public/issues/121)
-  - [ ] [122](https://github.com/psi4/psi4public/issues/122)
+  - [ ] [122](https://github.com/psi4/psi4public/issues/122) **Ryan**
   - [ ] [123](https://github.com/psi4/psi4public/issues/123)
   - [ ] [124](https://github.com/psi4/psi4public/issues/124)
   - [ ] [125](https://github.com/psi4/psi4public/issues/125)
