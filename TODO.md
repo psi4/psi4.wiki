@@ -32,7 +32,7 @@
 - [ ] Look through entire users' manual for any obsolete / incorrect / incomplete information [109](https://github.com/psi4/psi4public/issues/109) [116](https://github.com/psi4/psi4public/issues/116)
       - [ ] Review first half of manual for clarity (Mutasem)
       - [ ] Review second half of manual (theoretical methods and later) for clarity (Jeff)
-      - [ ] Review all test cases in manual for accuracy (Kevin)
+      - [ ] Review all test cases in manual for accuracy (Trent)
       - [ ] Ensure short introductions to theory and associated references are in manual (Wallace)
       - [ ] Review Programmers' Manual part of manual 
 - [ ] Complete updates to psi4public wiki regarding any user or compilation information
