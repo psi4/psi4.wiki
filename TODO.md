@@ -6,7 +6,7 @@
   - [ ] [121](https://github.com/psi4/psi4public/issues/121)
   - [x] [122](https://github.com/psi4/psi4public/issues/122) (Ryan)
   - [x] [123](https://github.com/psi4/psi4public/issues/123)
-  - [ ] [124](https://github.com/psi4/psi4public/issues/124)
+  - [x] [124](https://github.com/psi4/psi4public/issues/124)
   - [x] [125](https://github.com/psi4/psi4public/issues/125)
   - [ ] [126](https://github.com/psi4/psi4public/issues/126)
   - [ ] [127](https://github.com/psi4/psi4public/issues/127)
