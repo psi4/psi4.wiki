@@ -16,8 +16,8 @@
 ### Documentation and Usability Team
 - [x] Decide what version number we're working toward. [Notes](https://github.com/psi4/psi4public/wiki/Versioning) and in particular, first [reference therein](http://semver.org/) *Resolution: use versioning as described in Notes*
 - [ ] Review what docs go where. build-docs on wiki? class-docs in doxygen? all else in sphinx?
-- [ ] Review binary installation instructions
-- [ ] Review cmake build instructions
+- [ ] Review binary installation instructions at [here](http://psicode.org/psi4manual/master/conda.html#quick-installation)
+- [ ] Review cmake build instructions at [here](https://github.com/psi4/psi4public/wiki)
 - [ ] Look through entire users' manual for any obsolete / incorrect / incomplete information [109](https://github.com/psi4/psi4public/issues/109) [116](https://github.com/psi4/psi4public/issues/116)
 - [ ] Complete updates to psi4public wiki regarding any user or compilation information
 - [ ] Provide input for Website team regarding organization and content of user forums
