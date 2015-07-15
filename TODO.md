@@ -1,7 +1,17 @@
 ## Polishing and Cleanup of Psi4 Prior to Release
 
 ### Development Team
-- [ ] **Fix failing test cases (or remove if they cannot be fixed)** [120](https://github.com/psi4/psi4public/issues/120), [121](https://github.com/psi4/psi4public/issues/121), [122](https://github.com/psi4/psi4public/issues/122), [123](https://github.com/psi4/psi4public/issues/123), [124](https://github.com/psi4/psi4public/issues/124), [125](https://github.com/psi4/psi4public/issues/125)
+- [ ] **Fix failing test cases (or remove if they cannot be fixed)** 
+  - [ ] [120](https://github.com/psi4/psi4public/issues/120)
+  - [ ] [121](https://github.com/psi4/psi4public/issues/121)
+  - [ ] [122](https://github.com/psi4/psi4public/issues/122)
+  - [ ] [123](https://github.com/psi4/psi4public/issues/123)
+  - [ ] [124](https://github.com/psi4/psi4public/issues/124)
+  - [ ] [125](https://github.com/psi4/psi4public/issues/125)
+  - [ ] [126](https://github.com/psi4/psi4public/issues/125)
+  - [ ] [127](https://github.com/psi4/psi4public/issues/125)
+  - [ ] [128](https://github.com/psi4/psi4public/issues/125)
+  - [ ] [129](https://github.com/psi4/psi4public/issues/125)
 - [ ] Status of PCMsolver, should we be trying to build it?
 - [ ] Update capabilities list and associated driver wrapper functions
   - [ ] Ugur's DF/CD-MP3 code
