@@ -22,6 +22,13 @@ In Psi4, a C++ compiler is vital for building the code.
     ```
     setup --cc /opt/gcc480/bin/gcc --cxx /opt/gcc480/bin/g++
     ```
+
+* #####Build with OpenMP Clang on Mac
+
+    ```
+setup --cc /path/to/bin/clang-omp --cxx /path/to/bin/clang-omp
+    ```
+
 ---
 
 ### <a name="setup"></a>Imposing your will upon CMake
