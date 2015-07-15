@@ -4,7 +4,7 @@
 - [ ] **Fix failing test cases (or remove if they cannot be fixed)** 
   - [ ] [120](https://github.com/psi4/psi4public/issues/120)
   - [ ] [121](https://github.com/psi4/psi4public/issues/121)
-  - [ ] [122](https://github.com/psi4/psi4public/issues/122) **Ryan**
+  - [ ] [122](https://github.com/psi4/psi4public/issues/122) (Ryan)
   - [ ] [123](https://github.com/psi4/psi4public/issues/123)
   - [ ] [124](https://github.com/psi4/psi4public/issues/124)
   - [ ] [125](https://github.com/psi4/psi4public/issues/125)
@@ -18,7 +18,7 @@
   - [ ] Ugur's DF/CD-MP3 code
   - [ ] UHF DF-MP2 [117](https://github.com/psi4/psi4public/issues/107)
 - [ ] Review coverage of test cases. [108](https://github.com/psi4/psi4public/issues/108)
-- [ ] Python 3 compatibility [priv86](https://github.com/psi4/psi4/issues/86), [110](https://github.com/psi4/psi4public/issues/110), [111](https://github.com/psi4/psi4public/issues/111) **Daniel**
+- [ ] Python 3 compatibility [priv86](https://github.com/psi4/psi4/issues/86), [110](https://github.com/psi4/psi4public/issues/110), [111](https://github.com/psi4/psi4public/issues/111) (Daniel Smith)
 - [ ] Review and prioritize existing Git Issues
 - [ ] Create release notes
 - [ ] Tickets marked [confirm-or-deny](https://github.com/psi4/psi4public/labels/confirm-or-deny) need user (as opposed to developer) experience
