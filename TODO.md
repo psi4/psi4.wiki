@@ -11,10 +11,10 @@
 - [ ] Review and prioritize existing Git Issues
 - [ ] Create release notes
 - [ ] Tickets marked [confirm-or-deny](https://github.com/psi4/psi4public/labels/confirm-or-deny) need user (as opposed to developer) experience
+- [ ] R/U/RO HF/KS settle discussion in [103](https://github.com/psi4/psi4public/issues/103) also touched upon in [priv101](https://github.com/psi4/psi4/issues/101) about going to ``reference`` ``R``, ``RO``, ``U``, ``CU``, or ``auto`` that chooses according to mol and mtd. also removing energy/grad/freq arguments ``rhf``, ``uhf``, ``rohf``. Agreement summarized in [117](https://github.com/psi4/psi4public/issues/117) [118](https://github.com/psi4/psi4public/issues/118)
 
 ### Documentation and Usability Team
 - [x] Decide what version number we're working toward. [Notes](https://github.com/psi4/psi4public/wiki/Versioning) and in particular, first [reference therein](http://semver.org/) *Resolution: use versioning as described in Notes*
-- [ ] R/U/RO HF/KS settle discussion in [103](https://github.com/psi4/psi4public/issues/103) also touched upon in [priv101](https://github.com/psi4/psi4/issues/101) about going to ``reference`` ``R``, ``RO``, ``U``, ``CU``, or ``auto`` that chooses according to mol and mtd. also removing energy/grad/freq arguments ``rhf``, ``uhf``, ``rohf``.
 - [ ] Review what docs go where. build-docs on wiki? class-docs in doxygen? all else in sphinx?
 - [ ] Review binary installation instructions
 - [ ] Review cmake build instructions
