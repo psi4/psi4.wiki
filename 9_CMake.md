@@ -1,7 +1,7 @@
 CMake and CTest Executables
 ===========================
 
-In Psi4, [CMake](www.cmake.org) controls the compilation process, including dependencies, documentation, tests, and internal and external add-ons, while [CTest](http://www.cmake.org/Wiki/CMake/Testing_With_CTest) provides testing infrastructure.
+In Psi4, [CMake](www.cmake.org) controls the compilation process, including dependencies, documentation, tests, and internal and external add-ons, while [CTest](http://www.cmake.org/Wiki/CMake/Testing_With_CTest) provides testing infrastructure.  In order to build Psi4 using CMake, [version 3.0 or higher](http://www.cmake.org/download/) must be used.
 
 ### <a name="examples"></a>Examples
 
