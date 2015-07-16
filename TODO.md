@@ -11,7 +11,7 @@
   - [x] [126](https://github.com/psi4/psi4public/issues/126)
   - [x] [127](https://github.com/psi4/psi4public/issues/127)
   - [x] [128](https://github.com/psi4/psi4public/issues/128)
-  - [ ] [129](https://github.com/psi4/psi4public/issues/129)
+  - [ ] [129](https://github.com/psi4/psi4public/issues/129) (frac, check with Rob)
   - [ ] [130](https://github.com/psi4/psi4public/issues/130)
   - [x] [132](https://github.com/psi4/psi4public/issues/132)
   - [ ] [133](https://github.com/psi4/psi4public/issues/133) (CEPA3, David)
