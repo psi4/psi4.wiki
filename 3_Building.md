@@ -97,10 +97,6 @@ installing Psi. More detail is given [here](3_Building#builddetailed).
     * [How to run Psi4 from the compilation directory](2_Planning#runfromobjdir)
 
 ---
-
-
-
-
      Besides ``--prefix``, PSI often needs a few additional options for the
      configure script.  To make it easy to recompile later (especially if
      you're a developer), it can be convenient (but not necessary) to to put
@@ -134,31 +130,6 @@ installing Psi. More detail is given [here](3_Building#builddetailed).
 
 
 
-You can configure Psi by adding something like ::
-
-          ../configure --with-plugins
-
-       to the do-configure script. If you want to use the new LLVM compilers that
-       ship with Xcode 4 (they compile quicker than GCC), use ::
-       
-          ../configure --with-plugins --with-cxx=llvm-g++
-
-       .. warning:: If you still happen to encounter an error like::
-
-             checking Fortran symbols... giving up
-             configure: error: could not determine fortran symbol names
-
-          adding the following tag to your configure may help ::
-
-             --with-f77symbol=lcu
-
-       .. warning:: An error like the one below has been seen
-          when inadvertantly linking to 32-bit libraries ::
-
-             Undefined symbols:
-             "_omp_get_num_threads", referenced from:
-                 __ZN3psi5dfmp26UDFMP28form_AiaEv.omp_fn.4 in libPSI_dfmp2.a(mp2.o)
-                 ...
 
 ---
 ### <a name="recompile"></a> How to update and rebuild Psi4
