@@ -13,6 +13,10 @@
   - [ ] [128](https://github.com/psi4/psi4public/issues/128)
   - [ ] [129](https://github.com/psi4/psi4public/issues/129)
   - [ ] [130](https://github.com/psi4/psi4public/issues/130)
+  - [ ] [132](https://github.com/psi4/psi4public/issues/132)
+  - [ ] [133](https://github.com/psi4/psi4public/issues/133)
+  - [ ] [138](https://github.com/psi4/psi4public/issues/138)
+
 - [ ] Status of PCMsolver, should we be trying to build it?
 - [ ] Update capabilities list and associated driver wrapper functions
   - [x] Ugur's DF/CD-MP3 code
@@ -22,7 +26,7 @@
 - [ ] Review and prioritize existing Git Issues
 - [ ] Create release notes
 - [ ] Tickets marked [confirm-or-deny](https://github.com/psi4/psi4public/labels/confirm-or-deny) need user (as opposed to developer) experience
-- [ ] R/U/RO HF/KS settle discussion in [103](https://github.com/psi4/psi4public/issues/103) also touched upon in [priv101](https://github.com/psi4/psi4/issues/101) about going to ``reference`` ``R``, ``RO``, ``U``, ``CU``, or ``auto`` that chooses according to mol and mtd. also removing energy/grad/freq arguments ``rhf``, ``uhf``, ``rohf``. Agreement summarized in [117](https://github.com/psi4/psi4public/issues/117) [118](https://github.com/psi4/psi4public/issues/118)
+- [ ] R/U/RO HF/KS settle discussion in [103](https://github.com/psi4/psi4public/issues/103) also touched upon in [priv101](https://github.com/psi4/psi4/issues/101) about going to ``reference`` ``R``, ``RO``, ``U``, ``CU``, or ``auto`` that chooses according to mol and mtd. also removing energy/grad/freq arguments ``rhf``, ``uhf``, ``rohf``. Agreement summarized in [117](https://github.com/psi4/psi4public/issues/117)  **AJ** [118](https://github.com/psi4/psi4public/issues/118)
 
 ### Documentation and Usability Team
 - [x] Decide what version number we're working toward. [Notes](https://github.com/psi4/psi4public/wiki/Versioning) and in particular, first [reference therein](http://semver.org/) *Resolution: use versioning as described in Notes*
