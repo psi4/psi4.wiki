@@ -8,7 +8,7 @@
   - [x] [123](https://github.com/psi4/psi4public/issues/123)
   - [x] [124](https://github.com/psi4/psi4public/issues/124)
   - [x] [125](https://github.com/psi4/psi4public/issues/125)
-  - [ ] [126](https://github.com/psi4/psi4public/issues/126)
+  - [x] [126](https://github.com/psi4/psi4public/issues/126)
   - [ ] [127](https://github.com/psi4/psi4public/issues/127)
   - [ ] [128](https://github.com/psi4/psi4public/issues/128)
   - [ ] [129](https://github.com/psi4/psi4public/issues/129)
