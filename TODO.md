@@ -16,7 +16,7 @@
 - [ ] Status of PCMsolver, should we be trying to build it?
 - [ ] Update capabilities list and associated driver wrapper functions
   - [x] Ugur's DF/CD-MP3 code
-  - [x] UHF DF-MP2 [117](https://github.com/psi4/psi4public/issues/107)
+  - [ ] UHF DF-MP2 [117](https://github.com/psi4/psi4public/issues/107)
 - [ ] Review coverage of test cases. [108](https://github.com/psi4/psi4public/issues/108)
 - [ ] Python 3 compatibility [priv86](https://github.com/psi4/psi4/issues/86), [110](https://github.com/psi4/psi4public/issues/110), [111](https://github.com/psi4/psi4public/issues/111) (Daniel Smith)
 - [ ] Review and prioritize existing Git Issues
