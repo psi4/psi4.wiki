@@ -2,8 +2,8 @@
 
 ### Development Team
 - [ ] **Fix failing test cases (or remove if they cannot be fixed)** 
-  - [ ] [120](https://github.com/psi4/psi4public/issues/120)
-  - [ ] [121](https://github.com/psi4/psi4public/issues/121)
+  - [ ] [120](https://github.com/psi4/psi4public/issues/120) (fnocc1, intermittent failures)
+  - [ ] [121](https://github.com/psi4/psi4public/issues/121) (fnocc2, intermittent failures)
   - [x] [122](https://github.com/psi4/psi4public/issues/122) (Ryan)
   - [x] [123](https://github.com/psi4/psi4public/issues/123)
   - [x] [124](https://github.com/psi4/psi4public/issues/124)
