@@ -15,7 +15,7 @@
   - [ ] [130](https://github.com/psi4/psi4public/issues/130)
   - [ ] [132](https://github.com/psi4/psi4public/issues/132)
   - [ ] [133](https://github.com/psi4/psi4public/issues/133) (CEPA3, David)
-  - [ ] [138](https://github.com/psi4/psi4public/issues/138) (mrcc-optfreq, Brandon)
+  - [x] [138](https://github.com/psi4/psi4public/issues/138) (mrcc-optfreq, Brandon)
 
 - [ ] Status of PCMsolver, should we be trying to build it?
 - [ ] Update capabilities list and associated driver wrapper functions
