@@ -45,7 +45,7 @@
 - [x] Review github feed -> website automatic update system *Resolution: now documented at https://github.com/psi4/psi4meta*
 - [x] Review PsiNet role and tasks
 - [x] Review / decommision obsolete websites that may confuse people Googling psi4 (we recently had a query about MPI in Psi4 based on sirius pages) [112](https://github.com/psi4/psi4public/issues/112)
-- [ ] Set up user forums *Update: negotiations with Ocean and GoDaddy in progress*
+- [ ] Set up user forums *Update: initial setup complete; configuring *
 - [ ] Develop announcements of the release
 - [ ] Mac binary distribution [49](https://github.com/psi4/psi4public/issues/49)
 
