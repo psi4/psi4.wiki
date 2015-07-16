@@ -39,7 +39,7 @@
 - [ ] Provide input for Website team regarding organization and content of user forums
 
 ### Website Team
-- [ ] Overall review of website; make it up-to-date and user-friendly
+- [x] Overall review of website; make it up-to-date and user-friendly
 - [x] Review documentation auto-build system *Resolution: now documented at https://github.com/psi4/psi4meta*
 - [ ] Review binary auto-build and distribution system
 - [x] Review github feed -> website automatic update system *Resolution: now documented at https://github.com/psi4/psi4meta*
