@@ -38,7 +38,6 @@ More FAQ for developers [here](DevelHome)
 0. [What C and C++ compilers are approved](9_CXX#approvedcxx)
 0. [How to set C and C++ compiler flags for the whole project and plugins](9_CXX#cxxflags)
 0. [How to obtain C and C++ compilers for Mac without Fink, MacPorts, or Homebrew](9_CXX#macxcode)
-(8_FAQ_Contents#setupobjdir)
 
 ### Add-Ons
 0. [What are the add-on capabilities for Psi4 and what are their dependencies](2_Planning#addondepend)
