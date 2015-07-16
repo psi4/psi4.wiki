@@ -34,7 +34,7 @@ The core Psi4 build requires the software below. Note that CMake and Python can 
 
 * [Python interpreter and corresponding developer libraries](9_Python) (2.6 or higher; Psi4 is Python3 compatible)
 
-* [CMake](9_CMake) (3.0 or higher)
+* [CMake](9_CMake) [(3.0 or higher)](http://www.cmake.org/download/)
 
 * System utilities
 
