@@ -24,7 +24,7 @@
 - [ ] Review coverage of test cases. [108](https://github.com/psi4/psi4public/issues/108)
 - [ ] Python 3 compatibility [priv86](https://github.com/psi4/psi4/issues/86), [110](https://github.com/psi4/psi4public/issues/110), [111](https://github.com/psi4/psi4public/issues/111) (Daniel Smith)
 - [ ] Review and prioritize existing Git Issues
-- [ ] Create release notes
+- [x] Create release notes
 - [ ] Tickets marked [confirm-or-deny](https://github.com/psi4/psi4public/labels/confirm-or-deny) need user (as opposed to developer) experience
 - [ ] R/U/RO HF/KS settle discussion in [103](https://github.com/psi4/psi4public/issues/103) also touched upon in [priv101](https://github.com/psi4/psi4/issues/101) about going to ``reference`` ``R``, ``RO``, ``U``, ``CU``, or ``auto`` that chooses according to mol and mtd. also removing energy/grad/freq arguments ``rhf``, ``uhf``, ``rohf``. Agreement summarized in [117](https://github.com/psi4/psi4public/issues/117)  **AJ** [118](https://github.com/psi4/psi4public/issues/118)
 
