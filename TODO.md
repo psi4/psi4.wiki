@@ -13,7 +13,7 @@
   - [ ] [128](https://github.com/psi4/psi4public/issues/128)
   - [ ] [129](https://github.com/psi4/psi4public/issues/129)
   - [ ] [130](https://github.com/psi4/psi4public/issues/130)
-  - [ ] [132](https://github.com/psi4/psi4public/issues/132)
+  - [x] [132](https://github.com/psi4/psi4public/issues/132)
   - [ ] [133](https://github.com/psi4/psi4public/issues/133) (CEPA3, David)
   - [x] [138](https://github.com/psi4/psi4public/issues/138) (mrcc-optfreq, Brandon)
 
