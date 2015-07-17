@@ -6,7 +6,7 @@
   - [ ] [121](https://github.com/psi4/psi4public/issues/121) (fnocc2, intermittent failures)
   - [x] [122](https://github.com/psi4/psi4public/issues/122) (Ryan)
   - [x] [123](https://github.com/psi4/psi4public/issues/123)
-  - [x] [124](https://github.com/psi4/psi4public/issues/124)
+  - [ ] [124](https://github.com/psi4/psi4public/issues/124) (dftd3-psithon2 still fails for David)
   - [x] [125](https://github.com/psi4/psi4public/issues/125)
   - [x] [126](https://github.com/psi4/psi4public/issues/126)
   - [x] [127](https://github.com/psi4/psi4public/issues/127)
