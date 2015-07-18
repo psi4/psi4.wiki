@@ -1,5 +1,6 @@
 Frequently Asked Questions
 --------------------------
+* [How to name keywords in ``src/bin/psi4/read_options.cc`` ](BestPractices#keywordnaming)
 * [What is the Python 3 status of Psi4](9_Python#python3)
 * [How to compile for debugging](2_Planning#setuptype)
 * [How to set up a profiling build](2_Planning#profiling)
