@@ -147,7 +147,9 @@ Do not include superfluous header files in your source code. This results in slo
 
 ---
 
-###<a name="keywordnaming"></a>How to name keywords in ``src/bin/psi4/read_options.cc`` 
+
+How to name keywords in ``src/bin/psi4/read_options.cc`` 
+--------------------------------------------------------
 
 A few guidelines for standardizing option names among modules.
 
