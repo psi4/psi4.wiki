@@ -146,6 +146,7 @@ To make this consistent with how people use this structure, we forward declare i
 Do not include superfluous header files in your source code. This results in slower compilation times.
 
 ---
+
 ###<a name="keywordnaming"></a>How to name keywords in ``src/bin/psi4/read_options.cc`` 
 
 A few guidelines for standardizing option names among modules.
