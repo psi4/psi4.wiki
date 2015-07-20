@@ -34,7 +34,7 @@
 - [X] Review binary installation instructions at [here](http://psicode.org/psi4manual/master/conda.html#quick-installation) (Dom)
 - [X] Review cmake build instructions at [here](https://github.com/psi4/psi4public/wiki) (Dom)
 - [ ] Look through entire users' manual for any obsolete / incorrect / incomplete information [109](https://github.com/psi4/psi4public/issues/109) [116](https://github.com/psi4/psi4public/issues/116)
-      - [ ] Review first half of manual for clarity (Mutasem) (edits in progress)
+      - [x] Review first half of manual for clarity (Mutasem)
       - [ ] Review second half of manual (theoretical methods and later) for clarity (Jeff)
       - [ ] Review all test cases in manual for accuracy (Trent)
       - [ ] Ensure short introductions to theory and associated references are in manual (Wallace)
