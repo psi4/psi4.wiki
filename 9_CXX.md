@@ -71,7 +71,7 @@ setup --cc /path/to/bin/clang-omp --cxx /path/to/bin/clang-omp
   * On Linux, ``gcc``/``g++`` (GNU; default) and ``icc``/``icpc`` (Intel) work nicely.
   * On Mac, ``clang`` (Apple; default) and ``icc``/``icpc`` (Intel) work nicely.
 
-* #####<a name="approved gcc"></a> What GCC fundamental libraries are approved
+* #####<a name="approvedgcc"></a> What GCC fundamental libraries are approved
 
   Even building with Intel compilers relies on fundamental libraries like ``libgcc`` and ``libc++``, so its version (``gcc --version``) matters.
 
