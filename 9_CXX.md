@@ -71,6 +71,14 @@ setup --cc /path/to/bin/clang-omp --cxx /path/to/bin/clang-omp
   * On Linux, ``gcc``/``g++`` (GNU; default) and ``icc``/``icpc`` (Intel) work nicely.
   * On Mac, ``clang`` (Apple; default) and ``icc``/``icpc`` (Intel) work nicely.
 
+* #####<a name="approved gcc"></a> What GCC fundamental libraries are approved
+
+  Even building with Intel compilers relies on fundamental libraries like ``libgcc`` and ``libc++``, so its version (``gcc --version``) matters.
+
+  * `4.7` and `4.8` work nicely.
+  * `4.6` has reported problems.
+  * `5.1` has reported problems building (`basisset.cc`) and linking with Boost (which isn't building against 5 yet).
+
 * #####<a name="badicpc"></a> What are known contraindicated Intel ``icpc`` versions
 
   * An error ``identifier "__is_trivial" is undefined`` has been reported with 12.0.2 that is fixed by 12.0.4
