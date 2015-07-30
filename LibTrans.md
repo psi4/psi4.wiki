@@ -84,4 +84,4 @@ The above calls to _transform_tei()_ will always generate DPD entries with the l
 
 The ID("[A,A]") generates the full list of all pairs of MO orbitals, while ID("[A>=A]+") is restricted to permutationally unique pairs, including the diagonal (the + denotes that the quantity is symmetric with respect to index permutation).  For an antisymmetric quantity the notation ID("[A>=A]-") should be used.  In both cases, omitting the '=' indicates that the diagonal elements are not included.
 
-To access the bra indices for the second transformation above, the syntax ID("[X,A]") can be used.
+To access the bra indices for the second transformation above, the syntax ID("[X,A]") can be used.  The mointegrals plugin provides a working demonstration of the IntegralTransform class with DPD.
