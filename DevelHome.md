@@ -58,6 +58,7 @@ Un-revamped Pages
 * [[Obsolete GitHub/Sirius Instructions|GitObtaining]] -- Checking out the code from the Git repository (for longtime developers -- sirius & github era)
 * [[Building with cmake|CmakeFAQ]] -- Frequently encountered problems with solutions
 * [[LibDIIS]] -- DIIS extrapolation class
+* [[LibTrans]] -- Integral transformation and custom MO space classes
 * [[LibMints]] -- Integral generation class
 * [[Test Cases|TestSuite]] -- The Psi4 test suite
 * [[Orbital Dimensions|OrbitalDimensions]] -- The conventions used within the code when referring to the basis set size in different representations
