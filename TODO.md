@@ -18,7 +18,7 @@
   - [x] [138](https://github.com/psi4/psi4public/issues/138) (mrcc-optfreq, Brandon)
   - [ ] Note: libefp-qmefp-moldomains fails b/c libefp integration not complete, see below under As Time 
 Allows
-- [ ] Delete/update obsolete build information (INSTALL.rst, INSTALL_CMAKE) 
+- [ ] Delete/update obsolete build information (INSTALL.rst, INSTALL_CMAKE).  See email chain CDS 8/13/15 for more related to-do
 - [ ] Status of PCMsolver, should we be trying to build it?
 - [ ] Update capabilities list and associated driver wrapper functions
   - [x] Ugur's DF/CD-MP3 code
