@@ -46,16 +46,16 @@ Allows
       - [ ] Ensure short introductions to theory and associated references are in manual (Wallace)
       - [ ] Review Programmers' Manual part of manual 
 - [ ] Complete updates to psi4public wiki regarding any user or compilation information
-- [ ] Provide input for Website team regarding organization and content of user forums
+- [x] Provide input for Website team regarding organization and content of user forums
 
 ### Website Team
 - [x] Overall review of website; make it up-to-date and user-friendly
 - [x] Review documentation auto-build system *Resolution: now documented at https://github.com/psi4/psi4meta*
-- [ ] Review binary auto-build and distribution system
+- [x] Review binary auto-build and distribution system
 - [x] Review github feed -> website automatic update system *Resolution: now documented at https://github.com/psi4/psi4meta*
 - [x] Review PsiNet role and tasks
 - [x] Review / decommision obsolete websites that may confuse people Googling psi4 (we recently had a query about MPI in Psi4 based on sirius pages) [112](https://github.com/psi4/psi4public/issues/112)
-- [ ] Set up user forums *Update: initial setup complete; configuring *
+- [x] Set up user forums *Update: initial setup complete; configuring *
 - [ ] Develop announcements of the release
 - [ ] Mac binary distribution [49](https://github.com/psi4/psi4public/issues/49)
 
