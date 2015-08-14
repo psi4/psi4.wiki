@@ -21,11 +21,12 @@
   - [x] [138](https://github.com/psi4/psi4public/issues/138) (mrcc-optfreq, Brandon)
   - [ ] Note: libefp-qmefp-moldomains fails b/c libefp integration not complete, see below under As Time 
 Allows
-- [ ] Delete/update obsolete build information (INSTALL.rst, INSTALL_CMAKE).  See email chain CDS 8/13/15 for more related to-do
+- [x] Delete/update obsolete build information (INSTALL.rst, INSTALL_CMAKE).  See email chain CDS 8/13/15 for more related to-do
 - [ ] Status of PCMsolver, should we be trying to build it?
 - [ ] Update capabilities list and associated driver wrapper functions
   - [x] Ugur's DF/CD-MP3 code
   - [ ] UHF DF-MP2 [117](https://github.com/psi4/psi4public/issues/107)
+  - [ ] review energy argument names for occ/dfocc methods
 - [ ] Review coverage of test cases. [108](https://github.com/psi4/psi4public/issues/108)
 - [ ] Python 3 compatibility [priv86](https://github.com/psi4/psi4/issues/86), [110](https://github.com/psi4/psi4public/issues/110), [111](https://github.com/psi4/psi4public/issues/111) (Daniel Smith)
 - [ ] Review and prioritize existing Git Issues
@@ -41,7 +42,7 @@ Allows
 - [ ] Look through entire users' manual for any obsolete / incorrect / incomplete information [109](https://github.com/psi4/psi4public/issues/109) [116](https://github.com/psi4/psi4public/issues/116)
       - [x] Review first half of manual for clarity (Mutasem)
       - [ ] Review second half of manual (theoretical methods and later) for clarity (Jeff)
-      - [ ] Review all test cases in manual for accuracy (Trent)
+      - [ ] Review all test cases in manual for accuracy (Trent) [149](https://github.com/psi4/psi4public/issues/149)
       - [ ] Ensure short introductions to theory and associated references are in manual (Wallace)
       - [ ] Review Programmers' Manual part of manual 
 - [ ] Complete updates to psi4public wiki regarding any user or compilation information
