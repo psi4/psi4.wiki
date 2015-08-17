@@ -9,7 +9,7 @@
     - Brandon will produce failing example input
   - [x] [122](https://github.com/psi4/psi4public/issues/122) (Ryan)
   - [x] [123](https://github.com/psi4/psi4public/issues/123)
-  - [x] [124](https://github.com/psi4/psi4public/issues/124) (dftd3-psithon2 still fails for David)
+  - [x] [124](https://github.com/psi4/psi4public/issues/124)
   - [x] [125](https://github.com/psi4/psi4public/issues/125)
   - [x] [126](https://github.com/psi4/psi4public/issues/126)
   - [x] [127](https://github.com/psi4/psi4public/issues/127)
@@ -19,6 +19,7 @@
   - [x] [132](https://github.com/psi4/psi4public/issues/132)
   - [ ] [133](https://github.com/psi4/psi4public/issues/133) (CEPA3, David)
   - [x] [138](https://github.com/psi4/psi4public/issues/138) (mrcc-optfreq, Brandon)
+  - [ ] (pywrap-freq-e-sowreap)
   - [ ] Note: libefp-qmefp-moldomains fails b/c libefp integration not complete, see below under As Time 
 Allows
 - [x] Delete/update obsolete build information (INSTALL.rst, INSTALL_CMAKE).  See email chain CDS 8/13/15 for more related to-do
