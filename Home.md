@@ -7,8 +7,8 @@ Acquiring, Configuring, Compiling, Testing, and Installing Psi4
  
 0. [How to get ahold of Psi](1_Obtaining#quiz)
    0. [How to interact with a conda binary](1_Obtaining#condabinary)
-   0. [How to interact with a source tarball](1_Obtaining#tarballpsi4public)
    0. [How to interact with a source repository](1_Obtaining#clonepsi4public)
+   0. [How to interact with a source tarball](1_Obtaining#tarballpsi4public)
    0. [How to interact with a source fork](1_Obtaining#forkpsi4public)
    0. [How to interact with a private source fork](1_Obtaining#forkpsi4private)
    0. [How to interact with a private source repository](1_Obtaining#clonepsi4private)
