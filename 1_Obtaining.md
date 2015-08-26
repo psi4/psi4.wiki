@@ -3,8 +3,8 @@
 Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for your needs, be it binary, tarball, or version-controlled repository. Or, select outright among:
 
 0. [Conda Binary](#condabinary)
-0. [Tarball from Public GitHub Repository](#tarballpsi4public)
 0. [Clone from Public GitHub Repository](#clonepsi4public) (_read-only_ unless core developer)
+0. [Tarball from Public GitHub Repository](#tarballpsi4public)
 0. [Fork from Public GitHub Repository](#forkpsi4public)
 0. [Fork from Private Mirror GitHub Repository](#forkpsi4private) (with permission)
 0. [Clone from Private Mirror GitHub Repository](#clonepsi4private) (core developers only)
@@ -31,7 +31,7 @@ Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for
 
   * In keeping with the open-source philosophy, I don't mind my code being as public as Psi4 itself during the development process. [Goto Fork-from-GitHub](#forkpsi4public)
 
-  * I have scientific competitors and I don't want to get scooped. [Goto Fork-from-GitHub-Private](#forkpsi4private)
+  * I have scientific competitors, and I don't want to get scooped. [Goto Fork-from-GitHub-Private](#forkpsi4private)
 
   * *something about plugins*
 
@@ -226,6 +226,7 @@ Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for
 
   ```bash
 >>> unzip psi4public-master.zip
+# leave the zip file here during build for version info
 >>> cd psi4public-master
 # this is your $top-level-psi4-dir
   ```
@@ -246,7 +247,7 @@ Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for
 
 * ##### Get Initially
 
-  A tarball of the most recent version (c.2009) of Psi3 (3.4.0) is available from [SourceForge](http://sourceforge.net/projects/psicode/files/psi/3.4.0/)
+  A tarball of the most recent version of Psi3 (3.4.0 circa 2009) is available from [SourceForge](http://sourceforge.net/projects/psicode/files/psi/3.4.0/)
 
 * ##### Build
 
