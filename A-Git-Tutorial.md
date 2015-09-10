@@ -289,7 +289,7 @@ If you're done with the other branch once it's absorbed back into the master bra
 
 ### <a name="squashedcommits"></a>Squashed commits
 
-If you had to experiment quite a bit in an alternate branch before getting something right, you might not want to commit all the individual changes, but just the fgit checkout --theirs [filename]inal changes in the alternate branch relative to the main branch. In a case like this, finish checking in any changes on the alternate branch, check out the master branch ::
+If you had to experiment quite a bit in an alternate branch before getting something right, you might not want to commit all the individual changes, but just the final changes in the alternate branch relative to the main branch. In a case like this, finish checking in any changes on the alternate branch, check out the master branch ::
 
    git checkout master
 
