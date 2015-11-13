@@ -4,7 +4,7 @@
 - [ ] **Fix failing test cases (or remove if they cannot be fixed)** 
   - [x] [120](https://github.com/psi4/psi4public/issues/120) (fnocc1, intermittent failures)
   - [x] [121](https://github.com/psi4/psi4public/issues/121) (fnocc2, intermittent failures)
-  - [ ] lingering fnocc issues
+  - [x] lingering fnocc issues
     - CDS will investigate why long int works and ULI don't (by which fnocc2 test case was closed)
     - Brandon will produce failing example input
   - [x] [122](https://github.com/psi4/psi4public/issues/122) (Ryan)
