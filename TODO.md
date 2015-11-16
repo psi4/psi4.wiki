@@ -33,9 +33,11 @@ Allows
 - [ ] R/U/RO HF/KS settle discussion in [103](https://github.com/psi4/psi4public/issues/103) also touched upon in [priv101](https://github.com/psi4/psi4/issues/101) about going to ``reference`` ``R``, ``RO``, ``U``, ``CU``, or ``auto`` that chooses according to mol and mtd. also removing energy/grad/freq arguments ``rhf``, ``uhf``, ``rohf``. Agreement summarized in [117](https://github.com/psi4/psi4public/issues/117)  **AJ** [118](https://github.com/psi4/psi4public/issues/118)
 - [ ] Record SAPT terms as PSI variables (Jerome)
 - [ ] Record SAPT total interaction energies as PSI variables for methods introduced in Trent's paper (sSAPT, deltaMP2, etc.) (Lori) [37](https://github.com/psi4/psi4public/issues/37)
-- [ ] x
+
+
 
 ### Documentation and Usability Team
+- [ ] Fix examples in user manual that do not actually run (David, Lori) [149](https://github.com/psi4/psi4public/issues/149)
 - [x] Decide what version number we're working toward. [Notes](https://github.com/psi4/psi4public/wiki/Versioning) and in particular, first [reference therein](http://semver.org/) *Resolution: use versioning as described in Notes*
 - [ ] Review what docs go where. build-docs on wiki? class-docs in doxygen? all else in sphinx?
 - [X] Review binary installation instructions at [here](http://psicode.org/psi4manual/master/conda.html#quick-installation) (Dom)
@@ -48,6 +50,7 @@ Allows
       - [ ] Review Programmers' Manual part of manual 
 - [ ] Complete updates to psi4public wiki regarding any user or compilation information
 - [x] Provide input for Website team regarding organization and content of user forums
+- [ ] Finalize CheMPS2 integration [150](https://github.com/psi4/psi4public/issues/150) (get working in binary, and add Interfaces page to documentation)
 
 ### Website Team
 - [x] Overall review of website; make it up-to-date and user-friendly
