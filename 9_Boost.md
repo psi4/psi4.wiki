@@ -83,5 +83,7 @@ In Psi4, [Boost](www.boost.org) connects the core compiled C++ code with the fle
 * Packages to install for specific OS or package managers:
 
   * Mac Homebrew ``boost-python`` _not_ ``boost``
+  * Fedora Linux: ``boost``, ``boost-devel``, ``boost-static``
+     * For python3: ``boost-python3`` and ``boost-python3-devel``
 
 ---
