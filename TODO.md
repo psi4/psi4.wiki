@@ -14,12 +14,12 @@
   - [x] [126](https://github.com/psi4/psi4public/issues/126)
   - [x] [127](https://github.com/psi4/psi4public/issues/127)
   - [x] [128](https://github.com/psi4/psi4public/issues/128)
-  - [x] [129](https://github.com/psi4/psi4public/issues/129) (frac, check with Rob)
+  - [ ] [129](https://github.com/psi4/psi4public/issues/129) (frac, reduce number of points along curve)
   - [x] [130](https://github.com/psi4/psi4public/issues/130) (cc54, see if it fails again)
   - [x] [132](https://github.com/psi4/psi4public/issues/132)
-  - [ ] [133](https://github.com/psi4/psi4public/issues/133) (CEPA3, David)
+  - [x] [133](https://github.com/psi4/psi4public/issues/133) 
   - [x] [138](https://github.com/psi4/psi4public/issues/138) (mrcc-optfreq, Brandon)
-  - [ ] [168](https://github.com/psi4/psi4public/issues/168) (pywrap-freq-e-sowreap)
+  - [ ] [168](https://github.com/psi4/psi4public/issues/168) (pywrap-freq-e-sowreap, remove from make tests)
   - [ ] Note: libefp-qmefp-moldomains fails b/c libefp integration not complete, see below under As Time 
 Allows
 - [x] Delete/update obsolete build information (INSTALL.rst, INSTALL_CMAKE).  See email chain CDS 8/13/15 for more related to-do
