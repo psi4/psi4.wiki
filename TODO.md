@@ -46,13 +46,14 @@ Allows
 - [X] Review cmake build instructions at [here](https://github.com/psi4/psi4public/wiki) (Dom)
 - [ ] Look through entire users' manual for any obsolete / incorrect / incomplete information [109](https://github.com/psi4/psi4public/issues/109) [116](https://github.com/psi4/psi4public/issues/116)
       - [x] Review first half of manual for clarity (Mutasem)
-      - [ ] Review second half of manual (theoretical methods and later) for clarity (Jeff)
-      - [ ] Review all test cases in manual for accuracy (Trent) [149](https://github.com/psi4/psi4public/issues/149)
+      - [x] Review second half of manual (theoretical methods and later) for clarity (Jeff)
+      - [x] Review all test cases in manual for accuracy (Trent) [149](https://github.com/psi4/psi4public/issues/149)
       - [ ] Ensure short introductions to theory and associated references are in manual (Wallace)
       - [ ] Review Programmers' Manual part of manual 
 - [ ] Complete updates to psi4public wiki regarding any user or compilation information
 - [x] Provide input for Website team regarding organization and content of user forums
 - [ ] Finalize CheMPS2 integration [150](https://github.com/psi4/psi4public/issues/150) (get working in binary, and add Interfaces page to documentation)
+- [ ] Add documentation and test case for frozen cartesian optimizations (Rollin)
 
 ### Website Team
 - [x] Overall review of website; make it up-to-date and user-friendly
@@ -63,7 +64,7 @@ Allows
 - [x] Review / decommision obsolete websites that may confuse people Googling psi4 (we recently had a query about MPI in Psi4 based on sirius pages) [112](https://github.com/psi4/psi4public/issues/112)
 - [x] Set up user forums *Update: initial setup complete; configuring *
 - [ ] Develop announcements of the release
-- [ ] Mac binary distribution [49](https://github.com/psi4/psi4public/issues/49)
+
 
 As time allows
 ---
@@ -78,3 +79,4 @@ As time allows
 * Review status of stability analysis code; finish for RHF->RHF, UHF->UHF, ROHF->ROHF, and RHF->UHF if possible
 * Review status of QCSCF code and incorporate if possible (time-consuming improvements can go in updates)
 * Review status of MCSCF code; get a stable version into release (future improvements can go in updates)
+* [ ] Mac binary distribution [49](https://github.com/psi4/psi4public/issues/49)
