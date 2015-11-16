@@ -79,7 +79,7 @@ Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for
 
   ```bash
 # use https or ssh
->>> git clone https://github.com/psi4/psi4public.git
+>>> git clone --recursive https://github.com/psi4/psi4public.git
 >>> cd psi4public
 # this is your $top-level-psi4-dir
   ```
@@ -113,7 +113,7 @@ Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for
 
   ```bash
 # use https or ssh
->>> git clone https://github.com/psi4/psi4.git
+>>> git clone --recursive https://github.com/psi4/psi4.git
 >>> cd psi4
 # this is your $top-level-psi4-dir
   ```
@@ -147,7 +147,7 @@ Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for
   ```bash
 # replace johndoe
 # use https or ssh
->>> git clone https://github.com/johndoe/psi4public.git
+>>> git clone --recursive https://github.com/johndoe/psi4public.git
 >>> cd psi4public
 # this is your $top-level-psi4-dir
   ```
@@ -187,7 +187,7 @@ Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for
   ```bash
 # replace johndoe
 # use https or ssh
->>> git clone https://github.com/johndoe/psi4.git
+>>> git clone --recursive https://github.com/johndoe/psi4.git
 >>> cd psi4
 # this is your top-level-psi4-dir
   ```
