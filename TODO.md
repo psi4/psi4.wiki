@@ -35,6 +35,7 @@ Allows
 - [ ] Record SAPT total interaction energies as PSI variables for methods introduced in Trent's paper (sSAPT, deltaMP2, etc.) (Lori) [37](https://github.com/psi4/psi4public/issues/37)
 - [ ] Get Psi to print the name of the aux basis it is using (Lori)
 - [ ] Stop or warn if using a nonsensical fitting basis set (e.g., fallback QZ fitting basis not ok if primary set is 6Z) (Lori)
+- [ ] Fix PK algorithm for conventional SCF
 
 
 ### Documentation and Usability Team
