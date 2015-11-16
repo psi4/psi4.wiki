@@ -33,11 +33,13 @@ Allows
 - [ ] R/U/RO HF/KS settle discussion in [103](https://github.com/psi4/psi4public/issues/103) also touched upon in [priv101](https://github.com/psi4/psi4/issues/101) about going to ``reference`` ``R``, ``RO``, ``U``, ``CU``, or ``auto`` that chooses according to mol and mtd. also removing energy/grad/freq arguments ``rhf``, ``uhf``, ``rohf``. Agreement summarized in [117](https://github.com/psi4/psi4public/issues/117)  **AJ** [118](https://github.com/psi4/psi4public/issues/118)
 - [ ] Record SAPT terms as PSI variables (Jerome)
 - [ ] Record SAPT total interaction energies as PSI variables for methods introduced in Trent's paper (sSAPT, deltaMP2, etc.) (Lori) [37](https://github.com/psi4/psi4public/issues/37)
-
+- [ ] Get Psi to print the name of the aux basis it is using (Lori)
+- [ ] Stop or warn if using a nonsensical fitting basis set (e.g., fallback QZ fitting basis not ok if primary set is 6Z) (Lori)
 
 
 ### Documentation and Usability Team
 - [ ] Fix examples in user manual that do not actually run (David, Lori) [149](https://github.com/psi4/psi4public/issues/149)
+- [ ] Document how to create a user-defined basis set (Lori) [43](https://github.com/psi4/psi4public/issues/43)
 - [x] Decide what version number we're working toward. [Notes](https://github.com/psi4/psi4public/wiki/Versioning) and in particular, first [reference therein](http://semver.org/) *Resolution: use versioning as described in Notes*
 - [ ] Review what docs go where. build-docs on wiki? class-docs in doxygen? all else in sphinx?
 - [X] Review binary installation instructions at [here](http://psicode.org/psi4manual/master/conda.html#quick-installation) (Dom)
