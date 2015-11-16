@@ -23,17 +23,17 @@
   - [ ] Note: libefp-qmefp-moldomains fails b/c libefp integration not complete, see below under As Time 
 Allows
 - [x] Delete/update obsolete build information (INSTALL.rst, INSTALL_CMAKE).  See email chain CDS 8/13/15 for more related to-do
-- [ ] Status of PCMsolver, should we be trying to build it?
 - [ ] Update capabilities list and associated driver wrapper functions
   - [x] Ugur's DF/CD-MP3 code
   - [ ] UHF DF-MP2 [117](https://github.com/psi4/psi4public/issues/107)
   - [ ] review energy argument names for occ/dfocc methods
-- [ ] Review coverage of test cases. [108](https://github.com/psi4/psi4public/issues/108)
-- [ ] Python 3 compatibility [priv86](https://github.com/psi4/psi4/issues/86), [110](https://github.com/psi4/psi4public/issues/110), [111](https://github.com/psi4/psi4public/issues/111) (Daniel Smith)
 - [ ] Review and prioritize existing Git Issues
 - [x] Create release notes
 - [ ] Tickets marked [confirm-or-deny](https://github.com/psi4/psi4public/labels/confirm-or-deny) need user (as opposed to developer) experience
 - [ ] R/U/RO HF/KS settle discussion in [103](https://github.com/psi4/psi4public/issues/103) also touched upon in [priv101](https://github.com/psi4/psi4/issues/101) about going to ``reference`` ``R``, ``RO``, ``U``, ``CU``, or ``auto`` that chooses according to mol and mtd. also removing energy/grad/freq arguments ``rhf``, ``uhf``, ``rohf``. Agreement summarized in [117](https://github.com/psi4/psi4public/issues/117)  **AJ** [118](https://github.com/psi4/psi4public/issues/118)
+- [ ] Record SAPT terms as PSI variables (Jerome)
+- [ ] Record SAPT total interaction energies as PSI variables for methods introduced in Trent's paper (sSAPT, deltaMP2, etc.) (Lori) [37](https://github.com/psi4/psi4public/issues/37)
+- [ ] x
 
 ### Documentation and Usability Team
 - [x] Decide what version number we're working toward. [Notes](https://github.com/psi4/psi4public/wiki/Versioning) and in particular, first [reference therein](http://semver.org/) *Resolution: use versioning as described in Notes*
@@ -62,7 +62,9 @@ Allows
 
 As time allows
 ---
-
+* [ ] Make PCMsolver an externally-detectable module (Roberto)
+* [ ] Review coverage of test cases. [108](https://github.com/psi4/psi4public/issues/108)
+* [ ] Python 3 compatibility [priv86](https://github.com/psi4/psi4/issues/86), [110](https://github.com/psi4/psi4public/issues/110), [111](https://github.com/psi4/psi4public/issues/111) (Daniel Smith)
 * Minor tweaks to usability (parser improvements, etc.) [114](https://github.com/psi4/psi4public/issues/114)
 * Complete updates to psi4public wiki regarding developer information
 * Test CUHF and update manual based on findings
