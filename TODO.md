@@ -50,7 +50,7 @@ Allows
       - [x] Review first half of manual for clarity (Mutasem)
       - [x] Review second half of manual (theoretical methods and later) for clarity (Jeff)
       - [x] Review all test cases in manual for accuracy (Trent) [149](https://github.com/psi4/psi4public/issues/149)
-      - [ ] Ensure short introductions to theory and associated references are in manual (Wallace)
+      - [x] Ensure short introductions to theory and associated references are in manual (Wallace)
       - [ ] Review Programmers' Manual part of manual 
 - [ ] Complete updates to psi4public wiki regarding any user or compilation information
 - [x] Provide input for Website team regarding organization and content of user forums
