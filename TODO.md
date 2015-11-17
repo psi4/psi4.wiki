@@ -19,7 +19,7 @@
   - [x] [132](https://github.com/psi4/psi4public/issues/132)
   - [x] [133](https://github.com/psi4/psi4public/issues/133) 
   - [x] [138](https://github.com/psi4/psi4public/issues/138) (mrcc-optfreq, Brandon)
-  - [ ] [168](https://github.com/psi4/psi4public/issues/168) (pywrap-freq-e-sowreap, remove from make tests)
+  - [ ] [168](https://github.com/psi4/psi4public/issues/168) (pywrap-freq-e-sowreap, remove from make tests) (Lori)
   - [ ] [190](https://github.com/psi4/psi4public/issues/190) (various dfomp tests)
   - [ ] Note: libefp-qmefp-moldomains fails b/c libefp integration not complete, see below under As Time 
 Allows
@@ -36,7 +36,7 @@ Allows
 - [ ] Record SAPT total interaction energies as PSI variables for methods introduced in Trent's paper (sSAPT, deltaMP2, etc.) (Lori) [37](https://github.com/psi4/psi4public/issues/37)
 - [ ] Get Psi to print the name of the aux basis it is using (Lori)
 - [ ] Stop or warn if using a nonsensical fitting basis set (e.g., fallback QZ fitting basis not ok if primary set is 6Z) (Lori)
-- [ ] Fix PK algorithm for conventional SCF
+- [ ] Fix PK algorithm for conventional SCF (Jerome?)
 
 
 ### Documentation and Usability Team
