@@ -65,7 +65,7 @@ Allows
 - [x] Review PsiNet role and tasks
 - [x] Review / decommision obsolete websites that may confuse people Googling psi4 (we recently had a query about MPI in Psi4 based on sirius pages) [112](https://github.com/psi4/psi4public/issues/112)
 - [x] Set up user forums
-- [ ] Add user forum link to navigation panel in upper right of psicode.org
+- [x] Add user forum link to navigation panel in upper right of psicode.org
 - [ ] Develop announcements of the release
 
 
