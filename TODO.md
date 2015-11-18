@@ -56,6 +56,7 @@ Allows
 - [x] Provide input for Website team regarding organization and content of user forums
 - [ ] Finalize CheMPS2 integration [150](https://github.com/psi4/psi4public/issues/150) (get working in binary, and add Interfaces page to documentation)
 - [ ] Add documentation and test case for frozen cartesian optimizations (Rollin)
+- [ ] Make sure X2C is documented
 
 ### Website Team
 - [x] Overall review of website; make it up-to-date and user-friendly
