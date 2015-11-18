@@ -14,7 +14,7 @@
   - [x] [126](https://github.com/psi4/psi4public/issues/126)
   - [x] [127](https://github.com/psi4/psi4public/issues/127)
   - [x] [128](https://github.com/psi4/psi4public/issues/128)
-  - [ ] [129](https://github.com/psi4/psi4public/issues/129) (frac, reduce number of points along curve)
+  - [x] [129](https://github.com/psi4/psi4public/issues/129) (frac, reduce number of points along curve)
   - [x] [130](https://github.com/psi4/psi4public/issues/130) (cc54, see if it fails again)
   - [x] [132](https://github.com/psi4/psi4public/issues/132)
   - [x] [133](https://github.com/psi4/psi4public/issues/133) 
