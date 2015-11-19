@@ -20,7 +20,7 @@
   - [x] [133](https://github.com/psi4/psi4public/issues/133) 
   - [x] [138](https://github.com/psi4/psi4public/issues/138) (mrcc-optfreq, Brandon)
   - [ ] [168](https://github.com/psi4/psi4public/issues/168) (pywrap-freq-e-sowreap, remove from make tests) (Lori)
-  - [ ] [190](https://github.com/psi4/psi4public/issues/190) (various dfomp tests)
+  - [x] [190](https://github.com/psi4/psi4public/issues/190) (various dfomp tests)
   - [ ] Note: libefp-qmefp-moldomains fails b/c libefp integration not complete, see below under As Time 
 Allows
 - [x] Delete/update obsolete build information (INSTALL.rst, INSTALL_CMAKE).  See email chain CDS 8/13/15 for more related to-do
