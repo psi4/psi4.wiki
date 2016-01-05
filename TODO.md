@@ -29,6 +29,7 @@ Allows
   - [x] Ugur's DF/CD-MP3 code
   - [ ] UHF DF-MP2 [117](https://github.com/psi4/psi4public/issues/107)
   - [ ] review energy argument names for occ/dfocc methods
+- [ ] Check with Ugur about any new features he's added
 - [ ] Review and prioritize existing Git Issues
 - [x] Create release notes
 - [ ] Tickets marked [confirm-or-deny](https://github.com/psi4/psi4public/labels/confirm-or-deny) need user (as opposed to developer) experience
