@@ -74,6 +74,8 @@ Allows
 
 As time allows
 ---
+* [ ] See if revisions to CI code are ready (Daniel Smith)
+* [ ] See if new DF-MCSCF code is ready (Daniel Smith)
 * [ ] Make PCMsolver an externally-detectable module (Roberto)
 * [ ] Review coverage of test cases. [108](https://github.com/psi4/psi4public/issues/108)
 * [ ] Python 3 compatibility [priv86](https://github.com/psi4/psi4/issues/86), [110](https://github.com/psi4/psi4public/issues/110), [111](https://github.com/psi4/psi4public/issues/111) (Daniel Smith)
