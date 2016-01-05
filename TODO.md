@@ -78,6 +78,7 @@ As time allows
 * [ ] Make PCMsolver an externally-detectable module (Roberto)
 * [ ] Review coverage of test cases. [108](https://github.com/psi4/psi4public/issues/108)
 * [ ] Python 3 compatibility [priv86](https://github.com/psi4/psi4/issues/86), [110](https://github.com/psi4/psi4public/issues/110), [111](https://github.com/psi4/psi4public/issues/111) (Daniel Smith)
+* Make CI code work same as CC code in terms of property analysis user input (Daniel Smith)
 * Minor tweaks to usability (parser improvements, etc.) [114](https://github.com/psi4/psi4public/issues/114)
 * Complete updates to psi4public wiki regarding developer information
 * Test CUHF and update manual based on findings
