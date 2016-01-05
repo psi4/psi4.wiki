@@ -24,6 +24,7 @@
   - [ ] Note: libefp-qmefp-moldomains fails b/c libefp integration not complete, see below under As Time 
 Allows
 - [x] Delete/update obsolete build information (INSTALL.rst, INSTALL_CMAKE).  See email chain CDS 8/13/15 for more related to-do
+- [X] Incorporate upgraded CI code and new DF-MCSCF code (Daniel Smith)
 - [ ] Update capabilities list and associated driver wrapper functions
   - [x] Ugur's DF/CD-MP3 code
   - [ ] UHF DF-MP2 [117](https://github.com/psi4/psi4public/issues/107)
@@ -74,7 +75,6 @@ Allows
 
 As time allows
 ---
-* See if revisions to CI code are ready (Daniel Smith)
 * [ ] Make PCMsolver an externally-detectable module (Roberto)
 * [ ] Review coverage of test cases. [108](https://github.com/psi4/psi4public/issues/108)
 * [ ] Python 3 compatibility [priv86](https://github.com/psi4/psi4/issues/86), [110](https://github.com/psi4/psi4public/issues/110), [111](https://github.com/psi4/psi4public/issues/111) (Daniel Smith)
@@ -85,5 +85,4 @@ As time allows
 * Resolve whether or not there is a bug in ROHF updates
 * Review status of stability analysis code; finish for RHF->RHF, UHF->UHF, ROHF->ROHF, and RHF->UHF if possible
 * Review status of QCSCF code and incorporate if possible (time-consuming improvements can go in updates)
-* Review status of MCSCF code; get a stable version into release (future improvements can go in updates)
 * [ ] Mac binary distribution [49](https://github.com/psi4/psi4public/issues/49)
