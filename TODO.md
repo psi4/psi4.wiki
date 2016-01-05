@@ -88,3 +88,4 @@ As time allows
 * [X] RHF and UHF QCSCF code completed (Daniel Smith)
 * [ ] Fix bug in ROHF QCSCF code (Hessian seems off)
 * [ ] Mac binary distribution [49](https://github.com/psi4/psi4public/issues/49)
+* Implement one-step DF-MCSCF (Daniel Smith and David)
