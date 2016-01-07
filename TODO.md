@@ -60,7 +60,7 @@ Allows
 - [ ] Finalize CheMPS2 integration [150](https://github.com/psi4/psi4public/issues/150) (get working in binary, and add Interfaces page to documentation)
 - [ ] Add documentation and test case for frozen cartesian optimizations (Rollin)
 - [ ] Add QM/MM documentation (Andy)
-- [ ] Make sure X2C is documented (Francesco, Prakash, or Wallace - target for mid-Dec)
+- [x] Make sure X2C is documented (Francesco, Prakash, or Wallace - target for mid-Dec)
 
 ### Website Team
 - [x] Overall review of website; make it up-to-date and user-friendly
