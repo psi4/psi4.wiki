@@ -55,7 +55,7 @@ Process::environment.set_wavefunction(wfn);
 return Success;
 ```
 
-Here we grab the global wavefunction again and set the constructed wavefunction as global. The original global wavefunction is completely discarded and we are loosing data that is both relatively small and potentially useful for future methods.
+Here we grab the global wavefunction again and set the constructed wavefunction as global. The original global wavefunction is completely discarded and we are losing data that is both relatively small and potentially useful for future methods.
 
 
 ***
@@ -66,8 +66,11 @@ Here we grab the global wavefunction again and set the constructed wavefunction 
 * Wavefunctions *should* first be initialized and have a separate `compute` call to run the method.
 * Python-side `energy` function should always return a python float:
     * `psi4.energy('SCF', wfn=None, options=None, return_wfn=False)`
+        * `wfn=None` means not initialized (i.e., start from the beginning with SCF guess)
+        * `options=None` means grab `P::e.options` since we're not messing (much) w/options at present
+        * `return_wfn=False` means do as Psi4 currently does and return E, not Wfn
     * The `energy` function can accept wavefunctions and options objects and additionally return the wavefunction itself if requested.
-    * If the wavefunction is not return in this particular example it will currently be garbage collected.
+    * If the wavefunction is not returned in this particular example it will currently be garbage collected.
 * Similar to energy; gradient, Hessian, frequency, opt, etc calls should be similarly adapted.
 * The Wavefunction base class is not a general storage area. We believe only the following parts are necessary:
     * Molecule
@@ -76,12 +79,16 @@ Here we grab the global wavefunction again and set the constructed wavefunction 
     * Orbital spaces (Should either be greatly enhanced or removed)
     * Density Matrices
     * Gradient
+    * _LAB: Hessian, not frequencies (future)_
+    * _LAB: psivars and psiarrays in Wavefunction?_
+    * _LAB: If modules take in and emit wfns, need some rules on absorbing into emitted wfn any info from input wfn that is (a) still valid and (b) strongly influences emitted wfn. (I.e., for `ret_wfn = detci(wfn=SCFwfn)` (equiv to detci w/`bypass_scf=True` at present) and `ret_wfn = hf(wfn=GUESSwfn)`, former `ret_wfn` should have SCF info from input arg while latter needn't.)_
 * The global options object is only mutable by the input script, local copies should be passed to methods. (future)
 
 
 ***
 ## Example CASSCF computation with CISD NO starting guess
 
+_LAB: `E, wfn` returns in block below or just `wfn`?_ 
 ```python
 
 rhf_energy, rhf_wfn = energy('SCF', return_wfn=True)
@@ -117,6 +124,7 @@ def run_detci(name, wavefunction, options, **kwargs):
     return ciwfn
 ```
 
+_LAB: check this sentence for clarity. did you mean "Obviously not all methods are not currently set up or cannot be set up to run this simply"?_
 Obviously not all methods are not setup or can be setup to be run this simply.
 
 
@@ -128,3 +136,7 @@ Obviously not all methods are not setup or can be setup to be run this simply.
 * How do we check if SCF has been run for post-SCF methods.
 * Who actually makes the base wavefunction?
 
+## More unrelated questions for today
+* Shall we use a Dimensions dictionary instead of hard-coded labels in wfn?
+* Can we ever have SOCC orbitals not in MR active space? E.g., SOCC on ligand end of system where MR is needed on different spatial region.
+* FAE mentioned a script/code that would convert different representations of orbital spaces. May we have that?
