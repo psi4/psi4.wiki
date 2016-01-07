@@ -1,6 +1,3 @@
-dummy
-=====
-
 Common Bases
 ------------
 
