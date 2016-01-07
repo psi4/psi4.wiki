@@ -39,9 +39,9 @@ HF::HF(Options& options, boost::shared_ptr<PSIO> psio)
 }
 
 ```
-This is shown to make the following points: 1) this sequence is relatively complex, 2) we obtain global options at several disparate places, and 3) we alternate between passing data object (`options`) and simply obtaining from globals.
-In addition, when we create a molecule with HF we receive the currently global molecule object and many Wavefunction attributes that are SCF-agnostic are set here.
-This creates some confusion in exactly what is going into a given calculation. 
+This is shown to make the following points: 1) this sequence is relatively complex, 2) we obtain global options at several disparate places, and 3) we alternate between passing data objects (`options`) and obtaining from globals.
+In addition, when we create a molecule with HF (and HF derived classes) we receive the current global molecule object and many Wavefunction attributes that are SCF-agnostic are set here.
+This creates some confusion in exactly what is contributing to a given calculation. 
 
 
 Let us also look at the last step of a correlated wavefunction:
@@ -69,11 +69,11 @@ Here we grab the global Wavefunction again, build a new Wavefunction, and then s
 * Wavefunctions *should* first be initialized and have a separate `compute` call to run the method.
 * Python-side `energy` function should always return a python float:
     * `psi4.energy('SCF', wfn=None, options=None, return_wfn=False)`
-        * `wfn=None` means not initialized (i.e., start from the beginning with SCF guess)
+        * `wfn=None` means not initialized (i.e., start from the beginning with a SCF guess)
         * `options=None` means grab `Psi::enviroment.options` since we're not messing (much) w/options at present
-        * `return_wfn=False` means do as Psi4 currently does and return E, not Wfn
+        * `return_wfn=False` means do as Psi4 currently does and return `E`, not the tuple `(E, Wfn)`
     * The `energy` function can accept wavefunctions and options objects and additionally return the wavefunction itself if requested.
-    * If the wavefunction is not returned in this particular example it will currently be garbage collected.
+    * If the wavefunction is not returned in this particular example it will be garbage collected by python.
 * Similar to energy; gradient, Hessian, frequency, opt, etc calls should be similarly adapted.
 * The Wavefunction base class is not a general storage area. We believe only the following parts are necessary:
     * Molecule
@@ -84,7 +84,7 @@ Here we grab the global Wavefunction again, build a new Wavefunction, and then s
     * Gradient
     * Hessian(future)
     * Value dictionary, e.g., (UHF -> "UHF One-Particle Energy", "UHF Two-Particle Energy", "UHF Spin Contamination Metric", ..., "UHF Total Energy")
-* The global options object is only mutable by the input script, local copies should be passed to methods. (future)
+* The global options object is only mutable by the input psithon script, local copies should be passed to methods. (future)
 
 ***
 ## Example CASSCF computation with CISD NO starting guess
@@ -99,6 +99,9 @@ cisd_wfn.compute_nos()
 
 casscf_energy, casscf_wfn = energy('CASSCF', cisd_wfn, return_wfn=True)
 casscf_wfn.opdm("A").print_out() # Print the alpha OPDM
+
+# Current behavior is retained
+casscf_energy = energy('CASSCF')
 
 ```
 
@@ -117,9 +120,9 @@ def run_detci(name, wavefunction, options, **kwargs):
         ref_wfn = psi4.wavefunction() # Grab from globals
         scf_helper(ref_wfn) # Check if we need to first run SCF
     if options == None:
-        opt = psi4.options()
+        opts = psi4.options()
 
-    ciwfn = psi4.CIWavefunction(ref_wfn, opt)
+    ciwfn = psi4.CIWavefunction(ref_wfn, opts)
     ciwfn.compute_energy()
     return ciwfn
 ```
@@ -133,8 +136,8 @@ Obviously not all methods are currently set up this way or, in some cases, canno
 * How do we pass JK, DFERI, LibTrans, etc objects?
 * We apparently do not use the Success/Failure tags C-side. Do they have a use?
 * How do we check if SCF has been run for post-SCF methods.
-* Who actually makes the base Wavefunction?
-* Should psivars and psiarrays be in Wavefunction?
+* Who actually makes the base Wavefunction? Probably should not be SCF.
+* Should `psivars` and `psiarrays` be in Wavefunction?
 * If modules take in and emit Wavefunctions, need some rules on absorbing into emitted Wavefunction any info from input wfn that is (a) still valid and (b) strongly influences emitted Wavefunction. (I.e., for ret_wfn = detci(wfn=SCFwfn) (equiv to detci w/bypass_scf=True at present) and ret_wfn = hf(wfn=GUESSwfn), former ret_wfn should have SCF info from input arg while latter needn't.)
 * Should Wavefunctions contain orbital spaces? We can either remove this from the base class so space handling is Wavefunction specific (RHF, UHF, CCWavefunction, CIWavefunction, etc) or make it more general by introduce a dictionary of spaces.
 * Should a derived class of Wavefunction be named in a specific way, e.g., (RHF -> RHFWavefunction).
