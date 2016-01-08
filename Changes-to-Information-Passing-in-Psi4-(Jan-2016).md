@@ -134,6 +134,32 @@ def run_detci(name, wavefunction, options, **kwargs):
 Obviously not all methods are currently set up this way or, in some cases, cannot be set up to run this simply.
 
 
+***
+## Possible Naming Tweak to Above (CDS)
+
+The naming and syntax might be even clearer if we get wavefunctions from a function called something like "wavefunction" (or "wfn").  I think this is more intuitive than getting a wavefunction from a function called "energy".  The CISD example would then look like this:
+
+```python
+
+rhf_wfn = wavefunction('SCF')
+
+cisd_wfn = wavefunction('CISD', rhf_wfn)
+cisd_wfn.compute_nos()
+
+# Run a CASSCF with CISD NO's
+casscf_wfn = wavefunction('CASSCF', cisd_wfn)
+casscf_wfn.opdm("A").print_out() # Print the alpha OPDM
+casscf_energy = casscf_wfn.energy() 
+
+# If user only wants energy, do something like this
+casscf_energy = energy('CASSCF', cisd_wfn)
+
+# if no special guess orbitals to pass in, can just use current behavior:
+casscf_energy = energy('CASSCF')
+
+```  
+
+Then we'd just need a little wrapper function called "energy" that would call wavefunction() and return its energy.
 
 ***
 ## Questions
