@@ -145,6 +145,7 @@ rhf_wfn = wavefunction('SCF')
 
 cisd_wfn = wavefunction('CISD', rhf_wfn)
 cisd_wfn.compute_nos()
+# 8Jan2016 note: line above is perhaps in future compute_nos(cisd_wfn)
 
 # Run a CASSCF with CISD NO's
 casscf_wfn = wavefunction('CASSCF', cisd_wfn)
