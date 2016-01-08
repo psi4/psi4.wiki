@@ -96,6 +96,7 @@ rhf_energy, rhf_wfn = energy('SCF', return_wfn=True)
 # Here we could do OMP2 or many other orbital guesses.
 cisd_energy, cisd_wfn = energy('CISD', rhf_wfn, return_wfn=True)
 cisd_wfn.compute_nos()
+# 8Jan2016 note: line above is perhaps in future compute_nos(cisd_wfn) which preserves immutability of wfn
 
 casscf_energy, casscf_wfn = energy('CASSCF', cisd_wfn, return_wfn=True)
 casscf_wfn.opdm("A").print_out() # Print the alpha OPDM
@@ -145,7 +146,6 @@ rhf_wfn = wavefunction('SCF')
 
 cisd_wfn = wavefunction('CISD', rhf_wfn)
 cisd_wfn.compute_nos()
-# 8Jan2016 note: line above is perhaps in future compute_nos(cisd_wfn)
 
 # Run a CASSCF with CISD NO's
 casscf_wfn = wavefunction('CASSCF', cisd_wfn)
