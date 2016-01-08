@@ -39,7 +39,7 @@ Allows
 - [ ] Get Psi to print the name of the aux basis it is using (Lori)
 - [ ] Stop or warn if using a nonsensical fitting basis set (e.g., fallback QZ fitting basis not ok if primary set is 6Z) (Lori)
 - [ ] Fix PK algorithm for conventional SCF (Jerome?)
-- [ ] Split quicktests into quick and medium tests for faster quicktests
+- [X] Split quicktests into quick and medium tests for faster quick tests (Sam, York)
 
 
 ### Documentation and Usability Team
