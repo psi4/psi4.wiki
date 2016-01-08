@@ -58,10 +58,9 @@ As with basis sets, a number of names are used to refer to refer to the quantity
 
 Multireference Dimensions
 ---------------------
-A orbital diagram of the nomenclature used for CI and MCSCF calculations. This is currently used in ``bin/detci``.
+A orbital diagram of the nomenclature used for CI and MCSCF calculations.
 
-
-Diagramatically:
+**Diagrammatically:**
 ```
 -----------------------------------------------
        CI       |      RAS      |     CAS
@@ -80,15 +79,15 @@ dropped_docc    | rstr_docc     | rstr_docc
 -----------------------------------------------
 ```
 
-Notation:
+**Notation:**
 
 * ``uocc``           - Unoccupied orbitals.
-* ``active``         - Variable occupation numbers.
+* ``active``         - Variable occupation orbitals.
 * ``socc``           - Singly occupied orbitals.
 * ``docc``           - Doubly occupied orbitals.
 
 
-Orbital spaces:
+**Orbital spaces:**
 
 * ``frozen_uocc``    - Absolutely frozen virtual orbital.
 * ``rstr_uocc``      - Can have rotations, no excitations into.
