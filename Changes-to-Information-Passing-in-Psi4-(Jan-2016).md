@@ -143,7 +143,7 @@ Obviously not all methods are currently set up this way or, in some cases, canno
 * Who actually makes the base Wavefunction? Probably should not be SCF.
 * Should `psivars` and `psiarrays` be in Wavefunction?
 * If modules take in and emit Wavefunctions, need some rules on absorbing into emitted Wavefunction any info from input wfn that is (a) still valid and (b) strongly influences emitted Wavefunction. (I.e., for `ret_wfn = detci(wfn=SCFwfn)` (equiv to detci w/`bypass_scf=True` at present) and `ret_wfn = hf(wfn=GUESSwfn)`, former ret_wfn should have SCF info from input arg while latter needn't.)
-* Should Wavefunctions contain orbital spaces? We can either remove this from the base class so space handling is Wavefunction specific (RHF, UHF, CCWavefunction, CIWavefunction, etc) or make it more general by introduce a dictionary of spaces. See [here](#OrbitalDimensions) for current orbital specifications.
+* Should Wavefunctions contain orbital spaces? We can either remove this from the base class so space handling is Wavefunction specific (RHF, UHF, CCWavefunction, CIWavefunction, etc) or make it more general by introduce a dictionary of spaces. See [here](https://github.com/psi4/psi4public/wiki/OrbitalDimensions) for current orbital specifications.
 * Should a derived class of Wavefunction be named in a specific way, e.g., (RHF -> RHFWavefunction).
 
 ## More unrelated questions for today
