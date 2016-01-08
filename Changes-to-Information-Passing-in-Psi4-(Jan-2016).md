@@ -95,6 +95,7 @@ rhf_energy, rhf_wfn = energy('SCF', return_wfn=True)
 
 # Here we could do OMP2 or many other orbital guesses.
 cisd_energy, cisd_wfn = energy('CISD', rhf_wfn, return_wfn=True)
+# 8Jan2016 note: getting back a Wfn so most things that act on it should be generic Wfn-taking but through Python duck-typing, advanced applications can still use it as a CIWfn
 cisd_wfn.compute_nos()
 # 8Jan2016 note: line above is perhaps in future compute_nos(cisd_wfn) which preserves immutability of wfn
 
