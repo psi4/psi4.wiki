@@ -178,3 +178,6 @@ Then we'd just need a little wrapper function called "energy" that would call wa
 
 * Can we ever have SOCC orbitals not in MR active space? E.g., SOCC on ligand end of system where MR is needed on different spatial region.
 * FAE mentioned a script/code that would convert different representations of orbital spaces. Can we use this to create a module for unified MR space parsing.
+
+## Issue that arose as we went
+* We trust that RHF inits psio for most wavefunctions.
