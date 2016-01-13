@@ -64,9 +64,9 @@ Here we grab the global Wavefunction again, build a new Wavefunction, and then s
 ***
 ## Proposal
 * Wavefunctions are immutable to all functions besides the code that generates them.
-* All methods that use wavefunction information should take a Wavefunction and return a Wavefunction.
+* All methods that use wavefunction information should take a Wavefunction and return a Wavefunction. There are notable exceptions to this rule (SAPT, Deriv, etc).
 * The returned Wavefunction can (and probably should) be of a derived class.
-* Wavefunctions *should* first be initialized and have a separate `compute` call that runs the method.
+* Wavefunctions *should* first be initialized and have a separate `compute` call that runs the method. Many wavefunctions already do this C++ side, we are moving more of these calls python side.
 * Python-side `energy` function should always return a python float:
     * `psi4.energy('SCF', wfn=None, options=None, return_wfn=False)`
         * `wfn=None` means not initialized (i.e., use the current base Wavefunction)
