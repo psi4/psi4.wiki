@@ -181,3 +181,9 @@ Then we'd just need a little wrapper function called "energy" that would call wa
 
 ## Issue that arose as we went
 * We trust that RHF inits psio for most wavefunctions.
+* We are trying to remove the following modules:
+ * chkpt
+ * transqt2
+ * lmp2 -- does not appear to work and there are no test cases.
+ * 
+* There are no FISAPT test cases that I can see.
