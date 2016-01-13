@@ -138,6 +138,7 @@ Obviously not all methods are currently set up this way or, in some cases, canno
 
 ***
 ## Possible Naming Tweak to Above (CDS)
+DGAS comment: This is ultimately where we want to head, but are not quite there yet on the backend. The currently proposal can be transparently moved to the following at a later date.
 
 The naming and syntax might be even clearer if we get wavefunctions from a function called something like "wavefunction" (or "wfn").  I think this is more intuitive than getting a wavefunction from a function called "energy".  The CISD example would then look like this:
 
