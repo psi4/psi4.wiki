@@ -176,15 +176,4 @@ Then we'd just need a little wrapper function called "energy" that would call wa
 
 ## More unrelated questions for today
 
-* Can we ever have SOCC orbitals not in MR active space? E.g., SOCC on ligand end of system where MR is needed on different spatial region.
 * FAE mentioned a script/code that would convert different representations of orbital spaces. Can we use this to create a module for unified MR space parsing.
-
-## Issue that arose as we went
-* We trust that RHF inits psio for most wavefunctions.
-* We are trying to remove the following modules:
- * chkpt
- * transqt2
- * lmp2 -- does not appear to work and there are no test cases.
- * 
-* There are no FISAPT test cases that I can see.
-* Is anyone still using grendel?
