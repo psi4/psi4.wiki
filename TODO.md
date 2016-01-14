@@ -21,11 +21,10 @@
   - [x] [138](https://github.com/psi4/psi4public/issues/138) (mrcc-optfreq, Brandon)
   - [ ] [168](https://github.com/psi4/psi4public/issues/168) (pywrap-freq-e-sowreap, remove from make tests) (Lori)
   - [x] [190](https://github.com/psi4/psi4public/issues/190) (various dfomp tests)
-  - [ ] Note: libefp-qmefp-moldomains fails b/c libefp integration not complete, see below under As Time 
-Allows
+  - [x] EFP energy test cases 
 - [ ] As many of the [1.0 Milestones](https://github.com/psi4/psi4public/milestones/1.0.0) as possible (e.g., PCM-UHF fails to converge, Finalize ChemPS2, etc.)
 - [x] Delete/update obsolete build information (INSTALL.rst, INSTALL_CMAKE).  See email chain CDS 8/13/15 for more related to-do
-- [X] Incorporate upgraded CI code and new DF-MCSCF code (Daniel Smith)
+- [x] Incorporate upgraded CI code and new DF-MCSCF code (Daniel Smith)
 - [ ] Update capabilities list and associated driver wrapper functions
   - [x] Ugur's DF/CD-MP3 code
   - [ ] UHF DF-MP2 [117](https://github.com/psi4/psi4public/issues/107)
@@ -40,7 +39,7 @@ Allows
 - [ ] Get Psi to print the name of the aux basis it is using (Lori)
 - [ ] Stop or warn if using a nonsensical fitting basis set (e.g., fallback QZ fitting basis not ok if primary set is 6Z) (Lori)
 - [ ] Fix PK algorithm for conventional SCF (Jerome?)
-- [X] Split quicktests into quick and medium tests for faster quick tests (Sam, York)
+- [x] Split quicktests into quick and medium tests for faster quick tests (Sam, York)
 
 
 ### Documentation and Usability Team
@@ -49,7 +48,7 @@ Allows
 - [x] Decide what version number we're working toward. [Notes](https://github.com/psi4/psi4public/wiki/Versioning) and in particular, first [reference therein](http://semver.org/) *Resolution: use versioning as described in Notes*
 - [ ] Review what docs go where. build-docs on wiki? class-docs in doxygen? all else in sphinx?
 - [X] Review binary installation instructions at [here](http://psicode.org/psi4manual/master/conda.html#quick-installation) (Dom)
-- [X] Review cmake build instructions at [here](https://github.com/psi4/psi4public/wiki) (Dom)
+- [x] Review cmake build instructions at [here](https://github.com/psi4/psi4public/wiki) (Dom)
 - [ ] Look through entire users' manual for any obsolete / incorrect / incomplete information [109](https://github.com/psi4/psi4public/issues/109) [116](https://github.com/psi4/psi4public/issues/116)
       - [x] Review first half of manual for clarity (Mutasem)
       - [x] Review second half of manual (theoretical methods and later) for clarity (Jeff)
@@ -84,10 +83,10 @@ As time allows
 * Minor tweaks to usability (parser improvements, etc.) [114](https://github.com/psi4/psi4public/issues/114)
 * Complete updates to psi4public wiki regarding developer information
 * Test CUHF and update manual based on findings
-* [X] Complete libEFP energies [115](https://github.com/psi4/psi4public/issues/115)
+* [x] Complete libEFP energies [115](https://github.com/psi4/psi4public/issues/115)
 * Resolve whether or not there is a bug in ROHF updates
 * Review status of stability analysis code; finish for RHF->RHF, UHF->UHF, ROHF->ROHF, and RHF->UHF if possible
-* [X] RHF and UHF QCSCF code completed (Daniel Smith)
+* [x] RHF and UHF QCSCF code completed (Daniel Smith)
 * [ ] Fix bug in ROHF QCSCF code (Hessian seems off)
 * [ ] Mac binary distribution [49](https://github.com/psi4/psi4public/issues/49)
 * Implement one-step DF-MCSCF (Daniel Smith and David)
