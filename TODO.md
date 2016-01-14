@@ -22,6 +22,10 @@
   - [ ] [168](https://github.com/psi4/psi4public/issues/168) (pywrap-freq-e-sowreap, remove from make tests) (Lori)
   - [x] [190](https://github.com/psi4/psi4public/issues/190) (various dfomp tests)
   - [x] EFP energy test cases 
+- [ ] Deprecate initializing modules from Process::Environment::Wavefunction.  Pass wavefunction objects into modules instead (Daniel Smith)
+- [ ] Remove transqt and transqt2
+- [ ] Remove unused/attic code
+- [ ] Remove libchkpt
 - [ ] As many of the [1.0 Milestones](https://github.com/psi4/psi4public/milestones/1.0.0) as possible (e.g., PCM-UHF fails to converge, Finalize ChemPS2, etc.)
 - [x] Delete/update obsolete build information (INSTALL.rst, INSTALL_CMAKE).  See email chain CDS 8/13/15 for more related to-do
 - [x] Incorporate upgraded CI code and new DF-MCSCF code (Daniel Smith)
@@ -90,5 +94,4 @@ As time allows
 * [ ] Fix bug in ROHF QCSCF code (Hessian seems off)
 * [ ] Mac binary distribution [49](https://github.com/psi4/psi4public/issues/49)
 * Implement one-step DF-MCSCF (Daniel Smith and David)
-* Review information passing (orbitals, reference wavefunction)
 * [ ] Find bug in FNO-DF-CCSD(T) for large cases on i7-5930K [209](https://github.com/psi4/psi4public/issues/209)
