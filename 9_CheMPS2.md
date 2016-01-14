@@ -35,20 +35,24 @@ In Psi4, [CheMPS2](https://github.com/SebastianWouters/CheMPS2) is a library tha
     setup --chemps2-dir /path/to/chemps2/root --gsl-dir /path/to/gsl --hdf5-dir /path/to/hdf5/root
     ```
 
+---
+<!---
 * #####Link Against Pre-Built [Conda Psi4dependencies Package](zArchive_Conda#getting-and-using-the-psi4dependencies-package)
 
     ```
     setup --conda-dependdir=$CONDA/envs/p4dep
     ```
 
----
+--->
 
 ### <a name="setup"></a>Imposing your will upon CMake
 
 * #####Relevant ``setup`` Options:
 
     ```
-    --chemps2 {on,off}          Enable CheMPS2 external project [default: on]
+    --chemps2 {on,off}          Enable CheMPS2 external project (requires HDF5, GSL,
+                                ZLIB). If this is left blank, CheMPS2 will be
+                                included. (default: None)
     --chemps2-dir PATH          The install directory for a pre-built CheMPS2.
                                 'lib/chemps2.so' and 'include/chemps2/DMRG.h' should
                                 be in this directory. If this is left blank cmake will
