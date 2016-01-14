@@ -84,7 +84,7 @@ As time allows
 * Minor tweaks to usability (parser improvements, etc.) [114](https://github.com/psi4/psi4public/issues/114)
 * Complete updates to psi4public wiki regarding developer information
 * Test CUHF and update manual based on findings
-* Try to complete libEFP energies [115](https://github.com/psi4/psi4public/issues/115)
+* [X] Complete libEFP energies [115](https://github.com/psi4/psi4public/issues/115)
 * Resolve whether or not there is a bug in ROHF updates
 * Review status of stability analysis code; finish for RHF->RHF, UHF->UHF, ROHF->ROHF, and RHF->UHF if possible
 * [X] RHF and UHF QCSCF code completed (Daniel Smith)
