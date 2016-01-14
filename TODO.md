@@ -23,6 +23,7 @@
   - [x] [190](https://github.com/psi4/psi4public/issues/190) (various dfomp tests)
   - [ ] Note: libefp-qmefp-moldomains fails b/c libefp integration not complete, see below under As Time 
 Allows
+- [ ] As many of the [1.0 Milestones](https://github.com/psi4/psi4public/milestones/1.0.0) as possible (e.g., PCM-UHF fails to converge, Finalize ChemPS2, etc.)
 - [x] Delete/update obsolete build information (INSTALL.rst, INSTALL_CMAKE).  See email chain CDS 8/13/15 for more related to-do
 - [X] Incorporate upgraded CI code and new DF-MCSCF code (Daniel Smith)
 - [ ] Update capabilities list and associated driver wrapper functions
