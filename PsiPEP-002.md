@@ -6,9 +6,18 @@
   * static linking of MKL, esp. of _non_-Redistributables
   * static linking of system libraries (libg++, libgcc, libc) where possible
   * resolving symbols to reasonably old libc
-  * current (pre-1.0.0) status; glibc >= 2.7
   * turning off processor-specific optimizations
+* Binary should be as full-featured, not lean-featured, wrt add-ons for users
+* Plugins should be accessible via the binary executable, to be helpful for new developers
+* Developers should have both efficient compile and full-featured build. (It does no good for developers to keep getting vexed at add-on build problems, disabling the add-on, and never seeing if it plays well with development code.)
+* Most of an add-on code should remain outside the Psi4 repo for the developer to maintain, enhance features, & interface elsewhere. Add-ons should have independent download counts.
+* As much as possible, developers and users should be using the same built code
+* When multiple approximately equal paths, follow the anaconda rut
+* Dynamically linking pieces we can ship with isn't nearly so bad as dynamically linking system/gcc/gxx/mkl libraries that may not be present or may conflict between native and shipped
 
+### 
+
+  * current (pre-1.0.0) status; glibc >= 2.7
     ```bash
 >>> ldd bin/psi4
 	linux-vdso.so.1 =>  (0x00007fffc4dfe000)
@@ -21,16 +30,6 @@
 	libc.so.6 => /lib64/libc.so.6 (0x00007f91a7330000)
 	/lib64/ld-linux-x86-64.so.2 (0x00007f91a862a000)
      ```
-* Binary should be as full-featured, not lean-featured, wrt addons for users
-* Plugins should be accessible via the binary executable, to be helpful for new developers
-* Developers should have both efficient compile and full-featured build. (It does no good for developers to keep getting vexed at addon build problems, disabling the addon, and never seeing if it plays well with development code.)
-* Most of an addon code should remain outside the Psi4 repo for the developer to maintain, enhance features, & interface elsewhere
-* As much as possible, developers and users should be using the same built code
-* When multiple approximately equal paths, follow the anaconda rut
-* Dynamically linking pieces we can ship with isn't nearly so bad as dynamically linking system/gcc/gxx/mkl libraries that may not be present or may conflict btwn native and shipped
-
-### 
-
 
 * Generally, `.a` libraries aren't too portable. We can use them:
     * w/i a compilation, b/c all same conditions
@@ -108,8 +107,45 @@ cdsgroup@bash:psinet:/theoryfs2/ds/cdsgroup/psi4-compile/psi4rdr/psi4public/objd
 * linked-in disadvantages
   * user could update add-on independently and (unless version explicitly excluded) get incompatible psi4/add-on combo
 
+### psi4metapackage
 
-### Three Use Cases
+* contains proven helper packages for psi4
+* possible contents
+  ```
+    # vital- whole reason for anaconda binary in the first place
+    - python 2.7*
+
+    # documentation help
+    - perl
+    - sphinx
+
+    # dependencies and add-ons
+    - boost                 # pre-built core non-qc dependency
+    - chemps2               # pre-built qc add-on (`.so` of interest)
+    - pcmsolver             # pre-built qc add-on (`.so` of interest)
+
+    # not sure how much raw building machinery want to bring in
+    - gcc                   # compiling plugins c/o from binary in a predictable environment
+    - cmake >3              # building psi4. handy if don't have recent enough version
+    - openblas              # compiling plugins    
+
+    # one of these two for MKL runtime libs for linking pre-built addon qc dependency
+    - mkl-rt                # all mkl runtime libs. supplied by anaconda. we can't get in trouble for license agreements
+    - iomp5                 # one mkl runtime lib we need. we control this package. have Y/n accept EULA agreement
+
+    # gcc run-time libs. handy if we can suppress libgcc or libg++
+    - libgcc                # gcc_s for linking pre-built addon qc dependency
+
+    # these would be pulled in by the addons anyway, just being explicit here
+    - zlib                  # non qc-dep for addons chemps2 & pcmsolver
+    - gsl                   # non qc-dep for addon chemps2
+    - hdf5                  # non qc-dep for addon chemps2
+  ```
+
+* `setup --meta-dir /path/to/conda/metapackage` expands to `--boost-include-dir`, `--boost-libs-dir`, `--zlib-dir`, `--chemps-dir`, `--pcmsolver-dir`, SPHINX_ROOT, etc., as well as enabling all non-required packages
+* `setup --meta-dir /path/to/conda/metapackage --chemps off` expands to above while also disabling CheMPS2
+
+### Four Conda Use Cases
 
 * User
   * one package supplies full-featured exe: `conda install psi4`
