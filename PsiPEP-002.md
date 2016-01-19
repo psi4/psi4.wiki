@@ -7,6 +7,7 @@
   * static linking of system libraries (libg++, libgcc, libc) where possible
   * resolving symbols to reasonably old libc
   * current (pre-1.0.0) status; glibc >= 2.7
+  * turning off processor-specific optimizations
 
     ```bash
 >>> ldd bin/psi4
@@ -29,3 +30,57 @@
 * Dynamically linking pieces we can ship with isn't nearly so bad as dynamically linking system/gcc/gxx/mkl libraries that may not be present or may conflict btwn native and shipped
 
 ### 
+
+
+* Generally, `.a` libraries aren't too portable. We can use them:
+    * w/i a compilation, b/c all same conditions
+    * when obtained from yum, apt-get, etc. b/c distros have compatilibity rules for this sort of thing
+    * when they shouldn't necessarily work (b/c from different conda packages) but do (b/c they're all from psinet)
+
+
+
+* State of `pcmsolver` package
+
+  ```bash
+(addons)[loriab@ds4 addons]$ ldd -v lib/libpcm.so.1 
+	linux-vdso.so.1 =>  (0x00007fffa4172000)
+	libz.so.1 => /theoryfs2/ds/loriab/miniconda3/envs/addons/lib/./libz.so.1 (0x00007fe5c9f69000)
+	libpthread.so.0 => /lib64/libpthread.so.0 (0x00007fe5c9d27000)
+	libc.so.6 => /lib64/libc.so.6 (0x00007fe5c9966000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007fe5cbc72000)
+	libdl.so.2 => /lib64/libdl.so.2 (0x00007fe5c9761000)
+  ```
+
+* with `chemps2` and `pcmsolver` baked in
+
+  ```bash
+cdsgroup@bash:psinet:/theoryfs2/ds/cdsgroup/psi4-compile/psi4rdr/psi4public/objdir3: ldd -v bin/psi4
+	linux-vdso.so.1 =>  (0x00007fff6ff52000)
+	libutil.so.1 => /lib64/libutil.so.1 (0x00007f8ea0f94000)
+	libm.so.6 => /lib64/libm.so.6 (0x00007f8ea0c92000)
+	librt.so.1 => /lib64/librt.so.1 (0x00007f8ea0a8a000)
+	libdl.so.2 => /lib64/libdl.so.2 (0x00007f8ea0885000)
+	libpython2.7.so.1.0 => /theoryfs2/ds/cdsgroup/psi4-install/miniconda/envs/boostenv/lib/libpython2.7.so.1.0 (0x00007f8ea04a2000)
+	libpthread.so.0 => /lib64/libpthread.so.0 (0x00007f8ea0286000)
+	libgsl.so.0 => /theoryfs2/ds/loriab/miniconda3/envs/addons/lib/libgsl.so.0 (0x00007f8e9fe43000)
+	libgslcblas.so.0 => /theoryfs2/ds/loriab/miniconda3/envs/addons/lib/libgslcblas.so.0 (0x00007f8e9fc04000)
+	libhdf5.so.10 => /theoryfs2/ds/loriab/miniconda3/envs/addons/lib/libhdf5.so.10 (0x00007f8e9f74d000)
+	libhdf5_hl.so.10 => /theoryfs2/ds/loriab/miniconda3/envs/addons/lib/libhdf5_hl.so.10 (0x00007f8e9f52e000)
+	libz.so.1 => /theoryfs2/ds/loriab/miniconda3/envs/addons/lib/libz.so.1 (0x00007f8e9f318000)
+	libc.so.6 => /lib64/libc.so.6 (0x00007f8e9ef57000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f8ea11be000)
+  ```
+
+* baked-in advantages
+  * except for ship-along dependencies like hdf5, no more dependent libraries than longstanding binary
+  * 
+
+
+### Three Use Cases
+
+* User
+  * one package supplies full-featured exe: `conda install psi4`
+
+* Core Developer
+  * supplies his own psi4 compilation (probably a git clone)
+  * one packages supplies add-ons and dependencies
