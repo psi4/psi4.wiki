@@ -23,4 +23,9 @@
 * Binary should be as full-featured, not lean-featured, wrt addons for users
 * Plugins should be accessible via the binary executable, to be helpful for new developers
 * Developers should have both efficient compile and full-featured build. (It does no good for developers to keep getting vexed at addon build problems, disabling the addon, and never seeing if it plays well with development code.)
-* Most of an addon code should remain outside the Psi4 repo
+* Most of an addon code should remain outside the Psi4 repo for the developer to maintain, enhance features, & interface elsewhere
+* As much as possible, developers and users should be using the same built code
+* When multiple approximately equal paths, follow the anaconda rut
+* Dynamically linking pieces we can ship with isn't nearly so bad as dynamically linking system/gcc/gxx/mkl libraries that may not be present or may conflict btwn native and shipped
+
+### 
