@@ -71,9 +71,42 @@ cdsgroup@bash:psinet:/theoryfs2/ds/cdsgroup/psi4-compile/psi4rdr/psi4public/objd
 	/lib64/ld-linux-x86-64.so.2 (0x00007f8ea11be000)
   ```
 
+* with `chemps2` and `pcmsolver` _linked_ in:
+  ```bash
+	linux-vdso.so.1 =>  (0x00007fff44723000)
+	libutil.so.1 => /lib64/libutil.so.1 (0x00007f0a2cf65000)
+	libm.so.6 => /lib64/libm.so.6 (0x00007f0a2cc63000)
+	librt.so.1 => /lib64/librt.so.1 (0x00007f0a2ca5b000)
+	libdl.so.2 => /lib64/libdl.so.2 (0x00007f0a2c856000)
+	libpython2.7.so.1.0 => /theoryfs2/ds/cdsgroup/psi4-install/miniconda/envs/boostenv/lib/libpython2.7.so.1.0 (0x00007f0a2c473000)
+	libpthread.so.0 => /lib64/libpthread.so.0 (0x00007f0a2c257000)
+	libchemps2.so.1 => /theoryfs2/ds/loriab/miniconda3/envs/addons/lib/libchemps2.so.1 (0x00007f0a2b70f000)
+	libpcm.so.1 => /theoryfs2/ds/loriab/miniconda3/envs/addons/lib/libpcm.so.1 (0x00007f0a29c1e000)
+	libgsl.so.0 => /theoryfs2/ds/loriab/miniconda3/envs/addons/lib/libgsl.so.0 (0x00007f0a297dc000)
+	libgslcblas.so.0 => /theoryfs2/ds/loriab/miniconda3/envs/addons/lib/libgslcblas.so.0 (0x00007f0a2959c000)
+	libhdf5.so.10 => /theoryfs2/ds/loriab/miniconda3/envs/addons/lib/libhdf5.so.10 (0x00007f0a290e5000)
+	libhdf5_hl.so.10 => /theoryfs2/ds/loriab/miniconda3/envs/addons/lib/libhdf5_hl.so.10 (0x00007f0a28ec7000)
+	libz.so.1 => /theoryfs2/ds/loriab/miniconda3/envs/addons/lib/libz.so.1 (0x00007f0a28cb0000)
+	libc.so.6 => /lib64/libc.so.6 (0x00007f0a288ef000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f0a2d18f000)
+	libiomp5.so => /theoryfs2/ds/loriab/miniconda3/envs/addons/lib/./libiomp5.so (0x00007f0a285ab000)
+	libgcc_s.so.1 => /lib64/libgcc_s.so.1 (0x00007f0a28395000)
+  ```
+
 * baked-in advantages
   * except for ship-along dependencies like hdf5, no more dependent libraries than longstanding binary
-  * 
+  * we get to declare ready-to-use add-ons
+  * we tie together compatible versions of add-on and psi4
+
+* baked-in disadvantages
+  *
+
+* linked-in advantages
+  * download count is true
+  * developer could distribute add-on w/o releasing source
+
+* linked-in disadvantages
+  * user could update add-on independently and (unless version explicitly excluded) get incompatible psi4/add-on combo
 
 
 ### Three Use Cases
@@ -83,4 +116,15 @@ cdsgroup@bash:psinet:/theoryfs2/ds/cdsgroup/psi4-compile/psi4rdr/psi4public/objd
 
 * Core Developer
   * supplies his own psi4 compilation (probably a git clone)
-  * one packages supplies add-ons and dependencies
+  * one package supplies add-ons and dependencies (these are `.so`): `conda install psi4metapackage`
+  * own (or conda) compilers and blas, pre-built others: `setup --cc icc ... --meta-dir /path/to/conda/metapackage`
+
+* Add-on Developer
+  * writes a `FindAddon.cmake` and `ConfigAddon.cmake` in psi4
+  * implements both static and dynamic lib targets (easy in CMake)
+  * informs us so that add-on can be built from psinet (for static compatibility)
+  * either implements an orderable version system (so can build nightly) or informs us when time to rebuild package
+
+* Plugin Developer
+  * uses package psi4 and add-ons
+  * own compilers and blas (in which case only Makefile help is `psi4-config`) or conda compilers and blas (in which case Makefile is ready-to-go). see discussion at https://github.com/psi4/psi4public/issues/214 .
