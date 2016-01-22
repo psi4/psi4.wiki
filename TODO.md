@@ -31,7 +31,6 @@
     - [ ] make sure Additional authors gets additionally populated in code and also website
     - [ ] update copyright anywhere to 2016
     - [ ] new set of output.ref
-    - 
 - [x] Delete/update obsolete build information (INSTALL.rst, INSTALL_CMAKE).  See email chain CDS 8/13/15 for more related to-do
 - [x] Incorporate upgraded CI code and new DF-MCSCF code (Daniel Smith)
 - [ ] Update capabilities list and associated driver wrapper functions
