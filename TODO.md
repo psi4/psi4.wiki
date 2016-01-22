@@ -34,7 +34,7 @@
   - [ ] UHF DF-MP2 [117](https://github.com/psi4/psi4public/issues/107)
   - [ ] review energy argument names for occ/dfocc methods
 - [ ] Check with Ugur about any new features he's added
-- [ ] Review and prioritize existing Git Issues
+- [x] Review and prioritize existing Git Issues
 - [x] Create release notes
 - [ ] Tickets marked [confirm-or-deny](https://github.com/psi4/psi4public/labels/confirm-or-deny) need user (as opposed to developer) experience
 - [ ] R/U/RO HF/KS settle discussion in [103](https://github.com/psi4/psi4public/issues/103) also touched upon in [priv101](https://github.com/psi4/psi4/issues/101) about going to ``reference`` ``R``, ``RO``, ``U``, ``CU``, or ``auto`` that chooses according to mol and mtd. also removing energy/grad/freq arguments ``rhf``, ``uhf``, ``rohf``. Agreement summarized in [117](https://github.com/psi4/psi4public/issues/117)  **AJ** [118](https://github.com/psi4/psi4public/issues/118)
@@ -76,7 +76,10 @@
 - [x] Set up user forums
 - [x] Add user forum link to navigation panel in upper right of psicode.org
 - [ ] Develop announcements of the release
-
+      - [x] Create YouTube Channel and link from psicode.net
+      - [x] Create video introducing Psi4 to users
+      - [x] Create video introducing Psi4 to developers
+      - [ ] Create tutorial videos
 
 As time allows
 ---
