@@ -27,6 +27,11 @@
 - [ ] Remove unused/attic code
 - [ ] Remove libchkpt
 - [ ] As many of the [1.0 Milestones](https://github.com/psi4/psi4public/milestones/1.0.0) as possible (e.g., PCM-UHF fails to converge, Finalize ChemPS2, etc.)
+    - [ ] make sure (dirty) isn't in the outfile header along with the git info. It's not supposed to be there when the source clone is clean.
+    - [ ] make sure Additional authors gets additionally populated in code and also website
+    - [ ] update copyright anywhere to 2016
+    - [ ] new set of output.ref
+    - 
 - [x] Delete/update obsolete build information (INSTALL.rst, INSTALL_CMAKE).  See email chain CDS 8/13/15 for more related to-do
 - [x] Incorporate upgraded CI code and new DF-MCSCF code (Daniel Smith)
 - [ ] Update capabilities list and associated driver wrapper functions
@@ -42,7 +47,7 @@
 - [ ] Record SAPT total interaction energies as PSI variables for methods introduced in Trent's paper (sSAPT, deltaMP2, etc.) (Lori) [37](https://github.com/psi4/psi4public/issues/37)
 - [ ] Get Psi to print the name of the aux basis it is using (Lori)
 - [ ] Stop or warn if using a nonsensical fitting basis set (e.g., fallback QZ fitting basis not ok if primary set is 6Z) (Lori)
-- [ ] Fix PK algorithm for conventional SCF (Jerome?)
+- [ ] Fix PK algorithm for conventional SCF (Jerome)
 - [x] Split quicktests into quick and medium tests for faster quick tests (Sam, York)
 
 
