@@ -1,3 +1,7 @@
+Key Information For Developers
+------------------------------
+* We have set up a [Developer News and Discussion category](http://forum.psicode.org/c/developer-news) under our [user forum](http://forum.psicode.org).  We will use this instead of a developers' email list.  Go to the category, click "About the Developer News and Discussion category", and select "Watching" to get an email notification of any posts (or "Tracking" if you just want to be emailed when somebody mentions you or replies to you).  To communicate with other developers, do it here.
+
 Frequently Asked Questions
 --------------------------
 * [How to name keywords in ``src/bin/psi4/read_options.cc`` ](BestPractices#how-to-name-keywords-in-srcbinpsi4read_optionscc)
