@@ -68,9 +68,9 @@ Here we grab the global Wavefunction again, build a new Wavefunction, and then s
 * The returned Wavefunction can (and probably should) be of a derived class.
 * Wavefunctions *should* first be initialized and have a separate `compute` call that runs the method. Many wavefunctions already do this C++ side, we are moving more of these calls python side.
 * Python-side `energy` function should always return a python float:
-    * `psi4.energy('SCF', wfn=None, options=None, return_wfn=False)`
-        * `wfn=None` means not initialized (i.e., use the current base Wavefunction)
-        * `options=None` means grab `Psi::enviroment.options` since we're not messing (much) w/options at present
+    * `psi4.energy('SCF', ref_wfn=None, options=None, return_wfn=False)`
+        * `ref_wfn=None` means not initialized (i.e., use the current base Wavefunction)
+        * `options=None` means grab `Psi::enviroment.options` since we're not messing (much) w/options at present (future change)
         * `return_wfn=True` means return the tuple `(E, Wfn)`, and not the conventional `E`.
     * The `energy` function can accept wavefunctions and options objects and additionally return the wavefunction itself if requested.
     * If the wavefunction is not returned in this particular example it will be garbage collected by python.
@@ -94,16 +94,16 @@ Here we grab the global Wavefunction again, build a new Wavefunction, and then s
 rhf_energy, rhf_wfn = energy('SCF', return_wfn=True)
 
 # Here we could do OMP2 or many other orbital guesses.
-cisd_energy, cisd_wfn = energy('CISD', rhf_wfn, return_wfn=True)
+cisd_energy, cisd_wfn = energy('CISD', ref_wfn=rhf_wfn, return_wfn=True)
 # 8Jan2016 note: getting back a Wfn so most things that act on it should be generic Wfn-taking but through Python duck-typing, advanced applications can still use it as a CIWfn
 cisd_wfn.compute_nos()
 # 8Jan2016 note: line above is perhaps in future compute_nos(cisd_wfn) which preserves immutability of wfn
 
-casscf_energy, casscf_wfn = energy('CASSCF', cisd_wfn, return_wfn=True)
+casscf_energy, casscf_wfn = energy('CASSCF', ref_wfn=cisd_wfn, return_wfn=True)
 casscf_wfn.opdm("A").print_out() # Print the alpha OPDM
 
 # Run a RAS calculation using the same CISD NO's
-rasscf_energy, rasscf_wfn = energy('RASSCF', cisd_wfn, return_wfn=True)
+rasscf_energy, rasscf_wfn = energy('RASSCF', ref_wfn=cisd_wfn, return_wfn=True)
 
 # Current behavior is retained
 casscf_energy = energy('CASSCF')
@@ -118,17 +118,15 @@ def energy      -> lib/python/proc.py: def run_detci
 ```python
 lib/python/proc.py
 
-def run_detci(name, wavefunction, options, **kwargs):
+def run_detci(name, **kwargs):
 
     # Reference/options setup
     # Alternatively this could be moved to the `energy` call itself
-    if wavefunction == None:
-        ref_wfn = psi4.wavefunction()  # Grab from globals
-        scf_helper(ref_wfn)            # Check if we need to first run SCF
-    if options == None:
-        opts = psi4.options()
+    ref_wfn = kwargs.get('ref_wfn', None)
+    if ref_wfn is None:
+        ref_wfn = scf_helper(name)            # Check if we need to first run SCF
 
-    ciwfn = psi4.CIWavefunction(ref_wfn, opts)
+    ciwfn = psi4.CIWavefunction(ref_wfn)
     ciwfn.compute_energy()
     return ciwfn
 ```
