@@ -88,3 +88,23 @@ Some of these libraries may not be found correctly.
 
 After running your own regression tests you may have some tests fail.  At this point there are some tests that fail on all systems.  So as a good programmer you will want to know if the failed jobs were broken or if you broke them.  Try this link:
 [CTest Dashboard](https://testboard.org/cdash/index.php?project=Psi)
+
+---
+###<a name="psi4so"></a>How to build Psi4 as an importable python module / shared object library
+
+A ``cmake`` target is available to build ``$objdir/bin/psi4.so``. Minimal recompilation is required when the executable target ``$objdir/bin/psi`` from ``make psi4`` has already been built. Note that forming ``psi4.so`` requires linking against Boost as shared libraries (not Psi4's default) or as archives compiled with ``-fpic`` (also not Psi4's default). The easiest way to get a compatible Boost is to let Psi4 build its internal Boost after changing ``set(Boost_USE_STATIC_LIBS    ON)`` to ``OFF`` in ``$top-level-psi4-dir/cmake/ConfigBoost.cmake``.
+
+```bash
+>>> make psi4so
+```
+
+After building, a simple python script like the below should print ``CC-PVDZ``. Note that building ``psi4.so`` gets you http://psicode.org/psi4manual/master/autodoc_psimod.html (the C++ guts), not http://psicode.org/psi4manual/master/energy.html (the driver). The best route to a user-friendly Psi4 using the shared library is in the works.
+
+```python
+import sys
+sys.path.append('$objdir/bin')
+import psi4
+
+psi4.set_global_option('BASIS', 'CC-PVDZ')
+print psi4.get_option('SCF', 'BASIS')
+```
