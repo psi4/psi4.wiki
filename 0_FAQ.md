@@ -21,6 +21,7 @@ More FAQ for developers [here](DevelHome)
 0. [How to get ``cmake`` on a Mac](8_FAQ_Contents#getcmakemac)
 0. [How to configure code to use high angular momentum basis sets](2_Planning#setupmaxameri)
 0. [How to set CMake and Preprocessor options through the ``setup`` script](2_Planning#setupd)
+0. [How to build Psi4 as an importable python module / shared object library](8_FAQ_Contents#psi4so)
 
 ### Running Psi4
 0. [How to fix error ``RuntimeError: value for ERI``](2_Planning#erroreriam)
