@@ -25,7 +25,7 @@ Whenever you make a commit of moderate import (such that you might want to tell 
 0.14-2-g24242c3
     ```
 
-  * Use annotated tags. Don't put the "v" for version only label. MAJOR.minor ONLY!
+  * Use annotated tags. Don't put the "v" for version only label. MAJOR.minor ONLY! Note that creating a release through the GitHub interface only uses lightweight tags not annotated tags.
 
     ```bash
 >>> git tag -a 0.15 -m 'now with ECPs'
