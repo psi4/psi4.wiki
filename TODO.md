@@ -22,10 +22,10 @@
   - [ ] [168](https://github.com/psi4/psi4public/issues/168) (pywrap-freq-e-sowreap, remove from make tests) (Lori)
   - [x] [190](https://github.com/psi4/psi4public/issues/190) (various dfomp tests)
   - [x] EFP energy test cases 
-- [ ] Deprecate initializing modules from Process::Environment::Wavefunction.  Pass wavefunction objects into modules instead (Daniel Smith)
-- [ ] Remove transqt and transqt2
-- [ ] Remove unused/attic code
-- [ ] Remove libchkpt
+- [x] Deprecate initializing modules from Process::Environment::Wavefunction.  Pass wavefunction objects into modules instead (Daniel Smith)
+- [x] Remove transqt and transqt2
+- [x] Remove unused/attic code
+- [x] Remove libchkpt
 - [ ] As many of the [1.0 Milestones](https://github.com/psi4/psi4public/milestones/1.0.0) as possible (e.g., PCM-UHF fails to converge, Finalize ChemPS2, etc.)
     - [ ] make sure (dirty) isn't in the outfile header along with the git info. It's not supposed to be there when the source clone is clean.
     - [ ] make sure Additional authors gets additionally populated in code and also website
@@ -36,11 +36,11 @@
 - [ ] Update capabilities list and associated driver wrapper functions
   - [x] Ugur's DF/CD-MP3 code
   - [ ] UHF DF-MP2 [117](https://github.com/psi4/psi4public/issues/107)
-  - [ ] review energy argument names for occ/dfocc methods
-- [ ] Check with Ugur about any new features he's added
+  - [x] review energy argument names for occ/dfocc methods
+- [x] Check with Ugur about any new features he's added
 - [x] Review and prioritize existing Git Issues
 - [x] Create release notes
-- [ ] Tickets marked [confirm-or-deny](https://github.com/psi4/psi4public/labels/confirm-or-deny) need user (as opposed to developer) experience
+- [x] Tickets marked [confirm-or-deny](https://github.com/psi4/psi4public/labels/confirm-or-deny) need user (as opposed to developer) experience
 - [ ] R/U/RO HF/KS settle discussion in [103](https://github.com/psi4/psi4public/issues/103) also touched upon in [priv101](https://github.com/psi4/psi4/issues/101) about going to ``reference`` ``R``, ``RO``, ``U``, ``CU``, or ``auto`` that chooses according to mol and mtd. also removing energy/grad/freq arguments ``rhf``, ``uhf``, ``rohf``. Agreement summarized in [117](https://github.com/psi4/psi4public/issues/117)  **AJ** [118](https://github.com/psi4/psi4public/issues/118)
 - [x] Record SAPT terms as PSI variables (Jerome)
 - [ ] Record SAPT total interaction energies as PSI variables for methods introduced in Trent's paper (sSAPT, deltaMP2, etc.) (Lori) [37](https://github.com/psi4/psi4public/issues/37)
@@ -54,7 +54,7 @@
 - [ ] Fix examples in user manual that do not actually run (David, Lori) [149](https://github.com/psi4/psi4public/issues/149)
 - [ ] Document how to create a user-defined basis set (Lori) [43](https://github.com/psi4/psi4public/issues/43)
 - [x] Decide what version number we're working toward. [Notes](https://github.com/psi4/psi4public/wiki/Versioning) and in particular, first [reference therein](http://semver.org/) *Resolution: use versioning as described in Notes*
-- [ ] Review what docs go where. build-docs on wiki? class-docs in doxygen? all else in sphinx?
+- [x] Review what docs go where. build-docs on wiki? class-docs in doxygen? all else in sphinx?
 - [X] Review binary installation instructions at [here](http://psicode.org/psi4manual/master/conda.html#quick-installation) (Dom)
 - [x] Review cmake build instructions at [here](https://github.com/psi4/psi4public/wiki) (Dom)
 - [ ] Look through entire users' manual for any obsolete / incorrect / incomplete information [109](https://github.com/psi4/psi4public/issues/109) [116](https://github.com/psi4/psi4public/issues/116)
@@ -62,12 +62,13 @@
       - [x] Review second half of manual (theoretical methods and later) for clarity (Jeff)
       - [x] Review all test cases in manual for accuracy (Trent) [149](https://github.com/psi4/psi4public/issues/149)
       - [x] Ensure short introductions to theory and associated references are in manual (Wallace)
-      - [ ] Review Programmers' Manual part of manual 
+      - [ ] Review Programmers' Manual part of manual
+      - [ ] update post-wfn-pass
 - [ ] Complete updates to psi4public wiki regarding any user or compilation information
 - [x] Provide input for Website team regarding organization and content of user forums
 - [ ] Finalize CheMPS2 integration [150](https://github.com/psi4/psi4public/issues/150) (get working in binary, and add Interfaces page to documentation)
-- [ ] Add documentation and test case for frozen cartesian optimizations (Rollin)
-- [ ] Add QM/MM documentation (Andy)
+- [x] Add documentation and test case for frozen cartesian optimizations (Rollin)
+- [x] Add QM/MM documentation (Andy)
 - [x] Make sure X2C is documented (Francesco, Prakash, or Wallace - target for mid-Dec)
 
 ### Website Team
@@ -79,11 +80,11 @@
 - [x] Review / decommision obsolete websites that may confuse people Googling psi4 (we recently had a query about MPI in Psi4 based on sirius pages) [112](https://github.com/psi4/psi4public/issues/112)
 - [x] Set up user forums
 - [x] Add user forum link to navigation panel in upper right of psicode.org
-- [ ] Develop announcements of the release
+- [x] Develop announcements of the release
       - [x] Create YouTube Channel and link from psicode.net
       - [x] Create video introducing Psi4 to users
       - [x] Create video introducing Psi4 to developers
-      - [ ] Create tutorial videos
+      - [x] Create tutorial videos
 
 As time allows
 ---
@@ -98,7 +99,7 @@ As time allows
 * Resolve whether or not there is a bug in ROHF updates
 * Review status of stability analysis code; finish for RHF->RHF, UHF->UHF, ROHF->ROHF, and RHF->UHF if possible
 * [x] RHF and UHF QCSCF code completed (Daniel Smith)
-* [ ] Fix bug in ROHF QCSCF code (Hessian seems off)
+* [x] Fix bug in ROHF QCSCF code (Hessian seems off)
 * [ ] Mac binary distribution [49](https://github.com/psi4/psi4public/issues/49)
-* Implement one-step DF-MCSCF (Daniel Smith and David)
+* [ ] Implement one-step DF-MCSCF (Daniel Smith and David)
 * [ ] Find bug in FNO-DF-CCSD(T) for large cases on i7-5930K [209](https://github.com/psi4/psi4public/issues/209)
