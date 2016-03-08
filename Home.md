@@ -15,7 +15,7 @@ Acquiring, Configuring, Compiling, Testing, and Installing Psi4
    0. [How to interact with Psi3](1_Obtaining#psi3sourceforge)
 0. [What are the requirements for building Psi4](2_Planning#coredepend)
 0. [How to build Psi4](3_Building#builddetailed)
-0. [Frequently Asked Questions](8_FAQ_Contents)
+0. [Frequently Asked Questions](O_FAQ)
 
 Information for Developers
 --------------------------
