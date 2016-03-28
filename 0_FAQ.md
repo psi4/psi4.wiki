@@ -22,6 +22,7 @@ More FAQ for developers [here](DevelHome)
 0. [How to configure code to use high angular momentum basis sets](2_Planning#setupmaxameri)
 0. [How to set CMake and Preprocessor options through the ``setup`` script](2_Planning#setupd)
 0. [How to build Psi4 as an importable python module / shared object library](8_FAQ_Contents#psi4so)
+0. [How to force use of pre-built Boost libraries on Mac](9_Boost#boostbrew)
 
 ### Running Psi4
 0. [How to fix error ``RuntimeError: value for ERI``](2_Planning#erroreriam)
