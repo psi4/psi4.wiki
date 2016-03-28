@@ -65,6 +65,8 @@ In Psi4, [Boost](www.boost.org) connects the core compiled C++ code with the fle
 
   * Minimum allowed version: ``1.55`` (May 2015)
 
+  * Not allowed version: ``1.60`` due to https://github.com/psi4/psi4/issues/243
+
   * Psi4 links against *static* (e.g. ``libboost_filesystem-1_57.a``) not dynamic (i.e., ``.so`` or ``.dylib``) libraries
 
   * Required Compiled Boost Modules:
@@ -85,5 +87,9 @@ In Psi4, [Boost](www.boost.org) connects the core compiled C++ code with the fle
   * Mac Homebrew ``boost-python`` _not_ ``boost``
   * Fedora Linux: ``boost``, ``boost-devel``, ``boost-static``
      * For python3: ``boost-python3`` and ``boost-python3-devel``
+
+* #####<a name="macboostbrew"></a> How to force use of pre-built Boost libraries on Mac
+
+  On Mac, CMake can cling too closely to directories where it has found other needed components such that ``setup --boost-incdir=PATH and --boost-libdir=PATH`` appears to detect the Boost in PATH but at link-time actually uses a System or Homebrew Boost that CMake has otherwise detected. (Link may actually fail if otherwise-detected Boost is unsuitable.) The quick solution is to unlink/hide otherwise-detected Boost through ``brew unlink boost boost-python``. Details at https://github.com/psi4/psi4/issues/313.
 
 ---
