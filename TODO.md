@@ -26,11 +26,11 @@
 - [x] Remove transqt and transqt2
 - [x] Remove unused/attic code
 - [x] Remove libchkpt
-- [ ] As many of the [1.0 Milestones](https://github.com/psi4/psi4public/milestones/1.0.0) as possible (e.g., PCM-UHF fails to converge, Finalize ChemPS2, etc.)
-    - [ ] make sure (dirty) isn't in the outfile header along with the git info. It's not supposed to be there when the source clone is clean.
-    - [ ] make sure Additional authors gets additionally populated in code and also website
-    - [ ] update copyright anywhere to 2016
-    - [ ] new set of output.ref
+- [x] As many of the [1.0 Milestones](https://github.com/psi4/psi4public/milestones/1.0.0) as possible (e.g., PCM-UHF fails to converge, Finalize ChemPS2, etc.)
+    - [x] make sure (dirty) isn't in the outfile header along with the git info. It's not supposed to be there when the source clone is clean.
+    - [x] make sure Additional authors gets additionally populated in code and also website
+    - [x] update copyright anywhere to 2016
+    - [x] new set of output.ref
 - [x] Delete/update obsolete build information (INSTALL.rst, INSTALL_CMAKE).  See email chain CDS 8/13/15 for more related to-do
 - [x] Incorporate upgraded CI code and new DF-MCSCF code (Daniel Smith)
 - [ ] Update capabilities list and associated driver wrapper functions
