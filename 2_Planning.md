@@ -56,7 +56,7 @@ Each of the items below is an independent additional capability that can be buil
 * Psi4 Documentation (available pre-built at http://www.psicode.org/psi4manual/master/index.html)
 
   * LaTeX <http://latex-project.org>
-  * Sphinx (1.1 or higher) <http://sphinx-doc.org>
+  * Sphinx (1.1, 1.2, or 1.3) <http://sphinx-doc.org>
   * dvipng (for LaTeX math in html) <http://savannah.nongnu.org/projects/dvipng>
   * Perl (for some auto-documentation scripts) <http://perl.org>
 
