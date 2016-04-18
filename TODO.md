@@ -118,8 +118,9 @@ Notes for the meeting
 * [ ] [350](https://github.com/psi4/psi4/issues/350)
 * [ ] [351](https://github.com/psi4/psi4/issues/351)
 * [ ] [352](https://github.com/psi4/psi4/issues/352)
-* [ ] [XXX](https://github.com/psi4/psi4/issues/XXX)
-* [ ] [XXX](https://github.com/psi4/psi4/issues/XXX)
+* [ ] [353](https://github.com/psi4/psi4/issues/353)
+* [ ] [216](https://github.com/psi4/psi4/issues/216)
+main capabilities table
 * [ ] [XXX](https://github.com/psi4/psi4/issues/XXX)
 * [ ] [XXX](https://github.com/psi4/psi4/issues/XXX)
 * [ ] [XXX](https://github.com/psi4/psi4/issues/XXX)
