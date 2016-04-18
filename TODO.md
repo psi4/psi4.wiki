@@ -105,17 +105,28 @@ As time allows
 * [ ] Find bug in FNO-DF-CCSD(T) for large cases on i7-5930K [209](https://github.com/psi4/psi4public/issues/209)
 
 ### 19 Apr 2016
+Notes for the meeting
+* Everyone work from a branch on a fork of psi4/psi4 (https://github.com/psi4/psi4/wiki/1_Obtaining#forkpsi4public)
+* If you're working on docs, make sure your `sphinx-build --version` is >=1.1 and <1.4 . `conda install sphinx=1.3`
+* If your commit should close a ticket 999, include `usual commit message fixes psi4/psi4#999`
+* Shout if you notice anything in docs that looks like it ought to be clickable but isn't clicking
 * [ ] [249](https://github.com/psi4/psi4/issues/249)
 * [ ] [179](https://github.com/psi4/psi4/issues/179)
 * [ ] [349](https://github.com/psi4/psi4/issues/349)
 * [ ] [213](https://github.com/psi4/psi4/issues/213)
+* [ ] [149](https://github.com/psi4/psi4/issues/149)
+* [ ] [350](https://github.com/psi4/psi4/issues/350)
+* [ ] [351](https://github.com/psi4/psi4/issues/351)
+* [ ] [352](https://github.com/psi4/psi4/issues/352)
 * [ ] [XXX](https://github.com/psi4/psi4/issues/XXX)
 * [ ] [XXX](https://github.com/psi4/psi4/issues/XXX)
 * [ ] [XXX](https://github.com/psi4/psi4/issues/XXX)
 * [ ] [XXX](https://github.com/psi4/psi4/issues/XXX)
+* [ ] [XXX](https://github.com/psi4/psi4/issues/XXX)
+* [ ] [XXX](https://github.com/psi4/psi4/issues/XXX)
+* [ ] LAB has a Lithium with SCF bug report to investigate if you'd rather not do docs
 * [ ] Get executive decision on [279](https://github.com/psi4/psi4/issues/279) . LAB favors no-change.
 * [ ] CDS: move your green caution block http://psicode.org/psi4manual/master/tutorial.html#geometry-optimization-and-vibrational-frequency-analysis to thermo.rst?
 * [ ] DGAS: check hessian example [2], gradient example [1] for numpy correctness
-
-* [ ] 
+* [ ] TDC: does test case cc5 really need 12gb? max memory of test suite otherwise is 1gb
 * [ ] 
