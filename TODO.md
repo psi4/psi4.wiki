@@ -103,3 +103,19 @@ As time allows
 * [ ] Mac binary distribution [49](https://github.com/psi4/psi4public/issues/49)
 * [ ] Implement one-step DF-MCSCF (Daniel Smith and David)
 * [ ] Find bug in FNO-DF-CCSD(T) for large cases on i7-5930K [209](https://github.com/psi4/psi4public/issues/209)
+
+### 19 Apr 2016
+* [ ] [249](https://github.com/psi4/psi4/issues/249)
+* [ ] [179](https://github.com/psi4/psi4/issues/179)
+* [ ] [349](https://github.com/psi4/psi4/issues/349)
+* [ ] [213](https://github.com/psi4/psi4/issues/213)
+* [ ] [XXX](https://github.com/psi4/psi4/issues/XXX)
+* [ ] [XXX](https://github.com/psi4/psi4/issues/XXX)
+* [ ] [XXX](https://github.com/psi4/psi4/issues/XXX)
+* [ ] [XXX](https://github.com/psi4/psi4/issues/XXX)
+* [ ] Get executive decision on [279](https://github.com/psi4/psi4/issues/279) . LAB favors no-change.
+* [ ] CDS: move your green caution block http://psicode.org/psi4manual/master/tutorial.html#geometry-optimization-and-vibrational-frequency-analysis to thermo.rst?
+* [ ] DGAS: check hessian example [2], gradient example [1] for numpy correctness
+
+* [ ] 
+* [ ] 
