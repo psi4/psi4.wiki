@@ -93,17 +93,6 @@ Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for
 >>> git pull origin master
   ```
 
-* ##### Contribute Back
-
-  Not applicable _unless core developer, in which case:_
-
-  ```bash
-# on branch master
->>> git pull origin master
->>> git push origin master
-  ```
-
-
 ---
 ### <a name="clonepsi4private"></a>Clone from Private Mirror GitHub Repository
 
@@ -126,17 +115,6 @@ Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for
 # on branch master
 >>> git pull origin master
   ```
-
-* ##### Contribute Back
-
-  Core developers can store private branches at will. Commits to master are eligible for publishing on the public repository.
-
-  ```bash
-# on branch master
->>> git pull origin master
->>> git push origin master
-  ```
-
 
 ---
 ### <a name="forkpsi4public"></a>Fork from Public GitHub Repository
@@ -165,12 +143,13 @@ Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for
   Locally, [update your fork](https://help.github.com/articles/syncing-a-fork/) from the parent repository and store on GitHub at your fork.
 
   ```bash
-# on branch master
->>> git pull origin master
+# on branch working_branch
 >>> git fetch upstream
->>> git merge upstream/master
->>> git push origin master
+>>> git rebase upstream/master
+>>> git push origin working_branch
   ```
+  
+   Remember: Working in the master branch of a fork is considered bad practice.
 
 * ##### Contribute Back
 
@@ -202,14 +181,13 @@ Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for
 
 * ##### Get Updates
 
-  Locally, [update your fork](https://help.github.com/articles/syncing-a-fork/) from the parent repository and store on GitHub at your fork.
+  Locally, [update your fork](https://help.github.com/articles/syncing-a-fork/) from the parent repository and store on GitHub at your fork. psi4private/master should never be modified by humans.
 
   ```bash
 # on branch master
 >>> git pull origin master
 >>> git fetch upstream
 >>> git merge upstream/master
->>> git push origin master
   ```
 
 * ##### Contribute Back
