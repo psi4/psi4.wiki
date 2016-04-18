@@ -110,26 +110,26 @@ Notes for the meeting
 * If you're working on docs, make sure your `sphinx-build --version` is >=1.1 and <1.4 . `conda install sphinx=1.3`
 * If your commit should close a ticket 999, include `usual commit message fixes psi4/psi4#999`
 * Shout if you notice anything in docs that looks like it ought to be clickable but isn't clicking
-* [ ] [249](https://github.com/psi4/psi4/issues/249)
-* [ ] [179](https://github.com/psi4/psi4/issues/179)
-* [ ] [349](https://github.com/psi4/psi4/issues/349)
-* [ ] [213](https://github.com/psi4/psi4/issues/213)
+* Note that I'm marking all of these [1.0.0 milestone](https://github.com/psi4/psi4/milestones/1.0.0) for sorting convenience, but some are less pressing and more for variety of skill levels.
 * [ ] [149](https://github.com/psi4/psi4/issues/149)
+* [ ] [179](https://github.com/psi4/psi4/issues/179)
+* [ ] [213](https://github.com/psi4/psi4/issues/213)
+* [ ] [216](https://github.com/psi4/psi4/issues/216)
+* [ ] [249](https://github.com/psi4/psi4/issues/249)
+* [ ] [349](https://github.com/psi4/psi4/issues/349)
 * [ ] [350](https://github.com/psi4/psi4/issues/350)
 * [ ] [351](https://github.com/psi4/psi4/issues/351)
 * [ ] [352](https://github.com/psi4/psi4/issues/352)
 * [ ] [353](https://github.com/psi4/psi4/issues/353)
-* [ ] [216](https://github.com/psi4/psi4/issues/216)
+* [ ] [355](https://github.com/psi4/psi4/issues/355)
 * main capabilities table
 * units pass
-* libint or libint2 download
 * [ ] [XXX](https://github.com/psi4/psi4/issues/XXX)
 * [ ] [XXX](https://github.com/psi4/psi4/issues/XXX)
 * [ ] [XXX](https://github.com/psi4/psi4/issues/XXX)
-* [ ] [XXX](https://github.com/psi4/psi4/issues/XXX)
-* [ ] LAB has a Lithium with SCF bug report to investigate if you'd rather not do docs
-* [ ] Get executive decision on [279](https://github.com/psi4/psi4/issues/279) . LAB favors no-change.
+* [ ] LAB has a bug report on Lithium with SCF to investigate if you'd rather not do docs
+* [ ] Get executive decision on [279](https://github.com/psi4/psi4/issues/279). LAB favors no change.
+* [ ] Get executive decision on Others section of http://psicode.org/psi4manual/master/basissets_byelement.html . Are some of these too close to widespread abbreviations of common basis sets or abbreviations that molpro allows? Shall we rename?
 * [ ] CDS: move your green caution block http://psicode.org/psi4manual/master/tutorial.html#geometry-optimization-and-vibrational-frequency-analysis to thermo.rst?
 * [x] DGAS: check hessian example [2], gradient example [1] for numpy correctness
 * [ ] TDC: does test case cc5 really need 12gb? max memory of test suite otherwise is 1gb
-* [ ] 
