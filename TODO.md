@@ -120,7 +120,9 @@ Notes for the meeting
 * [ ] [352](https://github.com/psi4/psi4/issues/352)
 * [ ] [353](https://github.com/psi4/psi4/issues/353)
 * [ ] [216](https://github.com/psi4/psi4/issues/216)
-main capabilities table
+* main capabilities table
+* units pass
+* libint or libint2 download
 * [ ] [XXX](https://github.com/psi4/psi4/issues/XXX)
 * [ ] [XXX](https://github.com/psi4/psi4/issues/XXX)
 * [ ] [XXX](https://github.com/psi4/psi4/issues/XXX)
@@ -128,6 +130,6 @@ main capabilities table
 * [ ] LAB has a Lithium with SCF bug report to investigate if you'd rather not do docs
 * [ ] Get executive decision on [279](https://github.com/psi4/psi4/issues/279) . LAB favors no-change.
 * [ ] CDS: move your green caution block http://psicode.org/psi4manual/master/tutorial.html#geometry-optimization-and-vibrational-frequency-analysis to thermo.rst?
-* [ ] DGAS: check hessian example [2], gradient example [1] for numpy correctness
+* [x] DGAS: check hessian example [2], gradient example [1] for numpy correctness
 * [ ] TDC: does test case cc5 really need 12gb? max memory of test suite otherwise is 1gb
 * [ ] 
