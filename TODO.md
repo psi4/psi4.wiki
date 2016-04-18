@@ -111,6 +111,7 @@ Notes for the meeting
 * If your commit should close a ticket 999, include `usual commit message fixes psi4/psi4#999`
 * Shout if you notice anything in docs that looks like it ought to be clickable but isn't clicking
 * Note that I'm marking all of these [1.0.0 milestone](https://github.com/psi4/psi4/milestones/1.0.0) for sorting convenience, but some are less pressing and more for variety of skill levels.
+* [ ] [109](https://github.com/psi4/psi4/issues/109)
 * [ ] [149](https://github.com/psi4/psi4/issues/149)
 * [ ] [179](https://github.com/psi4/psi4/issues/179)
 * [ ] [213](https://github.com/psi4/psi4/issues/213)
