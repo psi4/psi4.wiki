@@ -274,7 +274,7 @@ Substituting the source directory ``$top-level-psi4-dir``, compilation directory
 
     ```
     setenv PATH $objdir/bin:$PATH
-    setenv PSIDATADIR $top-level-psi4-dir/lib
+    setenv PSIDATADIR $top-level-psi4-dir/share
     setenv PSI_SCRATCH /path/to/existing/writable/local-not-network/directory/for/scratch/files
     ```
 
@@ -282,7 +282,7 @@ Substituting the source directory ``$top-level-psi4-dir``, compilation directory
 
     ```
     export PATH=$objdir/bin:$PATH
-    export PSIDATADIR=$top-level-psi4-dir/lib
+    export PSIDATADIR=$top-level-psi4-dir/share
     export PSI_SCRATCH=/path/to/existing/writable/local-not-network/directory/for/scratch/files
     ```
 
@@ -321,7 +321,7 @@ Run Psi4.
 ``$PSIDATADIR`` is an environment variable containing the location of the non-compiled parts of the Psi4 codebase (e.g., Python driver, basis sets, databases, EFP fragments). When Psi4 is _installed_, the location of these components is known relative to the executable, so the location is set internally. When Psi4 is run from the _compilation directory_, the relative location is not known, so the value must be explicitly set:
 
   * in the shell
-    * ``csh``/``tcsh``: ``setenv PSIDATADIR $top-level-psi4-dir/lib``
-    * ``sh``/``bash``: ``export PSIDATADIR=$top-level-psi4-dir/lib``
-  * or at runtime: ``psi4 -p $top-level-psi4-dir/lib``
+    * ``csh``/``tcsh``: ``setenv PSIDATADIR $top-level-psi4-dir/share``
+    * ``sh``/``bash``: ``export PSIDATADIR=$top-level-psi4-dir/share``
+  * or at runtime: ``psi4 -p $top-level-psi4-dir/share``
 
