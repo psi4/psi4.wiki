@@ -135,4 +135,4 @@ Notes for the meeting
 * [ ] CDS: move your green caution block http://psicode.org/psi4manual/master/tutorial.html#geometry-optimization-and-vibrational-frequency-analysis to thermo.rst?
 * [x] DGAS: check hessian example [2], gradient example [1] for numpy correctness
 * [x] TDC: does test case cc5 really need 12gb? max memory of test suite otherwise is 1gb
-* [ ] JG: are there any more SAPT-ct versions needed?
+* [x] JG: are there any more SAPT-ct versions needed? => No, we have all of them already.
