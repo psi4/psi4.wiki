@@ -122,7 +122,7 @@ Notes for the meeting
 * [ ] [350](https://github.com/psi4/psi4/issues/350)
 * [ ] [351](https://github.com/psi4/psi4/issues/351)
 * [ ] [352](https://github.com/psi4/psi4/issues/352)
-* [ ] [353](https://github.com/psi4/psi4/issues/353) Brandon
+* [x] [353](https://github.com/psi4/psi4/issues/353) Brandon
 * [ ] [355](https://github.com/psi4/psi4/issues/355) Jet
 * [ ] Testing gdma(), pcmsolver(), chemps2() Trent
 * main capabilities table
