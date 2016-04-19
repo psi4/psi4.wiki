@@ -130,9 +130,9 @@ Notes for the meeting
 * [ ] [357](https://github.com/psi4/psi4/issues/357)
 * [ ] [238](https://github.com/psi4/psi4/issues/238) Ryan
 * [x] LAB has a bug report on Lithium with SCF to investigate if you'd rather not do docs
-* [ ] Get executive decision on [279](https://github.com/psi4/psi4/issues/279). LAB favors no change.
+* [x] Get executive decision on [279](https://github.com/psi4/psi4/issues/279). LAB favors no change.
 * [ ] Get executive decision on Others section of http://psicode.org/psi4manual/master/basissets_byelement.html . Are some of these too close to widespread abbreviations of common basis sets or abbreviations that molpro allows? Shall we rename?
-* [ ] CDS: move your green caution block http://psicode.org/psi4manual/master/tutorial.html#geometry-optimization-and-vibrational-frequency-analysis to thermo.rst?
+* [x] CDS: move your green caution block http://psicode.org/psi4manual/master/tutorial.html#geometry-optimization-and-vibrational-frequency-analysis to thermo.rst?
 * [x] DGAS: check hessian example [2], gradient example [1] for numpy correctness
 * [x] TDC: does test case cc5 really need 12gb? max memory of test suite otherwise is 1gb
 * [x] JG: are there any more SAPT-ct versions needed? => No, we have all of them already.
