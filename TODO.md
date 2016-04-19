@@ -115,7 +115,7 @@ Notes for the meeting
 * [ ] [109](https://github.com/psi4/psi4/issues/109) Jerome
 * [ ] [149](https://github.com/psi4/psi4/issues/149)
 * [ ] [179](https://github.com/psi4/psi4/issues/179)
-* [ ] [213](https://github.com/psi4/psi4/issues/213)
+* [ ] [213](https://github.com/psi4/psi4/issues/213) DGAS
 * [ ] [216](https://github.com/psi4/psi4/issues/216) Evangelista
 * [ ] [249](https://github.com/psi4/psi4/issues/249) Jeff
 * [ ] [349](https://github.com/psi4/psi4/issues/349)
