@@ -40,10 +40,46 @@ namespace MyLib{
 
 All Psi4 contributions need to be in the `psi` namespace and then should be in a namespace specific to your library.
 
-Constness
----------
+## Constness
 
 The const keywords is one of the most misunderstood and underused keywords in C++. Because it's easy to make sure it's in code at the time of writing, and almost impossible to add back in later, you should be aware of what const means and how to use it. Many good explanations can be found on the web, such as ​http://duramecho.com/ComputerInformation/WhyHowCppConst.html and http://www.cprogramming.com/tutorial/const_correctness.html.
+
+A quick summary.  As you probably can gather `const` means something is supposed to not change.  This is pretty straightforward in most cases, _e.g._:
+
+~~~{.cpp}
+void MyFxn(const &Variable);
+~~~
+
+In this code our fxn, `MyFxn` takes a reference to a variable `Variable` and agrees not to change it.  In general, when writing a function you should strive to take only const arguments; this of course is not always practical, but striving for it will go a long way.  
+
+There's a few gotcha's for const that are worth pointing out:
+~~~{.cpp}
+const double* Mat;
+double const* Mat;
+~~~
+These are actually equivalent and both mean the data pointed to by `Mat` is const.
+~~~{.cpp}
+double *const Mat;
+~~~
+This means the pointer is const, _i.e._ you can't do:
+~~~{.cpp}
+double *const Mat;
+Mat=new double[9];
+~~~
+Const can also be on member functions:
+~~~{.cpp}
+struct MyClass{
+void MyFxn()const;
+ };
+~~~
+
+this means that calling `MyClass::MyFxn()` will not change the state of MyClass.  With C++11 we have a new related const-ness concept: `constexpr`.  This is sort of an inline but additionally signifies that the result of the function are constant for the literal input it is given.  This is typically for computing literal values, _e.g._ to compute a factorial:
+
+~~~{.cpp}
+int factorial(int n)constexpr{
+    return n==1? 1 : n*factorial(n-1);
+}
+~~~
 
 Pass by Reference or Pointer
 ----------------------------
