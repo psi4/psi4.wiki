@@ -1,48 +1,44 @@
-Good Programming Practices
-==========================
+#Good Programming Practices
 
-Boost
------
+##Contents
+[Namespaces](#NAMESPACES)
+[Naming Options](#NAME_OPTIONS)
 
-Explicitly add the boost namespace to any method or class used from Boost. The MADNESS library has at least one name conflict with Boost (shared_ptr). Adding ``using namespace boost;`` does not solve the problem. Instead of ::
 
-    using namespace boost;  
-    shared_ptr<Matrix> a;    // BAD
+##<a name="NAMESPACES"></a> Namespaces
+Namespaces are a coding concept that are designed to prevent clashes between various libraries.  For example it is relatively common to define a wrapper function `Print` for printing.  For every library that your project links against the odds of someone else having also defined a `Print` function increases.  In C++, to put our `Print` function in a namespace _MyNamespace_ we simply write:
 
-do ::
+~~~{.cpp}
+namespace MyNamespace{
+   void Print();
+}
+~~~
 
-    boost::shared_ptr<Matrix> a;    // GOOD
+In Python this is done automatically for us by using the name of the file as a sort of namespace.  In both C++ and Python namespaces admittedly make the name of an object/class longer to type; so there is a propensity to try to shorten the name.  So let's talk about good and bad ways to do this.  One common way to accomplish this in C++ is:
 
-Or you can typedef the boost:: away::
+~~~{.cpp}
+using namespace MyNamespace;
+~~~
 
-    typedef boost::shared_ptr<Matrix> SharedMatrix;   // Also GOOD
-    SharedMatrix a;
+However, this should only be done in `.cpp` files or else you have essentially gotten rid of the namespace.  More specifically, header files should always contain the full type (_e.g._ `MyNamespace::Print()`) to avoid clashes.  Now that we can use C++11, there's a better way though (still only in `.cpp` files):
 
-Namespaces
-----------
+~~~{.cpp}
+using MyNamespace::Print();
 
-Libraries are namespace protected::
+//Some time later
+Print();//This will call MyNamespace::Print();
+~~~
 
-    namespace psi {
+That is we can pull in just the function we want; we no longer have to pull in all of the `MyNamespace` namespace.  In general, in Psi4 your files should have the following namespace structure:
 
-        // my library code goes here
-    }
+~~~{.cpp}
+namespace psi{
+namespace MyLib{
+}//End namespace MyLib
+}//End namespace psi
+~~~
 
-Modules should have an addition namespace protecting them::
-
-    namespace psi { namespace my_great_code {
-
-         // my great code goes here
-
-    } }
-
-In header files, do not use any of the following statements, or derivations of them::
-
-    using namespace std;
-    using namespace boost;
-    using namespace psi;
-
-Using any of the statements above in a header file could cause conflicts between different parts of the code or libraries we are compiling against. Feel free to use them in your source files.
+All Psi4 contributions need to be in the `psi` namespace and then should be in a namespace specific to your library.
 
 Constness
 ---------
@@ -148,8 +144,8 @@ Do not include superfluous header files in your source code. This results in slo
 ---
 
 
-How to name keywords in ``src/bin/psi4/read_options.cc`` 
---------------------------------------------------------
+##<a name="NAME_OPTIONS"></a> How to name keywords in ``src/bin/psi4/read_options.cc``
+
 
 A few guidelines for standardizing option names among modules.
 
@@ -199,10 +195,3 @@ A few guidelines for standardizing option names among modules.
 * Properties should be governed by a PROPERTIES array for the root of interest or by a PROPERTIES_ALL array for all roots in a multi-root calc. Since no module conforms to this right now, use PROPERTY alone and PROP in multi-part option as PROP_ROOT, PROP_ALL, PROP_SYM to conform.
 * Use DF (not ri) for density-fitting and resolution-of-the-identity option names. Only the basis sets are staying as -RI since that's what EMSL uses.
 * more to come, perhaps
-
-
-Programmer gotchas
-------------------
-
-* When pushing a wave function onto Process:environment via Process::environment.set_wavefunction(boost::shared_ptr<Wavefunction> yourwfn), be sure to reset the checkpt_ object by chkpt_.reset() before yourwfn goes out of scope.  Neglecting to do so results in a segfault.
-
