@@ -93,6 +93,11 @@ installing Psi. More detail is given [here](3_Building#builddetailed).
     ```bash
 >>> make install
     ```
+
+0. ##### Configure Runtime
+
+    To run Psi4 after installation, you need to configure a few variables:
+
     * [How to run installed Psi4](2_Planning#runfromprefix)
     * [How to run Psi4 from the compilation directory](2_Planning#runfromobjdir)
 
