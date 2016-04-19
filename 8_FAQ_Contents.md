@@ -108,3 +108,48 @@ import psi4
 psi4.set_global_option('BASIS', 'CC-PVDZ')
 print psi4.get_option('SCF', 'BASIS')
 ```
+
+---
+###<a name="condapymacrequest"></a>How to fix ``No module named request`` or ``urllib`` on Mac
+
+When you get an error like the below on Mac, it means that your `which python` is conda/anaconda python, but Psi4 is linked against system python (this can happen even if you pass anaconda python into cmake).
+
+```bash
+Traceback (most recent call last):
+  File "/Users/johndoe/psi4/share/python/inputparser.py", line 38, in <module>
+    import pubchem
+  File "/Users/johndoe/psi4/share/python/pubchem.py", line 47, in <module>
+    from urllib.request import urlopen
+ImportError: No module named request
+```
+
+The library dependency of your executable will look something like below. Note the exact name (may be a full path) to the python library, in this case `libpython2.7.dylib`.
+
+```bash
+>>> otool -L bin/psi4
+bin/psi4:
+	libpython2.7.dylib (compatibility version 2.7.0, current version 2.7.0)
+	/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLAPACK.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 120.1.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1225.1.1)
+```
+
+Now find the full name of your anaconda python library, in this case `/Users/johndoe/anaconda//lib/libpython2.7.dylib`. Now run `install_name_tool -change` on your executable as below.
+
+```bash
+>>> export PYTHONHOME=/Users/johndoe/anaconda
+>>> install_name_tool -change libpython2.7.dylib $PYTHONHOME/lib/libpython2.7.dylib bin/psi4
+```
+
+Now, the linked python library is the conda/anaconda and all is well. This will have to be repeated upon recompilation.
+
+```bash
+>>> otool -L bin/psi4
+bin/psi4:
+	/Users/johndoe/anaconda/lib/libpython2.7.dylib (compatibility version 2.7.0, current version 2.7.0)
+	/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLAPACK.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 120.1.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1225.1.1)
+```
