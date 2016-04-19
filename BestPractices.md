@@ -1,8 +1,16 @@
 #Good Programming Practices
+This page is meant to give you some tips and tricks regarding what are some good programming practices to adopt when contributing to Psi4.  At the moment it largely focuses on C++, but similar ideas apply to Python in most scenarios.
+
 
 ##Contents
-[Namespaces](#NAMESPACES)
-[Naming Options](#NAME_OPTIONS)
+- [Using Namespaces Effectively](#NAMESPACES)
+- [Using Constness Correctly](#CONSTNESS)
+- [Passing By References and Pointers](#REFERENCE)
+  - [Smart Pointers](#SMART_POINTERS)
+  - [RValues](#RVALUES)
+- [Documenting Your Code](#DOCUMENTATION)
+- [Naming Options](#NAME_OPTIONS)
+- [Other C++11 Tidbits](#TIDBITS)
 
 
 ##<a name="NAMESPACES"></a> Namespaces
@@ -40,9 +48,9 @@ namespace MyLib{
 
 All Psi4 contributions need to be in the `psi` namespace and then should be in a namespace specific to your library.
 
-## Constness
+##<a name="CONSTNESS"></a>Constness
 
-The const keywords is one of the most misunderstood and underused keywords in C++. Because it's easy to make sure it's in code at the time of writing, and almost impossible to add back in later, you should be aware of what const means and how to use it. Many good explanations can be found on the web, such as ​http://duramecho.com/ComputerInformation/WhyHowCppConst.html and http://www.cprogramming.com/tutorial/const_correctness.html.
+The const keywords is one of the most misunderstood and underused keywords in C++. Because it's easy to make sure it's in code at the time of writing, and almost impossible to add back in later, you should be aware of what const means and how to use it. Many good explanations can be found on the web, such as ​[Why How Cpp Const](http://duramecho.com/ComputerInformation/WhyHowCppConst.html) and [Const Correctness](http://www.cprogramming.com/tutorial/const_correctness.html).
 
 A quick summary.  As you probably can gather `const` means something is supposed to not change.  This is pretty straightforward in most cases, _e.g._:
 
@@ -81,14 +89,83 @@ int factorial(int n)constexpr{
 }
 ~~~
 
-Pass by Reference or Pointer
+####<a name="REFERENCE"></a> Pass by Reference or Pointer
 ----------------------------
+The default way to pass an object in C++ is by copy.  For example,
+~~~{.cpp}
+void MyFxn(Type Variable);
+~~~
+Here we are passing an object of type `Type` called variable by copy.  This is fine for small objects like integers and doubles, but when we are passing large arrays the copy becomes very expensive.  To get around this
+C++ allows you to pass an object by reference or pointer.  In general, you should prefer references over pointers as the syntax is nicer and the meaning tends to be clearer (it's worth mentioning to somewhat more advanced users that polymorphism works with references as well, i.e. a function that takes a reference to the base class can be called with a derived class).  To pass by reference:
+~~~{.cpp}
+void MyFxn(Type& Variable);
+~~~
+and by pointer:
+~~~{.cpp}
+void MyFxn(Type* Variable);
+~~~
+Note that you are actually passing the object so in the two above code snippets you should assume that `MyFxn` changes your input (if it doesn't it should be using the `const` keyword).  
 
-Smart Pointers
---------------
+References make it clear that `MyFxn` isn't responsible for the memory associated with `Variable` since the memory was necessarily allocated before the call (there's no such thing as a `NULL` reference) and only under rare circumstances, that you hopefully will never encounter,  should you call delete on a reference (consider it a convention that you never call delete on a reference).  Pointers on the other hand are somewhat more ambiguous, in particular who is responsible for the memory associated with `Variable`.  Should you have allocated it before calling `MyFxn`?  Is `MyFxn` going to delete it?  Again C++11 helps us.
 
-Doxygen
--------
+###<a name="SMART_POINTER"></a>Smart Pointers
+Note:  Previously smart pointers were only available in the Boost library, but have since become part of the C++11 standard so instead of seeing for example `std::shared_ptr` you may see `boost::shared_ptr` throughout the source code, but this section applies equally to both.  However, this does not imply that the two types of shared pointers are compatible with one another (they are not).  You should consider the `boost` versions deprecated and start using the `std` versions when possible.
+
+As mentioned in the previous section, pointers carry some ambiguity as to memory semantics.  Partially to avoid this there exists two types of smart pointer: `unique_ptr`'s and `shared_ptr`'s.  In general you will want to use the former so let's consider that one first.  Basic usage is:
+~~~{.cpp}
+{
+  //For the time being you have to do this because of a C++11 oversight
+  std::unique_ptr<Type> MyPtr(new Type());
+  //,but once we can use C++14 you should do
+  std::unique_ptr<Type> MyPtr=std::make_unique<Type>();
+  if(MyPtr){ //Will be true if MyPtr holds memory and false otherwise
+      //Do something with MyPtr like:
+      MyPtr->MyFxn();//Calls Type::MyFxn()
+  }//End if
+}//End first scope
+~~~
+The code is pretty simple at this level, but behind the scenes a lot happens.  First we allocate some memory and give it to the unique pointer.  That pointer is now responsible for that memory and will delete it when that pointer goes out of scope (presently at the last right curly bracket).  You are not responsible for calling delete on it, nor should any subfunctions do so either (although there isn't really a reason for a function to take an unique_ptr, but that's besides the point).  As the name `unique_ptr` should suggest, only one pointer can point to the memory at a given time.  Hence:
+
+~~~{.cpp}
+std::unique_ptr<Type> MyPtr(new Type()), AnotherPtr;
+AnotherPtr=MyPtr;
+bool Point2SameThing=AnotherPtr==MyPtr;//This is false
+if(MyPtr){}//This is false, MyPtr is not managing anything
+if(AnotherPtr){}//This is true
+~~~
+
+The other type of smart pointer is the `shared_ptr`.  Because `unique_ptr` relies on move semantics, which weren't available until C++11 it was common throughout Psi4 to use `boost::shared_ptr` in many situations where one would have wanted `unique_ptr`.  Please, try to break from this habit and only use `shared_ptr` when you really need it.   As the name `shared_ptr` suggests the memory it points to is shared.  Thus repeating the example above:
+~~~{.cpp}
+//C++11 does have this function
+std::shared_ptr<Type> MyPtr=std::make_shared(), AnotherPtr;
+AnotherPtr=MyPtr;
+if(AnotherPtr==MyPtr){}//This is True
+if(MyPtr){}//This is true
+if(AnotherPtr){}//This is true
+MyPtr.reset();//MyPtr is now NULL
+if(MyPtr){}//So this is now false
+if(AnotherPtr){}//This is still true
+~~~
+As the last three lines try to demonstrate `shared_ptr` keeps track of how many `shared_ptr` instances still point to the memory so that the memory is only freed when no one is still using it.  `shared_ptr` should only be used when multiple instances need to share the same memory and they all need to be responsible for it.  If you are just passing a large chunk of memory consider passing by reference.  
+
+I guess I should note the third type which is `weak_ptr`.  If you are using this I highly suspect you are misusing `shared_ptr`.  Basically `weak_ptr` allows you to break cyclic `shared_ptr` cycles (canonical example if an instance of class A contains a shared_ptr to an instance of class B, which contains a shared_ptr to the same instance of class A).  If you made one of them a `weak_ptr` the cycle breaks.
+
+##<a name="RVALUE"></a>
+With C++11 we have a new type of reference the "RValue" reference.  If you don't know the difference between an rvalue and an lvalue, you should probably just skip this section as compilers typically implement this sort of thing for you already (it's called copy elision).  We now just have a syntax for it.  Basically it boils down to if you have a function:
+~~~{.cpp}
+Type MyFxn(){
+   return Type();
+}
+~~~
+as written this function returns a copy of an unnamed temporary of Type, but that unnamed object is created just to be copied and then destroyed; seems silly.  What if there is a way to tell the compiler to just give me the original object and don't copy it.  That's where RValue references come in.  If my object knows how to be constructed from an rvalue we can do this:
+~~~{.cpp}
+//Calls Type::operator(Type &&)
+Type MyObject=std::move(MyFxn());
+~~~
+The double ampersand is the rvalue reference.
+
+##<a name="DOCUMENTATION"></a>Doxygen
+
 
 Make sure you comment all code! Doxygen provides a very neat way of producing HTML documentation for a project. Full details are provided ​here, but in a nutshell you should do the following. A function with the signature ::
 
@@ -231,3 +308,48 @@ A few guidelines for standardizing option names among modules.
 * Properties should be governed by a PROPERTIES array for the root of interest or by a PROPERTIES_ALL array for all roots in a multi-root calc. Since no module conforms to this right now, use PROPERTY alone and PROP in multi-part option as PROP_ROOT, PROP_ALL, PROP_SYM to conform.
 * Use DF (not ri) for density-fitting and resolution-of-the-identity option names. Only the basis sets are staying as -RI since that's what EMSL uses.
 * more to come, perhaps
+
+##<a name="TIDBITS"></a> Other C++11 Tidbits
+
+###Range-Based For Loops
+The C++ way of iterating over a container is to use iterators.  For any object that has iterators that are accessible with `begin()` and `end()` we can use a range-based for loop:
+~~~{.cpp}
+std::vector<double> AnArray;
+double sum=0.0;
+for(const auto& di: AnArray){
+   //auto here is double
+   sum+=di;
+}
+~~~
+This is also the only recommended acceptable use of `auto`.
+
+###Constructor Delegation
+This is a fancy name for chaining constructors together:
+~~~{.cpp}
+class MyClass{
+   int i_;
+   int j_;
+   public:
+      MyClass(int i, int j):i_(i),j_(j){}
+      MyClass(int i):MyClass(i,0){}
+      MyClass():MyClass(0){}
+};
+~~~
+For objects that have very advanced setup steps this can save us from a lot of copy/paste (or a factored general initialization function).  In the scenario above we build the class up by calling chaining the constructors.  Many novice C++ users have likely tried this, and pre-C++11 it was a compiler error, but now you can do it.
+
+###Variadic Templates
+Most people have experience with the `printf` function which takes an arbitrary number of arguments.  Such functions are called variadic functions.  There's a problem with the old way, they are not type safe.  One of the powerful aspects of a strongly typed language is well types.  Now we have a way to do this in a type safe way: variadic templates.  Basically the syntax is:
+~~~{.cpp}
+template<typename T,typename... Args>
+void MyFxn(T arg1, Args...args){
+   //Do stuff with args, likely by recursion as:
+   //MyFxn(args...);
+}
+~~~
+Typically you unpack the arguments one by one via recursion, where the syntax above plucks the first argument out of the `args...` that was passed to it and then passes the remaining arguments on.  This implies that you need to specialize the `MyFxn` to the end recursion stage of no additional arguments (one gotcha of which is that the definition needs to come before the variadic template).  The syntax `typename... Args` means unpack all of the (possibly 0) remaining types in a "parameter pack" called `Args`.  Then we unpack all of the (possibly 0) actual instances which have types `Args` into a variable called `args`.  Finally, `args...` says drop all of the instances here.  Other than recursion you can also just dump the instances into an initializer list for say a vector or some other object.
+
+##Initializer Lists
+Before C++11 there wasn't a common way to initialize objects.  You had to go through the constructor or possibly through a series of member functions.  Now we have initializer lists, which provide a more standard interface.  We already could do this for array types, but now we can do it for all types.  The syntax for adding to it a user defined class is a bit involved so I'll skip that, but it provides a nice way to say initialize STL containers:
+~~~{.cpp}
+std::vector<int> MyVector={1,2,3,4,5,6};
+~~~
