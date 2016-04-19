@@ -102,7 +102,7 @@ As time allows
 * [x] Fix bug in ROHF QCSCF code (Hessian seems off)
 * [ ] Mac binary distribution [49](https://github.com/psi4/psi4public/issues/49)
 * [ ] Implement one-step DF-MCSCF (Daniel Smith and David)
-* [ ] Find bug in FNO-DF-CCSD(T) for large cases on i7-5930K [209](https://github.com/psi4/psi4public/issues/209)
+* [x] Find bug in FNO-DF-CCSD(T) for large cases on i7-5930K [209](https://github.com/psi4/psi4public/issues/209)
 
 ### 19 Apr 2016
 Notes for the meeting
