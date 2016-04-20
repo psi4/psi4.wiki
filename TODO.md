@@ -125,7 +125,8 @@ Notes for the meeting
 * [x] [353](https://github.com/psi4/psi4/issues/353) Brandon
 * [ ] [355](https://github.com/psi4/psi4/issues/355) Jet
 * [ ] Testing gdma(), pcmsolver(), chemps2() Trent
-* main capabilities table
+* [ ] Testing sapt psivars Lori
+* [ ] main capabilities table
 * [ ] [356](https://github.com/psi4/psi4/issues/356) DGAS
 * [x] [357](https://github.com/psi4/psi4/issues/357) DGAS
 * [x] [238](https://github.com/psi4/psi4/issues/238) Ryan
