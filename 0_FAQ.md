@@ -24,11 +24,14 @@ More FAQ for developers [here](DevelHome)
 0. [How to build Psi4 as an importable python module / shared object library](8_FAQ_Contents#psi4so)
 0. [How to force use of pre-built Boost libraries on Mac](9_Boost#boostbrew)
 0. [How to fix ``No module named request`` or ``urllib`` on Mac](8_FAQ_Contents#condapymacrequest)
+0. [How do I set up the scratch directory ?](8_FAQ_Contents#psi4scratch)
 
 ### Running Psi4
 0. [How to fix error ``RuntimeError: value for ERI``](2_Planning#erroreriam)
 0. [How to run installed Psi4](2_Planning#runfromprefix)
 0. [How to run Psi4 from the compilation directory](2_Planning#runfromobjdir)
+0. [How do I retain specific Psi4 scratch files ?](8_FAQ_Contents#psi4fileretention)
+0. [How to use Psi4 within a PBS queue ?](8_FAQ_Contents#psi4PBS)
 
 ### Testing 
 0. [How to see ``ctest`` testing errors](4_Testing#testsoutput)
