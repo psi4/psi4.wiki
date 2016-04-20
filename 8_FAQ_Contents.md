@@ -153,3 +153,28 @@ bin/psi4:
 	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 120.1.0)
 	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1225.1.1)
 ```
+---
+###<a name="psi4scratch"></a>How do I set up the scratch directory ?
+
+The scratch directory is where Psi4 stores potentially large files during computation. It should thus be on a local, fast disk to minimize any computational inefficiencies caused by I/O. The scratch directory is commonly set up through the [``PSI_SCRATCH``](http://www.psicode.org/psi4manual/master/external.html#envvar-PSI_SCRATCH) environment variable:
+
+  For csh/tcsh:
+```
+    setenv PSI_SCRATCH /scratch/user
+```
+  For bash:
+```
+    export PSI_SCRATCH=/scratch/user
+```
+
+ See also the more general [scratch documentation](http://www.psicode.org/psi4manual/master/external.html#scratch-file-and-elementary-restart).
+
+---
+###<a name="psi4fileretention"></a>How do I retain specific Psi4 files ?
+
+You can set up a specific path for Psi4 scratch file and keep them for later use through the [``psi4_io``](http://www.psicode.org/psi4manual/master/external.html#scratch-file-and-elementary-restart) handler.
+
+---
+###<a name="psi4PBS"></a>How to use Psi4 within a PBS queue ?
+
+You will usually need to set up a PBS job script that is setting all necessary environment variables, making sure the scratch directories are set up, and invokes the executable. An [example](http://www.psicode.org/psi4manual/master/external.html#pbs-job-file) PBS script is provided in the manual, but make sure to also consult your own PBS documentation for appropriate setup.
