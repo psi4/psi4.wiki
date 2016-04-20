@@ -117,7 +117,7 @@ Notes for the meeting
 * [ ] [179](https://github.com/psi4/psi4/issues/179)
 * [ ] [213](https://github.com/psi4/psi4/issues/213) DGAS
 * [ ] [216](https://github.com/psi4/psi4/issues/216) Evangelista
-* [ ] [249](https://github.com/psi4/psi4/issues/249) Jeff
+* [X] [249](https://github.com/psi4/psi4/issues/249) Jeff
 * [ ] [349](https://github.com/psi4/psi4/issues/349) Lori
 * [ ] [350](https://github.com/psi4/psi4/issues/350)
 * [ ] [351](https://github.com/psi4/psi4/issues/351)
