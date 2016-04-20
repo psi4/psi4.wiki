@@ -112,13 +112,13 @@ Notes for the meeting
 * Shout if you notice anything in docs that looks like it ought to be clickable but isn't clicking
 * Note that I'm marking all of these [1.0.0 milestone](https://github.com/psi4/psi4/milestones/1.0.0) for sorting convenience, but some are less pressing and more for variety of skill levels.
 * If inspired to rework method pages, model table is http://psicode.org/psi4manual/master/occ.html#id33
-* [ ] [109](https://github.com/psi4/psi4/issues/109) Jerome
+* [x] [109](https://github.com/psi4/psi4/issues/109) Jerome
 * [ ] [149](https://github.com/psi4/psi4/issues/149)
 * [ ] [179](https://github.com/psi4/psi4/issues/179)
 * [ ] [213](https://github.com/psi4/psi4/issues/213) DGAS
 * [ ] [216](https://github.com/psi4/psi4/issues/216) Evangelista
 * [X] [249](https://github.com/psi4/psi4/issues/249) Jeff
-* [ ] [349](https://github.com/psi4/psi4/issues/349) Lori
+* [x] [349](https://github.com/psi4/psi4/issues/349) Lori
 * [ ] [350](https://github.com/psi4/psi4/issues/350)
 * [ ] [351](https://github.com/psi4/psi4/issues/351)
 * [ ] [352](https://github.com/psi4/psi4/issues/352)
