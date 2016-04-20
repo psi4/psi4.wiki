@@ -114,20 +114,20 @@ Notes for the meeting
 * If inspired to rework method pages, model table is http://psicode.org/psi4manual/master/occ.html#id33
 * [x] [109](https://github.com/psi4/psi4/issues/109) Jerome
 * [ ] [149](https://github.com/psi4/psi4/issues/149)
-* [ ] [179](https://github.com/psi4/psi4/issues/179)
-* [ ] [213](https://github.com/psi4/psi4/issues/213) DGAS
+* [ ] [179](https://github.com/psi4/psi4/issues/179) DGAS
+* [x] [213](https://github.com/psi4/psi4/issues/213) DGAS
 * [ ] [216](https://github.com/psi4/psi4/issues/216) Evangelista
 * [X] [249](https://github.com/psi4/psi4/issues/249) Jeff
 * [x] [349](https://github.com/psi4/psi4/issues/349) Lori
 * [ ] [350](https://github.com/psi4/psi4/issues/350)
-* [ ] [351](https://github.com/psi4/psi4/issues/351)
+* [ ] [351](https://github.com/psi4/psi4/issues/351) Lori
 * [ ] [352](https://github.com/psi4/psi4/issues/352)
 * [x] [353](https://github.com/psi4/psi4/issues/353) Brandon
 * [ ] [355](https://github.com/psi4/psi4/issues/355) Jet
 * [ ] Testing gdma(), pcmsolver(), chemps2() Trent
 * main capabilities table
 * [ ] [356](https://github.com/psi4/psi4/issues/356) DGAS
-* [ ] [357](https://github.com/psi4/psi4/issues/357) DGAS
+* [x] [357](https://github.com/psi4/psi4/issues/357) DGAS
 * [x] [238](https://github.com/psi4/psi4/issues/238) Ryan
 * [x] LAB has a bug report on Lithium with SCF to investigate if you'd rather not do docs
 * [x] Get executive decision on [279](https://github.com/psi4/psi4/issues/279). LAB favors no change.
