@@ -126,9 +126,9 @@ Notes for the meeting
 * [ ] [355](https://github.com/psi4/psi4/issues/355) Jet
 * [ ] Testing gdma(), pcmsolver(), chemps2() Trent
 * main capabilities table
-* [ ] [356](https://github.com/psi4/psi4/issues/356)
-* [ ] [357](https://github.com/psi4/psi4/issues/357)
-* [ ] [238](https://github.com/psi4/psi4/issues/238) Ryan
+* [ ] [356](https://github.com/psi4/psi4/issues/356) DGAS
+* [ ] [357](https://github.com/psi4/psi4/issues/357) DGAS
+* [x] [238](https://github.com/psi4/psi4/issues/238) Ryan
 * [x] LAB has a bug report on Lithium with SCF to investigate if you'd rather not do docs
 * [x] Get executive decision on [279](https://github.com/psi4/psi4/issues/279). LAB favors no change.
 * [ ] Get executive decision on Others section of http://psicode.org/psi4manual/master/basissets_byelement.html . Are some of these too close to widespread abbreviations of common basis sets or abbreviations that molpro allows? Shall we rename?
