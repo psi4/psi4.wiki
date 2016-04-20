@@ -170,7 +170,7 @@ The scratch directory is where Psi4 stores potentially large files during comput
  See also the more general [scratch documentation](http://www.psicode.org/psi4manual/master/external.html#scratch-file-and-elementary-restart).
 
 ---
-###<a name="psi4fileretention"></a>How do I retain specific Psi4 files ?
+###<a name="psi4fileretention"></a>How do I retain specific Psi4 scratch files ?
 
 You can set up a specific path for Psi4 scratch file and keep them for later use through the [``psi4_io``](http://www.psicode.org/psi4manual/master/external.html#scratch-file-and-elementary-restart) handler.
 
