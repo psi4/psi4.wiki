@@ -119,7 +119,7 @@ Notes for the meeting
 * [ ] [216](https://github.com/psi4/psi4/issues/216) Evangelista
 * [X] [249](https://github.com/psi4/psi4/issues/249) Jeff
 * [x] [349](https://github.com/psi4/psi4/issues/349) Lori
-* [ ] [350](https://github.com/psi4/psi4/issues/350)
+* [ ] [350](https://github.com/psi4/psi4/issues/350) bumped to 1.1
 * [ ] [351](https://github.com/psi4/psi4/issues/351) Lori
 * [ ] [352](https://github.com/psi4/psi4/issues/352) Lori
 * [x] [353](https://github.com/psi4/psi4/issues/353) Brandon
