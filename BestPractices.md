@@ -108,7 +108,7 @@ Note that you are actually passing the object so in the two above code snippets 
 
 References make it clear that `MyFxn` isn't responsible for the memory associated with `Variable` since the memory was necessarily allocated before the call (there's no such thing as a `NULL` reference) and only under rare circumstances-- that you hopefully will never encounter--  should you call delete on a reference (consider it a convention that you never call delete on a reference).  Pointers on the other hand are somewhat more ambiguous, in particular who is responsible for the memory associated with `Variable`.  Should you have allocated it before calling `MyFxn`?  Is `MyFxn` going to delete it?  Again C++11 helps us.
 
-###<a name="SMART_POINTER"></a>Smart Pointers
+###<a name="SMART_POINTERS"></a>Smart Pointers
 Note:  Previously smart pointers were only available in the Boost library, but they have since become part of the C++11 standard. So instead of seeing, for example, `std::shared_ptr` you may see `boost::shared_ptr` throughout the source code, but this section applies equally to both.  However, this does not imply that the two types of shared pointers are compatible with one another (they are not).  You should consider the `boost` versions deprecated and start using the `std` versions when possible.
 
 As mentioned in the previous section, pointers carry some ambiguity as to memory semantics.  Partially to avoid this, there exists two types of smart pointer: `unique_ptr`'s and `shared_ptr`'s.  In general you will want to use the former, so let's consider that one first.  Basic usage is:
@@ -137,7 +137,7 @@ if(AnotherPtr){}//This is true
 The other type of smart pointer is the `shared_ptr`.  Because `unique_ptr` relies on move semantics, which weren't available until C++11, it was common throughout Psi4 to use `boost::shared_ptr` in many situations where one would have wanted `unique_ptr`.  Please, try to break from this habit and only use `shared_ptr` when you really need it.   As the name `shared_ptr` suggests the memory it points to is shared.  Thus repeating the example above:
 ~~~{.cpp}
 //C++11 does have this function
-std::shared_ptr<Type> MyPtr=std::make_shared(), AnotherPtr;
+std::shared_ptr<Type> MyPtr=std::make_shared<Type>(), AnotherPtr;
 AnotherPtr=MyPtr;
 if(AnotherPtr==MyPtr){}//This is True
 if(MyPtr){}//This is true
