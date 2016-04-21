@@ -28,7 +28,10 @@ In Python this is done automatically for us by using the name of the file as a s
 using namespace MyNamespace;
 ~~~
 
-However, this should only be done in `.cpp` files or else you have essentially gotten rid of the namespace.  More specifically, header files should always contain the full type (_e.g._ `MyNamespace::Print()`) to avoid clashes.  Now that we can use C++11, there's a better way though (still only in `.cpp` files):
+This can be done globally in a file or inside a function definition. If done in a function definition, the statement only applies to that function body.
+Using it globally should only be done in `.cpp` files or else you have essentially gotten rid of the namespace (as it will apply to all headers included afterward and all source files that include it).  More specifically, header files should always contain the full type (_e.g._ `MyNamespace::Print()`) to avoid clashes, or `using` should be used in function definitions.
+
+In C++11, individual elements and be used as well (with the same caveats as above):
 
 ~~~{.cpp}
 using MyNamespace::Print();
@@ -348,8 +351,24 @@ void MyFxn(T arg1, Args...args){
 ~~~
 Typically you unpack the arguments one by one via recursion, where the syntax above plucks the first argument out of the `args...` that was passed to it and then passes the remaining arguments on.  This implies that you need to specialize the `MyFxn` to the end recursion stage of no additional arguments (one gotcha of which is that the definition needs to come before the variadic template).  The syntax `typename... Args` means unpack all of the (possibly 0) remaining types in a "parameter pack" called `Args`.  Then we unpack all of the (possibly 0) actual instances which have types `Args` into a variable called `args`.  Finally, `args...` says drop all of the instances here.  Other than recursion you can also just dump the instances into an initializer list for say a vector or some other object.
 
-##Initializer Lists
+###Initializer Lists
 Before C++11 there wasn't a common way to initialize objects.  You had to go through the constructor or possibly through a series of member functions.  Now we have initializer lists, which provide a more standard interface.  We already could do this for array types, but now we can do it for all types.  The syntax for adding to it a user defined class is a bit involved so I'll skip that, but it provides a nice way to, say, initialize STL containers:
 ~~~{.cpp}
 std::vector<int> MyVector={1,2,3,4,5,6};
+~~~
+
+###Aggregate Initialization
+Aggregate data types (commonly, structures without a constructor) can be initialized with similar syntax to initializer lists.
+
+~~~{.cpp}
+struct MyStruct {
+  int i;
+  double d;
+  std::string str;
+};
+
+void SomeFunction(void)
+{
+    MyStruct m{5, 3.14, "Some String"};
+}
 ~~~
