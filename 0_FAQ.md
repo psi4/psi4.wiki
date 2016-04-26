@@ -22,7 +22,7 @@ More FAQ for developers [here](DevelHome)
 0. [How to configure code to use high angular momentum basis sets](2_Planning#setupmaxameri)
 0. [How to set CMake and Preprocessor options through the ``setup`` script](2_Planning#setupd)
 0. [How to build Psi4 as an importable python module / shared object library](8_FAQ_Contents#psi4so)
-0. [How to force use of pre-built Boost libraries on Mac](9_Boost#boostbrew)
+0. [How to force use of pre-built Boost libraries on Mac](9_Boost#macboostbrew)
 0. [How to fix ``No module named request`` or ``urllib`` on Mac](8_FAQ_Contents#condapymacrequest)
 0. [How do I set up the scratch directory ?](8_FAQ_Contents#psi4scratch)
 
