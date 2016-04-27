@@ -116,7 +116,7 @@ Notes for the meeting
 * [ ] [149](https://github.com/psi4/psi4/issues/149)
 * [ ] [179](https://github.com/psi4/psi4/issues/179) DGAS
 * [x] [213](https://github.com/psi4/psi4/issues/213) DGAS
-* [ ] [216](https://github.com/psi4/psi4/issues/216) Evangelista
+* [x] [216](https://github.com/psi4/psi4/issues/216) Evangelista
 * [x] [249](https://github.com/psi4/psi4/issues/249) Jeff
 * [x] [349](https://github.com/psi4/psi4/issues/349) Lori
 * [ ] [350](https://github.com/psi4/psi4/issues/350) bumped to 1.1
@@ -126,8 +126,9 @@ Notes for the meeting
 * [ ] [355](https://github.com/psi4/psi4/issues/355) Jet
 * [ ] Testing gdma(), pcmsolver(), chemps2() Trent
 * [ ] Testing sapt psivars (esp. component sums) Lori
-* [ ] main capabilities table
+* [x] main capabilities table Lori
 * [ ] sos-mp2 seems to have shifted energies
+* [ ] dftd3 is refusing to run occasionally `env=lenv` problems, it seems
 * [ ] [356](https://github.com/psi4/psi4/issues/356) DGAS
 * [x] [357](https://github.com/psi4/psi4/issues/357) DGAS
 * [x] [238](https://github.com/psi4/psi4/issues/238) Ryan
