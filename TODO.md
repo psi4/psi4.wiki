@@ -130,6 +130,8 @@ Notes for the meeting
   * [x] main capabilities table Lori
   * [ ] sos-mp2 seems to have shifted energies
   * [ ] dftd3 is refusing to run occasionally `env=lenv` problems, it seems
+  * [ ] revamp docs for rearranged driver, impaired cbs
+  * [ ] cbs_wrapper needs merging by afternoon 4 May, so LAB can build binaries for workshop 5 May
 * [ ] [356](https://github.com/psi4/psi4/issues/356) DGAS (scheduled for closure)
 * [x] [357](https://github.com/psi4/psi4/issues/357) DGAS
 * [x] [238](https://github.com/psi4/psi4/issues/238) Ryan
