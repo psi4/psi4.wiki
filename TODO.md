@@ -114,7 +114,7 @@ Notes for the meeting
 * If inspired to rework method pages, model table is http://psicode.org/psi4manual/master/occ.html#id33
 * [x] [109](https://github.com/psi4/psi4/issues/109) Jerome
 * [ ] [149](https://github.com/psi4/psi4/issues/149)
-* [ ] [179](https://github.com/psi4/psi4/issues/179) DGAS
+* [ ] [179](https://github.com/psi4/psi4/issues/179) DGAS (scheduled for closure)
 * [x] [213](https://github.com/psi4/psi4/issues/213) DGAS
 * [x] [216](https://github.com/psi4/psi4/issues/216) Evangelista
 * [x] [249](https://github.com/psi4/psi4/issues/249) Jeff
@@ -123,13 +123,14 @@ Notes for the meeting
 * [x] [351](https://github.com/psi4/psi4/issues/351) Lori
 * [x] [352](https://github.com/psi4/psi4/issues/352) Lori
 * [x] [353](https://github.com/psi4/psi4/issues/353) Brandon
-* [ ] [355](https://github.com/psi4/psi4/issues/355) Jet
-* [ ] Testing gdma(), pcmsolver(), chemps2() Trent
-* [ ] Testing sapt psivars (esp. component sums) Lori
-* [x] main capabilities table Lori
-* [ ] sos-mp2 seems to have shifted energies
-* [ ] dftd3 is refusing to run occasionally `env=lenv` problems, it seems
-* [ ] [356](https://github.com/psi4/psi4/issues/356) DGAS
+* [ ] [355](https://github.com/psi4/psi4/issues/355) Jet bumped to 1.1
+* Unticketed
+  * [ ] Testing gdma(), pcmsolver(), chemps2() Trent
+  * [ ] Testing sapt psivars (esp. component sums) Lori
+  * [x] main capabilities table Lori
+  * [ ] sos-mp2 seems to have shifted energies
+  * [ ] dftd3 is refusing to run occasionally `env=lenv` problems, it seems
+* [ ] [356](https://github.com/psi4/psi4/issues/356) DGAS (scheduled for closure)
 * [x] [357](https://github.com/psi4/psi4/issues/357) DGAS
 * [x] [238](https://github.com/psi4/psi4/issues/238) Ryan
 * [x] LAB has a bug report on Lithium with SCF to investigate if you'd rather not do docs
