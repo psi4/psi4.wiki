@@ -1,7 +1,7 @@
 ## Polishing and Cleanup of Psi4 Prior to Release
 
 ### Development Team
-- [ ] **Fix failing test cases (or remove if they cannot be fixed)** 
+- [x] **Fix failing test cases (or remove if they cannot be fixed)** 
   - [x] [120](https://github.com/psi4/psi4public/issues/120) (fnocc1, intermittent failures)
   - [x] [121](https://github.com/psi4/psi4public/issues/121) (fnocc2, intermittent failures)
   - [x] lingering fnocc issues
@@ -19,7 +19,7 @@
   - [x] [132](https://github.com/psi4/psi4public/issues/132)
   - [x] [133](https://github.com/psi4/psi4public/issues/133) 
   - [x] [138](https://github.com/psi4/psi4public/issues/138) (mrcc-optfreq, Brandon)
-  - [ ] [168](https://github.com/psi4/psi4public/issues/168) (pywrap-freq-e-sowreap, remove from make tests) (Lori)
+  - [x] [168](https://github.com/psi4/psi4public/issues/168) (pywrap-freq-e-sowreap, remove from make tests) (Lori)
   - [x] [190](https://github.com/psi4/psi4public/issues/190) (various dfomp tests)
   - [x] EFP energy test cases 
 - [x] Deprecate initializing modules from Process::Environment::Wavefunction.  Pass wavefunction objects into modules instead (Daniel Smith)
@@ -33,9 +33,9 @@
     - [x] new set of output.ref
 - [x] Delete/update obsolete build information (INSTALL.rst, INSTALL_CMAKE).  See email chain CDS 8/13/15 for more related to-do
 - [x] Incorporate upgraded CI code and new DF-MCSCF code (Daniel Smith)
-- [ ] Update capabilities list and associated driver wrapper functions
+- [x] Update capabilities list and associated driver wrapper functions
   - [x] Ugur's DF/CD-MP3 code
-  - [ ] UHF DF-MP2 [117](https://github.com/psi4/psi4public/issues/107)
+  - [x] UHF DF-MP2 [117](https://github.com/psi4/psi4public/issues/107)
   - [x] review energy argument names for occ/dfocc methods
 - [x] Check with Ugur about any new features he's added
 - [x] Review and prioritize existing Git Issues
@@ -57,13 +57,13 @@
 - [x] Review what docs go where. build-docs on wiki? class-docs in doxygen? all else in sphinx?
 - [X] Review binary installation instructions at [here](http://psicode.org/psi4manual/master/conda.html#quick-installation) (Dom)
 - [x] Review cmake build instructions at [here](https://github.com/psi4/psi4public/wiki) (Dom)
-- [ ] Look through entire users' manual for any obsolete / incorrect / incomplete information [109](https://github.com/psi4/psi4public/issues/109) [116](https://github.com/psi4/psi4public/issues/116)
+- [x] Look through entire users' manual for any obsolete / incorrect / incomplete information [109](https://github.com/psi4/psi4public/issues/109) [116](https://github.com/psi4/psi4public/issues/116)
       - [x] Review first half of manual for clarity (Mutasem)
       - [x] Review second half of manual (theoretical methods and later) for clarity (Jeff)
       - [x] Review all test cases in manual for accuracy (Trent) [149](https://github.com/psi4/psi4public/issues/149)
       - [x] Ensure short introductions to theory and associated references are in manual (Wallace)
       - [ ] Review Programmers' Manual part of manual
-      - [ ] update post-wfn-pass
+      - [x] update post-wfn-pass
 - [ ] Complete updates to psi4public wiki regarding any user or compilation information
 - [x] Provide input for Website team regarding organization and content of user forums
 - [ ] Finalize CheMPS2 integration [150](https://github.com/psi4/psi4public/issues/150) (get working in binary, and add Interfaces page to documentation)
@@ -91,7 +91,7 @@ As time allows
 * [x] Make PCMsolver an externally-detectable module (Roberto)
 * [ ] Review coverage of test cases. [108](https://github.com/psi4/psi4public/issues/108)
 * [ ] Python 3 compatibility [priv86](https://github.com/psi4/psi4/issues/86), [110](https://github.com/psi4/psi4public/issues/110), [111](https://github.com/psi4/psi4public/issues/111) (Daniel Smith)
-* [ ] Make CI code work same as CC code in terms of property analysis user input (Daniel Smith)
+* [x] Make CI code work same as CC code in terms of property analysis user input (Daniel Smith)
 * [ ] Minor tweaks to usability (parser improvements, etc.) [114](https://github.com/psi4/psi4public/issues/114)
 * [ ] Complete updates to psi4public wiki regarding developer information
 * [ ] Test CUHF and update manual based on findings
@@ -100,7 +100,7 @@ As time allows
 * Review status of stability analysis code; finish for RHF->RHF, UHF->UHF, ROHF->ROHF, and RHF->UHF if possible
 * [x] RHF and UHF QCSCF code completed (Daniel Smith)
 * [x] Fix bug in ROHF QCSCF code (Hessian seems off)
-* [ ] Mac binary distribution [49](https://github.com/psi4/psi4public/issues/49)
+* [x] Mac binary distribution [49](https://github.com/psi4/psi4public/issues/49)
 * [ ] Implement one-step DF-MCSCF (Daniel Smith and David)
 * [x] Find bug in FNO-DF-CCSD(T) for large cases on i7-5930K [209](https://github.com/psi4/psi4public/issues/209)
 
