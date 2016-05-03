@@ -127,11 +127,12 @@ Notes for the meeting
 * Unticketed
   * [ ] Testing gdma(), pcmsolver(), chemps2() Trent
   * [ ] Testing sapt psivars (esp. component sums) Lori
-  * [x] main capabilities table Lori
+  * [x] main capabilities table Lori (still need crawford response)
   * [ ] sos-mp2 seems to have shifted energies
   * [ ] dftd3 is refusing to run occasionally `env=lenv` problems, it seems
   * [ ] revamp docs for rearranged driver, impaired cbs
-  * [ ] cbs_wrapper needs merging by afternoon 4 May, so LAB can build binaries for workshop 5 May
+  * [ ] cbs_wrapper needs merging by afternoon 4 May, so LAB can build binaries for workshop 5 May (not totally necessary. we can tell them this one line changes in future.)
+  * [ ] test and update psi4webmo interface for 1.0 (maybe Brandon)
 * [ ] [356](https://github.com/psi4/psi4/issues/356) DGAS (scheduled for closure)
 * [x] [357](https://github.com/psi4/psi4/issues/357) DGAS
 * [x] [238](https://github.com/psi4/psi4/issues/238) Ryan
