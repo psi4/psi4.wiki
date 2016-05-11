@@ -114,7 +114,7 @@ Notes for the meeting
 * If inspired to rework method pages, model table is http://psicode.org/psi4manual/master/occ.html#id33
 * [x] [109](https://github.com/psi4/psi4/issues/109) Jerome
 * [ ] [149](https://github.com/psi4/psi4/issues/149)
-* [ ] [179](https://github.com/psi4/psi4/issues/179) DGAS (scheduled for closure)
+* [x] [179](https://github.com/psi4/psi4/issues/179) DGAS
 * [x] [213](https://github.com/psi4/psi4/issues/213) DGAS
 * [x] [216](https://github.com/psi4/psi4/issues/216) Evangelista
 * [x] [249](https://github.com/psi4/psi4/issues/249) Jeff
@@ -131,9 +131,9 @@ Notes for the meeting
   * [ ] sos-mp2 seems to have shifted energies
   * [ ] dftd3 is refusing to run occasionally `env=lenv` problems, it seems
   * [ ] revamp docs for rearranged driver, impaired cbs
-  * [ ] cbs_wrapper needs merging by afternoon 4 May, so LAB can build binaries for workshop 5 May (not totally necessary. we can tell them this one line changes in future.)
+  * [x] cbs_wrapper needs merging by afternoon 4 May, so LAB can build binaries for workshop 5 May (not totally necessary. we can tell them this one line changes in future.)
   * [ ] test and update psi4webmo interface for 1.0 (maybe Brandon)
-* [ ] [356](https://github.com/psi4/psi4/issues/356) DGAS (scheduled for closure)
+* [x] [356](https://github.com/psi4/psi4/issues/356) DGAS
 * [x] [357](https://github.com/psi4/psi4/issues/357) DGAS
 * [x] [238](https://github.com/psi4/psi4/issues/238) Ryan
 * [x] LAB has a bug report on Lithium with SCF to investigate if you'd rather not do docs
