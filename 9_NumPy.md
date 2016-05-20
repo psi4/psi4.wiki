@@ -14,5 +14,7 @@ In Psi4, [NumPy](www.numpy.org) performs array manipulations in the Python drive
 * Packages to install for specific OS or package managers:
 
   * Conda ``numpy`` (``conda install numpy``)
+  * Fedora ``numpy`` (``sudo yum install numpy``)
+  * Ubuntu ``python-numpy`` (``sudo apt-get install python-numpy``)
 
 ---
