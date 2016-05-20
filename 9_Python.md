@@ -46,7 +46,7 @@ In Psi4, [Python](www.python.org) allows the core compiled C++ code to be flexib
 
 * Dependency Status: Required
 
-* Allowed versions: ``2.6``, ``2.7``, ``3.3``, ``3.4`` (test with ``python --version``)
+* Allowed versions: ``2.7``, ``3.3``, ``3.4`` (test with ``python --version``)
 
 * #####<a name="python3"></a> What is the Python 3 status of Psi4
 
@@ -62,5 +62,10 @@ In Psi4, [Python](www.python.org) allows the core compiled C++ code to be flexib
 
   * Fedora ``python-devel``
   * Ubuntu ``python-dev``
+  * Conda  ``python=2.7``
+
+* Troubleshooting
+
+  * [How to fix ``No module named request`` or ``urllib`` on Mac](8_FAQ_Contents#condapymacrequest)
 
 ---
