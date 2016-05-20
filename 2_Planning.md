@@ -32,9 +32,11 @@ The core Psi4 build requires the software below. Note that CMake and Python can 
 
 * Selected [Boost libraries](9_Boost) (1.55 or higher; optional in that bundled with Psi4 distribution)
 
-* [Python interpreter and corresponding developer libraries](9_Python) (2.6 or higher; Psi4 is Python3 compatible)
+* [Python interpreter and corresponding developer libraries](9_Python) (2.7)
 
 * [CMake](9_CMake) [(3.0 or higher)](http://www.cmake.org/download/)
+
+* [NumPy](9_NumPy) (needed at runtime, not buildtime)
 
 * System utilities
 
