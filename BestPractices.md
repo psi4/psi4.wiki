@@ -3,6 +3,7 @@ This page is meant to give you some tips and tricks regarding what are some good
 
 
 ##Contents
+- [Header Primer](#HEADERS)
 - [Using Namespaces Effectively](#NAMESPACES)
 - [Using Constness Correctly](#CONSTNESS)
 - [Passing By References and Pointers](#REFERENCE)
@@ -11,6 +12,91 @@ This page is meant to give you some tips and tricks regarding what are some good
 - [Documenting Your Code](#DOCUMENTATION)
 - [Naming Options](#NAME_OPTIONS)
 - [Other C++11 Tidbits](#TIDBITS)
+
+##<a name="HEADERS"></a> Headers
+Headers are essential to C++.  They serve as the mechanism for separating interface from implementation.  There are
+many advantages to this that I won't go into here, but can be found with a simple Google search.  What I want to
+do here is provide a section on good header practices.  Note most of Psi4 does *NOT* obey these practices so this is a "do what I say, not what I do" sort of section.  In fact Psi4's header situation is what inspired me to write this.  I also present many of these practices without explanation.  You can either trust me, or Google why they are this way (the answer is usually prevents hard to find bugs, reduces code complexity, and decreases compile time).
+
+### What goes into a header?
+The real point of a header is to show the public interface to a class to the compiler.  This allows the compiler to put your program together without knowing every intimate detail all at once. In particular you header file should avoid providing code for details that a user of the class does not need to know (it's fine to discuss them in documentation).  One particularly powerful way to do this is through the "opaque pointer" idiom (a.k.a Cheshire cat idiom a.k.a pimpl idiom).  Put simply we do something like:
+~~~{.cpp}
+//In the header file
+class MyClass {
+   struct MyClassData;
+   MyClassData* Data_;
+  public:
+     MyClass();
+     double GetDataPieceOne();
+     int GetDataPieceTwo();
+};
+
+//In the .cpp file
+#include "Path/From/Project/Root/To/MyClass.hpp" //Note the quotes
+#include <vector> //Note the angle brackets
+
+struct MyClassData {
+     double DataPieceOne;
+     int DataPieceTwo;
+     std::vector<double> OtherData;
+};
+MyClass::MyClass() : Data_(new MyClassData())
+{}
+
+double MyClass::GetDataPieceOne() 
+{
+   return Data_->DataPieceOne;
+}
+
+int MyClass::GetDataPieceTwo()
+{
+   return Data-->DataPieceTwo;
+}
+~~~
+Let's walk through a couple of points in this example.  First note the line `struct MyClassData`.  This is a forward
+declaration.  If you use a class in a manner such that the only thing the compiler needs to know about the class is that it names a type (i.e. you only use pointers or references to it) it should only be included in your header file as a forward declaration and not with its header file.  Conversely, if you use an actual instance of a class (i.e. not a pointer or reference), for example:
+
+~~~{.cpp}
+class MyClass2 {
+   boost::shared_ptr<double> Data_;//Needs #include <boost/shared_ptr.hpp>
+   public:
+      std::vector<double> MakeVector();//Needs #include<vector>
+}
+~~~
+then you need to include the header file for it (yes, I'm picking on all the forward declarations of boost::shared_ptr, which only work because somewhere in your include tree the actual header was included).
+
+Next point, when we do use an actual include they come in two flavors: quotes and angle brackets.  They are *NOT* the same (compiler handles them differently)!!!!  To put it simply, angle brackets should be used for header files that are not part of your current project and quotes should be used for header files that are part of your project.
+
+Point three.  Note the header include order.  It is commonly agreed upon that headers should be included in an order
+similar to:
+
+~~~{.cpp}
+#include "Header file this source is implementing"
+#include "Header files that are part of this library"
+#include "Header files that are part of this project"
+#include <Header files that are part of external library>
+#include <C standard headers>
+#include <C++ standard headers>
+~~~
+
+Also note that we include the entire path (from the project root) to the header file.  Although sometimes verbose, this greatly simplifies the multiple uses of the header file during the building, staging, installing, and user experience stages of the code life cycle.
+
+While on the topic of header files I should point out that so called convenience header files should not be used within the code base (if they are provided they are for users of your library only).  A convenience header is a header file that does nothing, but include other header files.  These are bad for many reasons the chief of which is code coupling.  Say for example I have a convenience header file for mints that includes the molecule, basis set, and integral interfaces.  Now say I use this header file all over the code anytime I need a molecule or basis set (i.e. basically everywhere).  Thanks to coupling, every part of the code that needed a molecule or basis set now depends on the integral interface.  In other words, if I add a new flag to the integral interface, code that computes bond distances from a molecule will have to recompile.  In general, this is one of the worst culprits of increasing compile time.  The reason they are fine for user use is the user is not modifying your code so they are safe from compilation time increase.  I realize that having to include many header files increases code duplication, but having to do so is usually a sign of poor API design (or APIs not providing the proper includes)
+
+Note, that it is usually considered ideal to be able to compile a simple program like the following for each header file in your project's public interface:
+
+~~~{.cpp}
+#include "YourHeaderFile.hpp"
+
+int main() {
+   MyClass A;
+   A.FirstFxn();
+   A.SecondFxn();
+   return 1;
+}
+~~~
+
+That is by simply including the header file of your class I should be able to call every member function of your class and use every result, without including any other header files (even those found in the standard libraries).
 
 
 ##<a name="NAMESPACES"></a> Namespaces
@@ -190,75 +276,6 @@ Class variables can be commented using the inline version::
     size_t memory_;
     /// The number of irreducible representations.
     int nIrreps_;
-
-Forward Declarations
---------------------
-
-Compilation of Psi is quite slow as a result of the large number of files present. This is made worse by including header files unnecessarily. For example, if you're writing a class which has a member function that has a header such as ::
-
-    #include <libchkpt/chkpt.hpp>
-    ....
-    class SomeClass{
-    private:
-        boost::shared_ptr<Chkpt> chkpt;
-    };
-
-This should be re-written as ::
-
-    class Chkpt;
-    ....
-    class SomeClass{
-    private:
-        boost::shared_ptr<Chkpt> chkpt;
-    };
-
-The reason is that the header file of SomeClass only declares a pointer to the checkpoint object and doesn't make any reference to its member functions. Therefore the compiler only needs to know that ``Chkpt`` is a class (which is done by a forward declaration in the second snippet), and does not need the ``Chkpt`` header to find out any more information. The corresponding source files which use the ``Chkpt`` object must include the header files to access its functions. The advantage of this approach is that the headers contain the minimal number of other headers, which greatly speeds up compilations. Since source files are not included from other files, there's no problem with having headers included in them. However, a class header file might be included in multiple locations, and if it includes other headers, which include other headers, we get a snowball effect that slows down compilation. Forward declaration can also get around cyclic dependencies, where class A includes class B's header, which includes class A's header; (this should raise a red flag that the design of the class structure is probably not optimal). For more information, see ​this page, for example.
-
-Forward declaration for Boost ``shared_ptr``::
-
-    namespace boost {
-    template <class T>
-    class shared_ptr;
-    }
-
-There are some structures in PSI4 that do not lend themselves currently to be forward declared. Many of the DPD structures cannot be forward declared without a very minor modification. If when you try to forward declare a structure and the compiler generates an error fix it. Do not be lazy and just include the header file. Try to solve the problem blocking you from forward declaring. If you have problems, get help.
-
-For example, in ``matrix.h`` of libmints we need to make reference to a dpdfile2 structure. Here is the structure from dpd.h::
-
-    typedef struct {
-      int dpdnum;                         /* dpd structure reference */
-      char label[PSIO_KEYLEN];
-      int filenum;
-      int my_irrep;
-      psio_address *lfiles;
-      dpdparams2 *params;
-      int incore;
-      double ***matrix;
-    } dpdfile2;
-
-As this structure stands it cannot be forward declared. To forward declare something you need to know its name. Technically this structure does not have name. To make this structure able to be forward declare we give it the name ``_dpdfile2``::
-
-    typedef struct _dpdfile2 {
-      int dpdnum;                         /* dpd structure reference */
-      char label[PSIO_KEYLEN];
-      int filenum;
-      int my_irrep;
-      psio_address *lfiles;
-      dpdparams2 *params;
-      int incore;
-      double ***matrix;
-    } dpdfile2;
-
-To make this consistent with how people use this structure, we forward declare it as (in matrix.h)::
-
-    struct _dpdfile2;            // This is the forward declaration
-    typedef _dpdfile2 dpdfile2;  // Typedef the forward declaration to match dpd.h
-    Including Extra Header Files
-
-Do not include superfluous header files in your source code. This results in slower compilation times.
-
----
-
 
 ##<a name="NAME_OPTIONS"></a> How to name keywords in ``src/bin/psi4/read_options.cc``
 
