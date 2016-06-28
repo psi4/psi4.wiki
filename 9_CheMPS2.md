@@ -18,10 +18,10 @@ In Psi4, [CheMPS2](https://github.com/SebastianWouters/CheMPS2) is a library tha
     ```
 
 
-* #####Build Bundled with Specific GSL
+* #####Build Bundled with Specific HDF5
 
     ```
-    setup --gsl-dir /path/to/gsl
+    setup --hdf5-dir /path/to/hdf5
     ```
 
 * #####Link Against Pre-Built
@@ -30,9 +30,9 @@ In Psi4, [CheMPS2](https://github.com/SebastianWouters/CheMPS2) is a library tha
     setup --chemps2-dir /path/to/chemps2/root
     ```
 
-* #####Link Against Pre-Built with Specific GSL and HDF5
+* #####Link Against Pre-Built with Specific HDF5
     ```
-    setup --chemps2-dir /path/to/chemps2/root --gsl-dir /path/to/gsl --hdf5-dir /path/to/hdf5/root
+    setup --chemps2-dir /path/to/chemps2/root --hdf5-dir /path/to/hdf5/root
     ```
 
 ---
@@ -76,5 +76,9 @@ In Psi4, [CheMPS2](https://github.com/SebastianWouters/CheMPS2) is a library tha
 ### <a name="notes"></a>Notes
 
 * Dependency Status: Optional
+
+* #####<a name="chemps2gccflto"></a> How to fix ``plugin needed to handle lto object`` when building CheMPS2
+
+  For building with GCC, errors involving unresolved symbols or a message "plugin needed to handle lto object" may indicate a failure of the interprocedural optimization. This can be resolved by passing full locations to gcc toolchain utilities to ``setup`` or ``cmake``: ``-DCMAKE_RANLIB=/path/to/gcc-ranlib -DCMAKE_AR=/path/to/gcc-ar`` . Details at https://github.com/psi4/psi4/issues/414.
 
 ---
