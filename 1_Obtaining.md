@@ -17,9 +17,7 @@ Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for
 
   * Provided I still get good, threaded BLAS/LAPACK, I’m willing to sacrifice processor architecture tuning to avoid compiling it myself.
 
-    * I'm on Linux. [Goto Binary](#condabinary)
-
-    * I'm on Mac. Binary forthcoming as soon as I get a chance to work on it. Meanwhile, [Goto ???](#???)
+    * I'm on Linux or Mac. [Goto Binary](#condabinary)
 
   * I want to compile it myself for best performance on my computer.
 
@@ -33,7 +31,11 @@ Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for
 
   * I have scientific competitors, and I don't want to get scooped. [Goto Fork-from-GitHub-Private](#forkpsi4private)
 
-  * *something about plugins*
+  * I want to develop _using_ Psi4 infrastructure and libraries, not _on_ them; I think a plugin might do.
+
+    * I've got a Psi4 compilation. Use it, then consult [plugins](http://psicode.org/psi4manual/master/plugins.html#creating-a-new-plugin)
+
+    * I'd rather not compile Psi4 or I don't have compilers [Goto Binary](#condabinary) then consult [plugins through conda](http://psicode.org/psi4manual/master/plugins.html#creating-a-new-plugin-using-a-conda-pre-compiled-binary)
 
 * I really like parentheses and/or DBOC, so I want Psi3. [Goto Psi3-from-SourceForge](#psi3sourceforge).
 
@@ -49,10 +51,10 @@ Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for
 
 * ##### Get Initially
 
-  Follow [instructions](http://sirius.chem.vt.edu/psi4manual/master/conda.html#quick-installation) for download and installation of both conda and Psi4. Key command as follows.
+  Follow [instructions](http://www.psicode.org/psi4manual/master/conda.html#psi4conda-installer) for download and installation of both conda and Psi4. Key command as follows.
 
   ```bash
->>> conda install -c https://conda.anaconda.org/psi4 psi4
+>>> conda install -c psi4 psi4
   ```
 
 * ##### Build
