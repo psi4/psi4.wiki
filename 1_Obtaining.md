@@ -2,7 +2,7 @@
 
 Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for your needs, be it binary, tarball, or version-controlled repository. Or, select outright among:
 
-0. [Conda Binary](#condabinary)
+0. [Binary](#binary)
 0. [Clone from Public GitHub Repository](#clonepsi4public) (_read-only_ unless core developer)
 0. [Tarball from Public GitHub Repository](#tarballpsi4public)
 0. [Fork from Public GitHub Repository](#forkpsi4public)
@@ -17,7 +17,7 @@ Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for
 
   * Provided I still get good, threaded BLAS/LAPACK, I’m willing to sacrifice processor architecture tuning to avoid compiling it myself.
 
-    * I'm on Linux or Mac. [Goto Binary](#condabinary)
+    * I'm on Linux or Mac. [Goto Binary](#binary)
 
   * I want to compile it myself for best performance on my computer.
 
@@ -35,7 +35,7 @@ Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for
 
     * I've got a Psi4 compilation. Use it, then consult [plugins](http://psicode.org/psi4manual/master/plugins.html#creating-a-new-plugin)
 
-    * I'd rather not compile Psi4 or I don't have compilers [Goto Binary](#condabinary) then consult [plugins through conda](http://psicode.org/psi4manual/master/plugins.html#creating-a-new-plugin-using-a-conda-pre-compiled-binary)
+    * I'd rather not compile Psi4 or I don't have compilers [Goto Binary](#binary) then consult [plugins through conda](http://psicode.org/psi4manual/master/plugins.html#creating-a-new-plugin-using-a-conda-pre-compiled-binary)
 
 * I really like parentheses and/or DBOC, so I want Psi3. [Goto Psi3-from-SourceForge](#psi3sourceforge).
 
@@ -47,15 +47,11 @@ Take a **[quiz](1_Obtaining#quiz)** to find the best version of the codebase for
 
 
 ---
-### <a name="condabinary"></a>Conda Binary
+### <a name="binary"></a>Binary
 
 * ##### Get Initially
 
-  Follow [instructions](http://www.psicode.org/psi4manual/master/conda.html#psi4conda-installer) for download and installation of both conda and Psi4. Key command as follows.
-
-  ```bash
->>> conda install -c psi4 psi4
-  ```
+  Just go to [http://www.psicode.org/downloads.html] and follow the instructions there.
 
 * ##### Build
 
