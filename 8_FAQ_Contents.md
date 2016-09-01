@@ -178,3 +178,37 @@ You can set up a specific path for Psi4 scratch file and keep them for later use
 ###<a name="psi4PBS"></a>How to use Psi4 within a PBS queue ?
 
 You will usually need to set up a PBS job script that is setting all necessary environment variables, making sure the scratch directories are set up, and invokes the executable. An [example](http://www.psicode.org/psi4manual/master/external.html#pbs-job-file) PBS script is provided in the manual, but make sure to also consult your own PBS documentation for appropriate setup.
+
+---
+###<a name="modgcc"></a>How to satisfy the GCC >= 4.9 requirement without updating the OS
+
+```
+# See if GCC too old (in this case, yes)
+gcc --version
+gcc (GCC) 4.8.5 20150623 (Red Hat 4.8.5-4)
+```
+
+Even if you're not using GCC as a compiler, your Intel compiler seeks `gcc` to generate code compatible with your current GCC version. If your GCC is too old (like above), you can update your system GCC through your package manager _or_ install an acceptable version elsewhere on your system. The latter route, tested on Linux with Intel compilers, is below.
+
+```
+# Install GCC 5.2 into a non-primary conda environment
+>>> conda create -n gcc52 -c msarahan gcc-5
+
+# To Build, either:
+#    (A) activate environment (prepends PATH)
+>>> source activate gcc52
+#    (B) tell CMake to tell the compiler which GCC to use
+>>> vi do-configure
+   GCC5=/path/to/miniconda/envs/gcc52
+   cmake -H. -Bbuild \
+     -DCMAKE_C_COMPILER=icc \
+     -DCMAKE_CXX_COMPILER=icpc \
+     -DCMAKE_C_FLAGS="-gcc-name=${GCC5}/bin/gcc" \
+     -DCMAKE_CXX_FLAGS="-gcc-name=${GCC5}/bin/gcc -gxx-name=${GCC5}/bin/g++" \
+     ...
+
+# Configure and build
+
+# To Run:
+>>> export LD_LIBRARY_PATH=${GCC5}/lib:$LD_LIBRARY_PATH
+```
