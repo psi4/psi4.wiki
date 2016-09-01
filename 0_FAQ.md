@@ -25,6 +25,7 @@ More FAQ for developers [here](DevelHome)
 0. [How to force use of pre-built Boost libraries on Mac](9_Boost#macboostbrew)
 0. [How do I set up the scratch directory ?](8_FAQ_Contents#psi4scratch)
 0. [How to fix ``plugin needed to handle lto object`` when building CheMPS2](9_CheMPS2#chemps2gccflto)
+0. [How to satisfy the GCC >= 4.9 requirement without updating the OS](8_FAQ_Contents#modgcc)
 
 ### Running Psi4
 0. [How to fix error ``RuntimeError: value for ERI``](2_Planning#erroreriam)
