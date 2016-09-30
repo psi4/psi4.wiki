@@ -75,6 +75,7 @@ Ways to refer to Psi4 in text, in order of decreasing goodness:
 
   * as ``Psi4`` in Optima regular font with "si" in custom small caps according to [logo info](../blob/master/media/logos/INFO.txt).
   * as ``Psi4`` with "si" in generated small caps
+    * html: ``<span style="font-family: Optima, sans-serif; color: #273896;">P<span style="font-size: 82%;">SI</span>4</span>
     * html: ``<span style="font-variant: small-caps;">Psi4</span>``
   * as ``Psi4`` with "si" in lowercase
   * as ``psi4`` in code
