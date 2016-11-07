@@ -1,7 +1,14 @@
 
 ### <a name="cmakeviasetup"></a> How to use ``setup`` to configure Psi4 and invoke CMake
 
-### Warning! This page is currently out of date. Please help deprecate it by moving useful information into the docs. Please see `CMakeLists.txt` in the primary directory for up to date information.
+
+***
+
+### Warning!
+This page is currently out of date. Please help deprecate it by moving useful information into the docs. Please see `CMakeLists.txt` in the primary directory for up to date information.
+
+***
+
 
 The frontend to CMake is the Python `setup` script located in ``$top-level-psi4-dir``. This script defines many argparse-style arguments (``setup --help`` for details) and also accepts ``-D`` arguments to forward directly to the CMake call.
 
