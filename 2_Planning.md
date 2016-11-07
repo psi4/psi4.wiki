@@ -1,6 +1,8 @@
 
 ### <a name="cmakeviasetup"></a> How to use ``setup`` to configure Psi4 and invoke CMake
 
+### Warning! This page is currently out of date. Please help deprecate it by moving useful information into the docs. Please see `CMakeLists.txt` in the primary directory for up to date information.
+
 The frontend to CMake is the Python `setup` script located in ``$top-level-psi4-dir``. This script defines many argparse-style arguments (``setup --help`` for details) and also accepts ``-D`` arguments to forward directly to the CMake call.
 
 CMake does a good job scanning your computer to locate libraries, header files, and executables needed for compilation. So it's very possible that from ``$top-level-psi4-dir`` source directory, you can call ``./setup`` without any arguments, and it will generate some appropriate defaults, pass these to CMake, invoke ``cmake``, configure the build, create a build directory, and complete, leaving you to only invoke ``make`` in the new build directory.
@@ -326,4 +328,3 @@ Run Psi4.
     * ``csh``/``tcsh``: ``setenv PSIDATADIR $top-level-psi4-dir/share``
     * ``sh``/``bash``: ``export PSIDATADIR=$top-level-psi4-dir/share``
   * or at runtime: ``psi4 -p $top-level-psi4-dir/share``
-
