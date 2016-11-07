@@ -17,6 +17,15 @@
 ---
 ### <a name="buildquick"></a> How to build and install Psi4, the compact version
 
+
+
+***
+
+### Warning!
+This page is currently out of date. Please help deprecate it by moving useful information into the docs. Please see `CMakeLists.txt` in the primary directory for up to date information.
+
+***
+
 This section outlines the main steps of configuring, compiling, and
 installing Psi. More detail is given [here](3_Building#builddetailed).
 
@@ -138,4 +147,3 @@ installing Psi. More detail is given [here](3_Building#builddetailed).
 
 ---
 ### <a name="recompile"></a> How to update and rebuild Psi4
-
