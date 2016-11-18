@@ -216,4 +216,4 @@ Even if you're not using GCC as a compiler, your Intel compiler seeks `gcc` to g
 ---
 ###<a name="wrongpyfalse"></a>How to fix ``undefined symbol: _Py_FalseStruct``
 
-You're probably loading a Py3-compiled Psi4 in Py2. Switch interpreters and re-run.
+You're probably loading a Py3-compiled Psi4 in Py2. Switch interpreters and re-run. A python of proper Py2 or Py3-ness is baked into the ``psi4`` "executable", so you'll see this error only for Psi4-as-Py-module.
