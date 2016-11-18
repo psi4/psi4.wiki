@@ -212,3 +212,8 @@ Even if you're not using GCC as a compiler, your Intel compiler seeks `gcc` to g
 # To Run:
 >>> export LD_LIBRARY_PATH=${GCC5}/lib:$LD_LIBRARY_PATH
 ```
+
+---
+###<a name="wrongpyfalse"></a>How to fix ``undefined symbol: _Py_FalseStruct``
+
+You're probably loading a Py3-compiled Psi4 in Py2. Switch interpreters and re-run.
