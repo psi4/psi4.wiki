@@ -1,3 +1,5 @@
+# STOP! This page is out-of-date and is superseded by [the docs](http://psicode.org/psi4manual/master/external.html)
+
 ---
 ###<a name="cmakevaroptcxx"></a>How to choose CMake variables for a non-vital non-Fortran module
 
