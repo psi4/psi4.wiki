@@ -1,3 +1,5 @@
+# STOP! This page is out-of-date and is superseded by [the docs](http://psicode.org/psi4manual/master/external.html)
+
 ![Psi4 logo](https://github.com/psi4/psi4public/raw/master/media/logos/psi4banner_half_tight.png)
 
 This wiki documents the build process for Psi4 and also serves as a developers' notes and resources page. All other topics and links of interest are to be found at [Psi4 Resource Pages](https://github.com/psi4/psi4public/blob/master/README.md).
